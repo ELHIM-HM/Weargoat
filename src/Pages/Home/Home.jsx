@@ -49,13 +49,15 @@ const Home = () => {
         <meta property="og:description" content={t("meta.ogDescription")} />
         <meta property="og:url" content="https://www.weargoat.store/" />
         <meta property="og:type" content="website" />
-        <meta
+        {/* <meta
           property="og:image"
           content="https://www.weargoat.store/assets/metaImage.png"
-        />
+        /> */}
         <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
 
         {/* Structured Data for Clothing Store */}
+
+        {/* "logo": "https://www.weargoat.store/assets/brand.png", */}
         <script type="application/ld+json">
           {`
           {
@@ -63,7 +65,7 @@ const Home = () => {
             "@type": "ClothingStore",
             "name": "WearGoat",
             "url": "https://www.weargoat.store/",
-            "logo": "https://www.weargoat.store/assets/brand.png",
+            
             "sameAs": [
               "https://www.facebook.com/weargoat",
               "https://www.instagram.com/weargoat_official",

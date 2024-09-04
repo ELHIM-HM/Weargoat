@@ -37,7 +37,7 @@ const CategoriesShow = () => {
       collections: "",
       page: "/",
       element: "custom",
-      image: "assets/custom-section/whiteT-shirtFront.png",
+      // image: "assets/custom-section/whiteT-shirtFront.png",
     },
   ];
 

@@ -14,7 +14,7 @@ const AboutUs = () => {
     <>
       <Helmet>
         <title>{t("aboutPage.title")}</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
 
         <meta name="description" content={t("aboutPage.description")} />
 
@@ -32,16 +32,17 @@ const AboutUs = () => {
         />
         <meta property="og:url" content="https://www.weargoat.store/aboutUs" />
         <meta property="og:type" content="website" />
-        <meta
+        {/* <meta
           property="og:image"
           content="https://www.weargoat.store/assets/metaImage.png"
-        />
+        /> */}
         <meta
           property="fb:app_id"
           content="YOUR_FACEBOOK_APP_ID" // Replace with your actual Facebook App ID
         />
 
         {/* Structured Data for a Clothing Store */}
+            {/* "logo": "https://www.weargoat.store/assets/brand.png", */}
         <script type="application/ld+json">
           {`
           {
@@ -49,7 +50,6 @@ const AboutUs = () => {
             "@type": "ClothingStore",
             "name": "WearGoat",
             "url": "https://www.weargoat.store/aboutUs",
-            "logo": "https://www.weargoat.store/assets/brand.png",
             "sameAs": [
               "https://www.facebook.com/weargoat",
               "https://www.instagram.com/weargoat_official",

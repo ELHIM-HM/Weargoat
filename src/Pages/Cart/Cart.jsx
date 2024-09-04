@@ -13,7 +13,7 @@ const Cart = () => {
     <>
       <Helmet>
         <title>{t("cartPage.title")} | WearGoat</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
 
         <meta name="description" content={t("cartPage.meta_description")} />
         <link rel="canonical" href="https://www.weargoat.store/cart" />
@@ -26,10 +26,10 @@ const Cart = () => {
           property="og:description"
           content={t("cartPage.meta_description")}
         />
-        <meta
+        {/* <meta
           property="og:image"
           content="https://www.weargoat.store/assets/metaImage.png"
-        />
+        /> */}
         <meta property="og:url" content="https://www.weargoat.store/cart" />
         <meta property="og:type" content="website" />
       </Helmet>

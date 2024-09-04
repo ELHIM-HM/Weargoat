@@ -12,7 +12,7 @@ const Cart = () => {
     <>
       <Helmet>
         <title>{t("shippingPage.shippingTitle")}</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
 
         <meta
           name="description"

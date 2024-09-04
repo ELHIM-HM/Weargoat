@@ -25,10 +25,10 @@ const Shop = () => {
         <meta property="og:description" content={t("meta.shopOgDescription")} />
         <meta property="og:url" content="https://www.weargoat.store/shop" />
         <meta property="og:type" content="website" />
-        <meta
+        {/* <meta
           property="og:image"
           content="https://www.weargoat.store/assets/metaImage.png"
-        />
+        /> */}
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.weargoat.store/shop" />
       </Helmet>
