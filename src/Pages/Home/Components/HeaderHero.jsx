@@ -30,7 +30,7 @@ const HeaderHero = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       nextSlide();
-    }, 300000);
+    }, 3000);
 
     return () => clearInterval(timer);
   }, []);
