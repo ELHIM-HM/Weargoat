@@ -36,12 +36,8 @@ const BenefitsSection = () => {
       aria-labelledby="benefits-heading"
     >
       <div className="px-4">
-        <h2
-          id="benefits-heading"
-          className="text-2xl font-bold text-center mb-8"
-        >
-          {t("benefits.keyBenefits")}
-        </h2>
+        
+         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {benefits.map((benefit, index) => (
             <article

@@ -76,7 +76,7 @@ const ProductSection = ({ product }) => {
     <>
       <section className=" xs:sm:mt-10 container mx-auto px-4 py-8 max-w-sm xs:max-w-sm  sm:max-w-lg md:max-w-2xl  lg:max-w-[56rem]  xl:max-w-[80%]  ">
         <div className="text-center mb-14"></div>
-        <div className=" flex xs:flex-col xs:gap-4  flex-row w-full lg:grid lg:grid-cols-7 " >
+        <div className=" flex xs:flex-col xs:gap-4  flex-row w-full lg:grid lg:grid-cols-7 ">
           <ImageGallery
             images={[
               product.images.white.front,
@@ -222,7 +222,7 @@ const ProductSection = ({ product }) => {
                 <span className="font-normal text-[16px]">{selectedSize}</span>
               </span>
               <div
-                className="flex space-x-2 items-center"
+                className="flex space-x-2 items-center xs:grid xs:grid-cols-5"
                 role="group"
                 aria-labelledby="size-options"
               >
@@ -396,7 +396,9 @@ const ProductSection = ({ product }) => {
                     className={`${i18n.language == "ar" ? "ml-1" : "mr-1"}`}
                   />
                   <span className="hidden sm:block">
-                  {isInCart(product._id) ? t('productPage.inCart') :  t("productPage.addToCart")}
+                    {isInCart(product._id)
+                      ? t("productPage.inCart")
+                      : t("productPage.addToCart")}
                   </span>
                 </button>
                 <button

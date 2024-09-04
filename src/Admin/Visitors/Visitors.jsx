@@ -64,7 +64,7 @@ function Dashboard() {
     <>
       <Helmet>
         <title>Visitors and Customers | WearGoat Store</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
         <meta name="keywords" content="visitors, customers, WearGoat" />
         <meta
           name="description"
