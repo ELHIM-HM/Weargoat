@@ -1,0 +1,387 @@
+{
+  "home": "الصفحة الرئيسية",
+  "shop": "المتجر",
+  "collections": "المجموعات",
+  "aboutUs": " عنا",
+  "contactUs": "اتصل بنا",
+  "wishlist": "قائمة الأمنيات",
+  "cart": "سلة التسوق",
+  "topNotification": {
+    "support": "دعم",
+    "premiumQuality": "طباعة بجودة عالية",
+    "selectLanguage": "ختر اللغة"
+  },
+  "headerHero": {
+    "slide1": {
+      "title": "تي شيرت أحمر / أزرق 2",
+      "promoText": "عرض خاص: 79 درهم",
+      "buttonText": "تسوق الأحمر / الأزرق"
+    },
+    "slide2": {
+      "title": "تي شيرت أسود / أبيض 1",
+      "promoText": "هذا الشهر من 99 درهم",
+      "buttonText": "تسوق الأسود / الأبيض"
+    },
+    "slide3": {
+      "title": "تي شيرت أخضر / أصفر 3",
+      "promoText": "إصدار محدود: 129 درهم",
+      "buttonText": "تسوق الأخضر / الأصفر"
+    },
+    "prevSlide": "عرض الشريحة السابقة",
+    "nextSlide": "عرض الشريحة التالية",
+    "shopNowButton": "تسوق دبا",
+    "altText": "صورة الشريحة لـ {{title}} تعرض عرضًا ترويجيًا",
+    "shopNow": "تسوق دبا: {{title}}"
+  },
+  "benefits": {
+    "premiumQuality": "جودة ممتازة",
+    "customDesigns": "تصميم ديالك",
+    "fastShipping": "شحن سريع",
+    "satisfactionGuarantee": "رضا العملاء"
+  },
+  "categories": {
+    "trendingTshirts": {
+      "title": "تيشيرتات رائجة",
+      "subtitle": "اكتشف أحدث الأساليب",
+      "buttonText": "تسوق دبا"
+    },
+    "customDesign": {
+      "title": "",
+      "subtitle": "",
+      "buttonText": "تسوق دبا"
+    },
+    "caps": {
+      "title": "قبعات",
+      "subtitle": "من الكلاسيكي إلى المعاصر",
+      "buttonText": "تسوق دبا"
+    },
+    "animeTshirts": {
+      "title": "تيشيرتات الأنمي",
+      "subtitle": "أنيقة ومريحة",
+      "buttonText": "تسوق دبا"
+    }
+  },
+  "featuredProducts": "المنتجات المميزة",
+  "latestProducts": "أحدث تصاميم",
+  "checkOutProducts": "تحقق من أحدث منتجاتنا",
+  "discount": "خصم",
+  "sale": "تخفيضات",
+  "new": "جديد",
+  "trend": "رائج",
+  "addToCart": "أضف إلى السلة",
+  "InCart": " في السلة",
+  "addToWishlist": "أضف إلى قائمة المفضلات",
+  "days": "أيام",
+  "hours": "ساعات",
+  "minutes": "دقائق",
+  "seconds": "ثواني",
+  "customDesign": {
+    "customDesignTitle": "تصميم ديالك",
+    "customizeYourDesign": "صوب تصميمك",
+    "atLeastOneView": "يجب اختيار واجهة واحدة على الأقل، والبقية اختيارية",
+    "category": "فئة",
+    "color": "لون",
+    "size": "حجم",
+    "uploadDesignFor": "تحميل التصميم لـ{{view}}",
+    "removeDesign": "إزالة التصميم",
+    "moveUp": " لأعلى",
+    "moveLeft": " لليسار",
+    "moveDown": " لأسفل",
+    "moveRight": " لليمين",
+    "scale": "مقياس (%)",
+    "rotation": "دوران (درجات)",
+    "openSidebar": "فتح الشريط الجانبي",
+    "viewFront": " الأمامية",
+    "viewBack": " الخلفية",
+    "T-shirt": "تي شيرت",
+    "viewLeftSleeve": "الكم الأيسر",
+    "viewRightSleeve": "الكم الأيمن",
+    "totalPrice": "السعر الإجمالي",
+    "submitDesign": "تقديم التصميم",
+    "chooseFile": "اختر ملف",
+    "noDesignUploaded": "لم يتم تحميل أي تصميم.",
+    "errorNoFile": "لم يتم اختيار ملف.",
+    "errorInvalidFileType": "نوع الملف غير صالح. يرجى تحميل ملف بصيغة .png أو .jpeg أو .jpg.",
+    "errorFileTooLarge": "الملف كبير جدًا. يرجى تحميل ملف بحجم أقل من 5 ميغابايت.",
+    "views": {
+      "front": "لواجهة",
+      "back": "لظهر",
+      "leftSleeve": "لكم الأيسر",
+      "rightSleeve": "لكم الأيمن"
+    }
+  },
+  "ourServices": {
+    "heading": "خدماتنا",
+    "premiumQualityFabrics": {
+      "title": "أقمشة عالية الجودة",
+      "description": "نستخدم فقط أفضل المواد لملابسنا، لضمان كونها مريحة ودائمة وأنيقة. استمتع بملاءمة رائعة وجودة تدوم مع كل ارتداء."
+    },
+    "bestPriceInMarket": {
+      "title": "أفضل سعر في السوق",
+      "description": "جودة رائعة بأسعار معقولة. نقدم منتجات من الدرجة الأولى تعطيك أفضل قيمة مقابل أموالك. كن أنيقاً دون أن تكسر البنك."
+    },
+    "innovativePrintingTechnology": {
+      "title": "تكنولوجيا الطباعة المبتكرة",
+      "description": "تقنيات الطباعة المتقدمة لدينا تجعل تصميماتك تنبض بالحياة بألوان زاهية وتفاصيل دقيقة. توقع الأفضل فقط لأسلوبك الفريد."
+    }
+  },
+  "footer": {
+    "contactUs": "لا تتردد في الاتصال بنا",
+    "phone": "الهاتف:",
+    "email": "البريد :",
+    "facebook": "فيسبوك",
+    "instagram": "إنستغرام",
+    "tiktok": "تيك توك",
+    "categories": "الفئات",
+    "pages": "الصفحات",
+    "collections": "المجموعات",
+    "resources": "الموارد",
+    "allRightsReserved": "جميع الحقوق محفوظة.",
+  "navigation": {
+    "tshirt": "تي شيرت",
+    "hoodie": "سترات بغطاء",
+    "cap": "قبعات",
+    "home": "الرئيسية",
+    "shop": "المتجر",
+    "aboutUs": "من نحن",
+    "wishlist": "قائمة الرغبات",
+    "cart": "السلة",
+    "anime": "أنمي",
+    "music": "موسيقى",
+    "quotes": "اقتباسات",
+    "cars": "سيارات",
+    "women": "نساء",
+    "shipping": "الشحن",
+    "qa": "الأسئلة الشائعة",
+    "privacy": "الخصوصية"
+  }
+  },
+  "meta": {
+    "title": "شكل لي بغيتي للطباعة حسب الطلب | Weargoat",
+    "description": "استكشف الملابس المخصصة للطباعة حسب الطلب المصممة خصيصًا لتناسب أسلوبك. اصنع قمصانًا فريدة وبلوزات والمزيد باستخدام منصة Weargoat السهلة الاستخدام في المغرب.",
+    "keywords": "ملابس للطباعة حسب الطلب, قمصان مخصصة, ملابس شخصية, أزياء مغربية, بلوزات مخصصة, تي شيرت, شكل لي بغيتي",
+    "ogTitle": "شكل لي بغيتي للطباعة حسب الطلب | Weargoat",
+    "ogDescription": "استكشف الملابس المخصصة للطباعة حسب الطلب المصممة خصيصًا لتناسب أسلوبك في المغرب.",
+    "shopPageTitle": "شوف تصميم لي عجبك WearGoat | أفضل الفئات",
+    "shopPageDescription": "اكتشف مجموعة واسعة من فئات الملابس من أزياء الشارع إلى الأزياء الرسمية في WearGoat. احصل على أفضل العروض وآخر الصيحات في متجرنا.",
+    "shopPageKeywords": "WearGoat، تسوق، أزياء، ملابس، فئات، أفضل العروض",
+    "shopOgTitle": "متجر WearGoat | فئات الأزياء والعروض",
+    "shopOgDescription": "اكتشف أحدث صيحات الأزياء في WearGoat. استكشف الفئات مثل أزياء الشارع والملابس الرسمية والمزيد."
+  },
+
+  "shopPage": {
+    "shopDisplay": "عرض المنتجات",
+    "showingProducts": "عرض {{count}} منتج",
+    "filter": "تصفية",
+    "sortBy": "ترتيب حسب:",
+    "selectOption": "اختر خيارًا",
+    "new": "جديد",
+    "trends": "رائج",
+    "sales": "عروض",
+    "discount": "خصم",
+    "noProductsAvailable": "لا توجد منتجات {{type}} متاحة...",
+    "clearAll": "مسح الكل",
+    "Single column": "منتج وحد في سطر",
+    "Two columns": "منتجان في سطر",
+    "Three columns": "ثلاث منتجات في سطر ",
+    "Layout options": "إختيارات لعدد منتجات في سطر",
+    "layout": "عدد منتجات في سطر",
+    "closeSidebar": "إغلاق الشريط الجانبي",
+    "filterSidebar": "شريط جانبي للفلترة",
+    "collections": "المجموعات",
+    "categories": "الفئات",
+    "availability": "التوفر",
+    "inStock": " متوفر ",
+    "outOfStock": " غير متوفر  "
+  },
+  "collectionsPage": {
+    "title": "جميع المجموعات | WearGoat",
+    "head": "جميع المجموعات",
+    "description": "اكتشف جميع مجموعاتنا في WearGoat. اكتشف أحدث التصاميم وتسوق العناصر المفضلة لديك من مجموعاتنا المختارة.",
+    "ogTitle": "المجموعات | WearGoat",
+    "ogDescription": "اكتشف جميع مجموعاتنا في WearGoat. اكتشف أحدث التصاميم وتسوق العناصر المفضلة لديك من مجموعاتنا المختارة.",
+    "productCount": "{{count}} منتج "
+  },
+  "aboutPage": {
+    "title": "من نحن | WearGoat - ملابس مخصصة وخدمات الطباعة حسب الطلب",
+    "description": "تعرف على WearGoat، وجهتك المثالية للملابس المخصصة وخدمات الطباعة حسب الطلب. أنشئ تصاميم فريدة وجلب رؤيتك إلى الحياة.",
+    "keywords": "ملابس حسب الطلب، تيشيرتات مخصصة، ملابس مخصصة، ملابس في المغرب، هوديز مخصصة",
+    "ogTitle": "من نحن | WearGoat - ملابس مخصصة وخدمات الطباعة حسب الطلب",
+    "ogDescription": "في WearGoat، نقدم ملابس مخصصة وخدمات الطباعة حسب الطلب لمساعدتك على التعبير عن أسلوبك الفريد. تعرف على المزيد حول مهمتنا.",
+    "welcomeMessage": "مرحباً بكم في WearGoat",
+    "tagline": " أسلوبك المثالي، الخاص.",
+    "aboutWearGoat": {
+      "title": "عن WearGoat",
+      "paragraph1": "WearGoat هو وجهتك المفضلة للحصول على ملابس مخصصة عالية الجودة.",
+      "paragraph2": "نقدم مجموعة واسعة من المنتجات المصممة لتناسب أسلوبك الفريد."
+    },
+    "servicesTitle": "خدماتنا",
+    "services": {
+      "preDesignedCollections": "المجموعات المصممة مسبقاً",
+      "preDesignedCollectionsDescription": "تصفح مجموعاتنا المصممة مسبقاً لأكثر رواجا .",
+      "customDesignUpload": "تحميل التصميم المخصص",
+      "customDesignUploadDescription": "قم بتحميل تصاميمك الخاصة وجعل ملابسك فريدة حقاً.",
+      "cashOnDelivery": "الدفع عند الاستلام",
+      "cashOnDeliveryDescription": "ادفع مقابل طلبك باستخدام خيار الدفع عند الاستلام الآمن لدينا.",
+      "personalTouch": "لمسة شخصية",
+      "personalTouchDescription": "تجربة خدمة عملاء مخصصة تجعل تجربة تسوقك لا تُنسى."
+    },
+    "howItWorksTitle": "كيف يعمل",
+    "howItWorks": [
+      {
+        "title": "اختر منتجك",
+        "description": "ختر من مجموعة واسعة من الملابس و تصاميم."
+      },
+      {
+        "title": "خصص تصميمك",
+        "description": "قم بتحميل تصميمك أو اختر من مجموعاتنا المصممة مسبقاً."
+      },
+      {
+        "title": "قدم طلبك",
+        "description": "أكمل طلبك مع إرسال معلومات لتواصل معك لاستلام تصميمك."
+      },
+      {
+        "title": "استلم منتجك",
+        "description": "استمتع بالتوصيل السريع ومنتجات عالية الجودة مباشرة إلى باب منزلك."
+      }
+    ],
+    "cta": {
+      "readyMessage": "هل أنت مستعد لإنشاء تصميمك الخاص؟",
+      "startDesigning": "بدا التصميم",
+      "shopDesigns": "تسوق تصاميمنا",
+      "createCustomDesign": "صوب تصميم ديالك "
+    },
+    "thumbnails": {
+      "altText": "ملابس مخصصة WearGoat",
+      "home": "الصفحة الرئيسية",
+      "aboutUs": "معلومات عنا"
+    }
+  },
+  "cartPage": {
+    "title": "السلة",
+    "meta_description": "شوف و نضم لحوايجك ف السلة ديالك ف WearGoat. زيد الكمية، نقصها، ولا حتى حيد المنتوجات و دفع الحساب.",
+    "empty": "سلتك خاوية.",
+    "back_to_shop": "رجوع للمتجر",
+    "shipping": "التوصيل",
+    "emptyCart": "فرغ السلة",
+    "unit": "دم",
+    "total": "المجموع",
+    "product": "المنتوج",
+    "size": "الحجم",
+    "color": "اللون",
+    "price": "الثمن",
+    "quantity": "الكمية",
+    "subtotal": "المجموع الفرعي"
+  },
+  "wishPage": {
+    "title": "قائمة الأمنيات - احفظ عناصر تفضيلاتك | WearGoat",
+    "metaDescription": "عرض وإدارة العناصر المحفوظة لديك على WearGoat. تتبع منتجاتك المفضلة والوصول إليها بسهولة للشراء في المستقبل.",
+    "ogTitle": "قائمة الأمنيات - احفظ عناصر تفضيلاتك | WearGoat",
+    "ogDescription": "إدارة قائمة الأمنيات لديك على WearGoat. احفظ منتجاتك المفضلة وارجع لشرائها لاحقًا. وصول سهل لعناصر المحفوظة لديك.",
+    "whishInfo": {
+      "title": "قائمة الأمنيات",
+      "emptyStateMessage": "ما كاين حتى شي عنصر فـي قائمة الأمنيات ديالك.",
+      "backToShopButton": "رجوع إلى المتجر",
+      "productRemovedMessage": "المنتج تم إزالته من قائمة الأمنيات."
+    }
+  },
+  "shippingPage": {
+    "shipping": {
+      "title": "معلومات التوصيل",
+      "userName": "الاسم الكامل",
+      "userNamePlaceholder": "أدخل اسمك الكامل",
+      "phoneNumber": "رقم الهاتف",
+      "phoneNumberPlaceholder": "أدخل رقم هاتفك",
+      "address": "العنوان",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "أدخل بريدك الإلكتروني",
+      "postalCode": "الرمز البريدي",
+      "postalCodePlaceholder": "أدخل الرمز البريدي الخاص بك",
+      "gender": "الجنس",
+      "male": "ذكر",
+      "female": "أنثى",
+      "summary": "ملخص الطلب",
+      "totalItems": "عدد العناصر",
+      "totalPrice": "السعر الإجمالي",
+      "deliveryCost": "تكلفة التوصيل",
+      "backToCart": "العودة إلى السلة",
+      "submitOrder": "تأكيد الطلب"
+    },
+    "errors": {
+      "enterUserName": "يرجى إدخال اسمك الكامل.",
+      "enterPhoneNumber": "يرجى إدخال رقم هاتفك.",
+      "phoneNumberNumeric": "رقم الهاتف يجب أن يكون رقمي.",
+      "phoneNumberValid": "رقم الهاتف يجب أن يكون على الأقل 10 أرقام.",
+      "addressRequired": "العنوان مطلوب.",
+      "selectGender": "يرجى تحديد جنسيتك."
+    },
+    "shippingTitle": "معلومات التوصيل - الدفع عند الاستلام | WearGoat",
+    "shippingDescription": "أكمل عملية الشراء في WearGoat مع توصيل سريع وادفع بأمان باستخدام الدفع عند الاستلام. خيارات توصيل موثوقة في المغرب.",
+    "ogTitle": "معلومات التوصيل - الدفع عند الاستلام | WearGoat",
+    "ogDescription": "اطلب منتجاتك المفضلة من WearGoat وادفع باستخدام الدفع عند الاستلام. توصيل سريع وآمن متاح في المغرب."
+  },
+  "billPage": {
+    "title": "فاتورة الطلب | WearGoat - ملابس مخصصة وخدمات الطباعة حسب الطلب",
+    "description": "عرض فاتورة طلبك على WearGoat. تجد تفاصيل طلبك، بما في ذلك العناصر، والمبلغ الإجمالي، ومعلومات الفوترة. خيار الدفع عند التسليم متاح.",
+    "keywords": "فاتورة الطلب، فواتير، ملابس مخصصة، طباعة حسب الطلب، الدفع عند التسليم، WearGoat",
+    "ogTitle": "فاتورة الطلب | WearGoat - ملابس مخصصة وخدمات الطباعة حسب الطلب",
+    "ogDescription": "عرض فاتورة طلبك على WearGoat. تجد تفاصيل طلبك، بما في ذلك العناصر، والمبلغ الإجمالي، ومعلومات الفوترة.",
+    "orderNumber": "رقم الطلب:",
+    "date": "تاريخ:",
+    "total": "الإجمالي:",
+    "paymentMethod": "طريقة الدفع:",
+    "cashOnDelivery": "الدفع عند التسليم",
+    "orderDetails": "تفاصيل الطلب",
+    "product": "منتج",
+    "totalPrice": "الإجمالي",
+    "billingAddress": "عنوان الفوترة",
+    "name": "الاسم",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "contactSoon": "سنتواصل معك قريبًا"
+  },
+  "productPage": {
+    "productNotFound": "المنتج غير موجود",
+    "productNotFoundDesc": "المنتج الذي تبحث عنه غير موجود أو تمت إزالته.",
+    "productTitleTemplate": "{{title}} {{category}} | WearGoat",
+    "productSummary": "{{summary}}",
+    "keywords": "{{title}}, {{category}}, ملابس مخصصة، طباعة حسب الطلب",
+    "productTitle": "عنوان المنتج",
+    "inStock": "متوفر",
+    "outStock": "غير متوفر",
+    "price": "السعر",
+    "currency": "دم",
+    "description": "الوصف",
+    "color": "اللون",
+    "fit": "الملاءمة",
+    "size": "المقاس",
+    "quantity": "الكمية",
+    "addToCart": "أضف إلى السلة",
+    "addToWishlist": "أضف إلى المفضلة",
+    "removeFromWishlist": "إزالة من المفضلة",
+    "buyItNow": "اشترِ الآن",
+    "normalFit": "عادي",
+    "oversizeFit": "أوفر سايز",
+    "productDescription": "وصف المنتج",
+    "shippingInformation": "معلومات الشحن",
+    "productReviews": "مراجعات المنتج",
+    "elegantTrendy": "أنيق وعصري",
+    "shippingPolicy": "سياسة الشحن",
+    "shippingQuality": "جودة الشحن",
+    "soon": "قريباً...",
+    "madeFrom": "مصنوع من قطن عضوي 100% ناعم ولكنه متين",
+    "stormFlap": "غطاء عاصفة داخلي وفتحة سحاب للراحة",
+    "colorVary": "قد تختلف الألوان قليلاً حسب سطوع الشاشة",
+    "harnessCoverage": "يزيد من التغطية للتوافق مع الأحزمة وحزام الورك",
+    "shoulderMotion": "تسمح التماس الأكتاف الأمامية والخلفية بمجموعة كاملة من حركة الكتف",
+    "shippingPolicyDetail1": "خدمة التوصيل ديالنا كاتضمن توصل طلبك في غضون 24 ساعة من الشراء. نحن نولي أهمية للتوصيل السريع والموثوق لضمان رضاك.",
+    "shippingPolicyDetail2": "كنوفروا لك خيار الدفع عند التوصيل لراحتك. يمكنك دفع ثمن الطلب عند وصوله إلى باب منزلك، مما يضمن معاملة آمنة وسهلة.",
+    "shippingPolicyDetail3": "يمكنك إرجاع المنتجات في غضون 7 أيام من استلام الطلب. تأكد من أن المنتج غير مستخدم وفي عبوته الأصلية. اتصل بخدمة العملاء لدينا للحصول على تعليمات الإرجاع.",
+    "shippingQualityDetail": "التزامنا بالجودة يمتد إلى عملية الشحن. نتعامل مع طلبك ونعبئه بعناية لضمان وصوله بحالة ممتازة. إذا كانت لديك أي استفسارات، فإن فريق دعم العملاء لدينا متاح لمساعدتك.",
+    "relatedCategory": "الفئة المرتبطة",
+    "someDesignInDifferentCategories": "بعض التصاميم في فئات مختلفة",
+    "youMayAlsoLike": "قد يعجبك أيضًا",
+    "relatedProduct": "تصاميم المرتبطة"
+  }
+}

@@ -1,0 +1,117 @@
+import React, { useEffect, useState } from "react";
+import {
+  useGetCategorys,
+  useGetCollections,
+} from "../../../api/products/useGetProducts";
+import { useTranslation } from "react-i18next";
+
+import Spinner from "../../GeneralComponents/Spinner";
+import useScrollToSection from "../../../Hooks/useScrollToSection";
+import { useDispatch } from "react-redux";
+import { setCategory, setCollections } from "../../../Admin/api/productSlice";
+
+const CollectionCard = ({ collection, type, scroll, dispatch }) => {
+  const { t } = useTranslation();
+
+  return (
+    collection.status && (
+      <article
+        className="block relative rounded-3xl group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg"
+        role="listitem"
+      >
+        <img
+          src={collection.image}
+          alt={`Collection cover for ${collection.name}`}
+          className="w-full h-[600px] object-cover object-center rounded-3xl transition-all duration-[0.9s] blur-sm md:blur-none md:group-hover:blur-md"
+        />
+        <div className="absolute top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
+          <h2 className="text-3xl font-extrabold w-full">{collection.name}</h2>
+          <button
+            onClick={() => {
+              const categoryName = type === "category" ? collection.name : null;
+              const collectionName =
+                type === "collection" ? collection.name : null;
+              if (categoryName) {
+                dispatch(setCategory(categoryName));
+              }
+
+              if (collectionName) {
+                dispatch(setCollections(collectionName));
+              }
+              scroll("/shop", "shop-display");
+            }}
+            className="font-bold border-[1px] border-solid border-white px-6 py-2 w-[200px] rounded-sm mt-2 transition-all duration-[0.9s] md:hover:bg-slate-500"
+            aria-label={`View ${collection.name} collection`}
+          >
+            {t("collectionsPage.productCount", {
+              count: collection.totalProducts,
+            })}
+          </button>
+        </div>
+      </article>
+    )
+  );
+};
+
+const CollectionsShow = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const [shouldFetch, setShouldFetch] = useState(true);
+  const { data: collections, isLoading: isLoadingCol } = useGetCollections({
+    shouldFetch: shouldFetch,
+  });
+  const { data: categorys, isLoading: isLoadingCat } = useGetCategorys({
+    shouldFetch: shouldFetch,
+  });
+  const { scrollToSection } = useScrollToSection();
+
+  useEffect(() => {
+    if (collections && categorys && shouldFetch) {
+      setShouldFetch(false);
+    }
+  }, [collections, categorys, shouldFetch]);
+
+  return (
+    <>
+      <main className="text-center mt-[50px] py-6 container w-[95%] mx-auto">
+        <section className="my-6 mb-12">
+          <h1 className="text-3xl font-bold">{t("collectionsPage.head")}</h1>
+        </section>
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
+          role="list"
+        >
+          {isLoadingCol ? (
+            <Spinner aria-label="Loading collections" />
+          ) : (
+            collections?.collections?.map((collection, key) => (
+              <CollectionCard
+                key={key}
+                collection={collection}
+                type="collection"
+                scroll={scrollToSection}
+                dispatch={dispatch}
+              />
+            ))
+          )}
+          {isLoadingCat ? (
+            <Spinner aria-label="Loading categories" />
+          ) : (
+            categorys?.categorys?.map((category, key) => (
+              <CollectionCard
+                key={key}
+                collection={category}
+                type="category"
+                scroll={scrollToSection}
+                dispatch={dispatch}
+              />
+            ))
+          )}
+        </div>
+      </main>
+    </>
+  );
+};
+
+export default CollectionsShow;

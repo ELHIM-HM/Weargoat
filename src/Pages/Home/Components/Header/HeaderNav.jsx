@@ -1,0 +1,268 @@
+import React, { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link, useLocation } from "react-router-dom";
+import {
+  faHeart,
+  faCartShopping,
+  faAddressCard,
+} from "@fortawesome/free-solid-svg-icons";
+import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
+const HeaderNav = () => {
+  const { t, i18n } = useTranslation();
+  const scrollToFooter = () => {
+    const footerElement = document.getElementById("footer");
+    if (footerElement) {
+      footerElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const { wishLength } = useSelector((state) => state.wishList);
+  const { cartLength: cartListLength, custom } = useSelector(
+    (state) => state.cartList
+  );
+
+  const [isActive, setIsActive] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth < 768);
+  const [activePath, setActivePath] = useState("");
+  const location = useLocation();
+
+  useEffect(() => {
+    setActivePath(location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const topNotification = document.querySelector("#topNotification");
+      if (topNotification && window.scrollY >= topNotification.offsetHeight) {
+        setIsActive(true);
+      } else {
+        setIsActive(false);
+      }
+    };
+
+    const handleResize = () => {
+      const isMobile = window.innerWidth < 768;
+      setIsMobileView(isMobile);
+      if (!isMobile) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    if (isMobileView && isMobileMenuOpen) {
+      document.querySelector(".nav").addEventListener("mouseout", function () {
+        setIsMobileMenuOpen(false);
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobileView, isMobileMenuOpen]);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  return (
+    <header
+      id="header"
+      className={`px-6 py-0 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
+        ${isActive ? "fixedHeader top-0" : ""}`}
+      aria-label={t("mainNavigation")}
+    >
+      <span
+        className={`${
+          isMobileView
+            ? isMobileMenuOpen
+              ? "bg-black block absolute top-[100px] left-0 h-screen w-screen opacity-80"
+              : "opacity-0 hidden"
+            : "hidden"
+        }`}
+        aria-hidden="true"
+      ></span>
+      <Link
+        onClick={() => {
+          window.scrollTo(0, 0);
+        }}
+        to="/"
+        className="flex items-center"
+        aria-label={t("home")}
+      >
+        <LazyLoadImage
+          className="w-10 h-10"
+          src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/ut350lnz1q3szlqind0p.png"
+          alt="Weargoat Logo"
+          width="auto"
+          height="auto"
+        />
+        {i18n.language !== "ar" && (
+          <LazyLoadImage
+            className="hidden md:block w-20 "
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/tvwat6j9ybopfdbvecyr.png"
+            alt="Weargoat Brand Name"
+            width="auto"
+            height="auto"
+          />
+        )}
+      </Link>
+
+      <nav
+        aria-label={t("mainMenu")}
+        className={`nav absolute top-full 
+        px-4
+          ${i18n.language !== "ar" ? "left-0" : " right-0"}
+        py-5 w-full z-10 bg-white md:relative md:w-fit md:flex md:order-2  ${
+          isMobileView ? (isMobileMenuOpen ? "block" : "hidden") : ""
+        }`}
+      >
+        <ul
+          className="list-none flex flex-col md:flex-row md:items-center"
+          role="list"
+        >
+          <li
+            className={`border-b-[1px] border-solid w-fit ml-1 border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
+              activePath === "/shop" ? "md:after:w-full" : "after:w-0"
+            }`}
+            role="listitem"
+          >
+            <Link
+              to="/shop"
+              className="block p-2"
+              aria-label={t("shop")}
+              onClick={() => {
+                window.scrollTo(0, 0);
+                setActivePath("/shop");
+              }}
+            >
+              {t("shop")}
+            </Link>
+          </li>
+          <li
+            className={`py-1 border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
+          ${activePath === "/collections" ? "md:after:w-full" : "after:w-0"}
+          `}
+            role="listitem"
+          >
+            <Link
+              to="/collections"
+              className="block p-2"
+              aria-label={t("collections")}
+              onClick={() => {
+                window.scrollTo(0, 0);
+                setActivePath("/collections");
+              }}
+            >
+              {t("collections")}
+            </Link>
+          </li>
+          <li
+            className={`py-1 border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
+          ${activePath === "/aboutUs" ? "md:after:w-full" : "after:w-0"}
+          `}
+            role="listitem"
+          >
+            <Link
+              to="/aboutUs"
+              className="block p-2"
+              aria-label={t("aboutUs")}
+              onClick={() => {
+                window.scrollTo(0, 0);
+                setActivePath("/aboutUs");
+              }}
+            >
+              {t("aboutUs")}
+            </Link>
+          </li>
+        </ul>
+      </nav>
+      <div
+        className="cursor-pointer order-3 md:hidden"
+        onClick={toggleMobileMenu}
+        aria-label={t("toggleMobileMenu")}
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="mobile-menu"
+      >
+        <span
+          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
+            isMobileMenuOpen ? "rotate-45 translate-y-[11px]" : ""
+          }`}
+        ></span>
+        <span
+          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded my-[8px] transition-all duration-300 ${
+            isMobileMenuOpen ? "opacity-0" : ""
+          }`}
+        ></span>
+        <span
+          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
+            isMobileMenuOpen ? "-rotate-45 -translate-y-[11px]" : ""
+          }`}
+        ></span>
+      </div>
+      <ul
+        className="flex items-center order-2 md:order-3 space-x-2"
+        role="list"
+        dir={i18n.language === "ar" ? "ltr" : "ltr"}
+      >
+        <li role="listitem">
+          <Link
+            to="#"
+            className="cursor-pointer liHoverColor text-xl relative"
+            aria-label={t("contactUs")}
+            title={t("contactUs")}
+            onClick={scrollToFooter}
+          >
+            <FontAwesomeIcon icon={faAddressCard} size="l" />
+          </Link>
+        </li>
+        <li role="listitem">
+          <Link
+            onClick={() => {
+              window.scrollTo(0, 0);
+            }}
+            to="/wishs"
+            className="cursor-pointer liHoverColor text-xl relative"
+            aria-label={t("wishlist")}
+            title={t("wishlist")}
+          >
+            <FontAwesomeIcon icon={faHeart} size="l" />
+            {wishLength > 0 && (
+              <span className="absolute bottom-0 right-[-5px] bg-black ml-4 z-20 text-white rounded-full text-xs px-1 flex items-center justify-center">
+                {wishLength > 9 ? `+${wishLength}` : wishLength}
+              </span>
+            )}
+          </Link>
+        </li>
+        <li role="listitem">
+          <Link
+            onClick={() => {
+              window.scrollTo(0, 0);
+            }}
+            to="/cart"
+            className="cursor-pointer liHoverColor text-xl relative"
+            aria-label={t("cart")}
+            title={t("cart")}
+          >
+            <FontAwesomeIcon icon={faCartShopping} size="l" />
+            {cartListLength + custom.length > 0 && (
+              <span className="absolute bottom-0 right-[-5px] bg-black ml-4 z-20 text-white rounded-full text-xs px-1 flex items-center justify-center">
+                {cartListLength + custom.length > 9
+                  ? `+${cartListLength + custom.length}`
+                  : cartListLength + custom.length}
+              </span>
+            )}
+          </Link>
+        </li>
+      </ul>
+    </header>
+  );
+};
+
+export default HeaderNav;

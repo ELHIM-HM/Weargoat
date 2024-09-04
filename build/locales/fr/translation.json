@@ -1,0 +1,389 @@
+{
+  "home": "Page d'accueil",
+  "shop": "Magasin",
+  "collections": "Collections",
+  "aboutUs": "À propos de nous",
+  "contactUs": "Contactez-nous",
+  "wishlist": "Liste de souhaits",
+  "cart": "Panier",
+  "topNotification": {
+    "support": "Soutien",
+    "premiumQuality": "Impression de haute qualité",
+    "selectLanguage": "Choisir la langue"
+  },
+  "headerHero": {
+    "slide1": {
+      "title": "T-shirt Rouge/Bleu 2",
+      "promoText": "Offre spéciale : 79DH",
+      "buttonText": "Acheter Rouge/Bleu"
+    },
+    "slide2": {
+      "title": "T-shirt Noir/Blanc 1",
+      "promoText": "Ce mois à partir de 99DH",
+      "buttonText": "Acheter Noir/Blanc"
+    },
+    "slide3": {
+      "title": "T-shirt Vert/Jaune 3",
+      "promoText": "Édition limitée : 129DH",
+      "buttonText": "Acheter Vert/Jaune"
+    },
+    "prevSlide": "Voir la diapositive précédente",
+    "nextSlide": "Voir la diapositive suivante",
+    "shopNowButton": "Acheter maintenant",
+    "altText": "Image de la diapositive de {{title}} montrant une offre promotionnelle",
+    "shopNow": "Acheter maintenant : {{title}}"
+  },
+  "benefits": {
+    "premiumQuality": "Qualité Premium",
+    "customDesigns": "Designs Personnalisés",
+    "fastShipping": "Livraison Rapide",
+    "satisfactionGuarantee": "Satisfaction Garantie"
+  },
+  "categories": {
+    "trendingTshirts": {
+      "title": "T-shirts tendance",
+      "subtitle": "Découvrez les derniers styles",
+      "buttonText": "Achetez maintenant"
+    },
+    "customDesign": {
+      "title": "",
+      "subtitle": "",
+      "buttonText": "Achetez maintenant"
+    },
+    "caps": {
+      "title": "Casquettes",
+      "subtitle": "Classique à contemporain",
+      "buttonText": "Achetez maintenant"
+    },
+    "animeTshirts": {
+      "title": "T-shirts d'Anime",
+      "subtitle": "Stylé et confortable",
+      "buttonText": "Achetez maintenant"
+    }
+  },
+  "featuredProducts": "Produits en Vedette",
+  "latestProducts": "Derniers produits",
+  "checkOutProducts": "Découvrez nos derniers produits",
+  "discount": "Réduction",
+  "sale": "Promotion",
+  "new": "Nouveau",
+  "trend": "Tendance",
+  "addToCart": "Ajouter au Panier",
+  "InCart": "Dans le panier",
+  "addToWishlist": "Ajouter aux Favoris",
+  "days": "Jours",
+  "hours": "Heures",
+  "minutes": "Minutes",
+  "seconds": "Secondes",
+  "customDesign": {
+    "customDesignTitle": "Conception Personnalisée",
+    "customizeYourDesign": "Personnalisez Votre Design",
+    "atLeastOneView": "Vous devez choisir au moins une vue, les autres sont facultatives.",
+
+    "category": "Catégorie",
+    "color": "Couleur",
+    "size": "Taille",
+    "uploadDesignFor": "Téléchargez le Design pour {{view}}",
+    "removeDesign": "Supprimer le Design",
+    "moveUp": "Monter",
+    "moveLeft": "Gauche",
+    "moveDown": "Descendre",
+    "moveRight": "Droite",
+    "scale": "Échelle (%)",
+    "rotation": "Rotation (degrés)",
+    "openSidebar": "Ouvrir la barre latérale",
+    "viewFront": "L'avant",
+    "viewBack": "L'arrière",
+    "T-shirt": "T-shirt",
+    "viewLeftSleeve": "La manche gauche",
+    "viewRightSleeve": "La manche droite",
+    "totalPrice": "Prix total",
+    "submitDesign": "Soumettre le design",
+    "chooseFile": "Choisir un fichier",
+    "noDesignUploaded": "Aucun design téléchargé.",
+    "errorNoFile": "Aucun fichier sélectionné.",
+    "errorInvalidFileType": "Type de fichier invalide. Veuillez télécharger un fichier .png, .jpeg ou .jpg.",
+    "errorFileTooLarge": "Le fichier est trop grand. Veuillez télécharger un fichier de moins de 5 Mo.",
+    "views": {
+      "front": "Devant",
+      "back": "Dos",
+      "leftSleeve": "Manche Gauche",
+      "rightSleeve": "Manche Droite"
+    }
+  },
+  "ourServices": {
+    "heading": "Nos Services",
+    "premiumQualityFabrics": {
+      "title": "Tissus de Haute Qualité",
+      "description": "Nous n'utilisons que les meilleurs matériaux pour nos vêtements, garantissant qu'ils sont confortables, durables et élégants. Profitez d'un excellent ajustement et d'une qualité durable à chaque porté."
+    },
+    "bestPriceInMarket": {
+      "title": "Meilleur Prix du Marché",
+      "description": "Grande qualité à des prix abordables. Nous offrons des produits de premier ordre qui vous offrent le meilleur rapport qualité-prix. Soyez superbe sans vous ruiner."
+    },
+    "innovativePrintingTechnology": {
+      "title": "Technologie d'Impression Innovante",
+      "description": "Notre technologie d'impression avancée donne vie à vos designs avec des couleurs vibrantes et des détails nets. Attendez-vous à rien de moins que le meilleur pour votre style unique."
+    }
+  },
+  "footer": {
+    "contactUs": "N'hésitez pas à nous contacter",
+    "phone": "Téléphone:",
+    "email": "Email:",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "categories": "Catégories",
+    "pages": "Pages",
+    "collections": "Collections",
+    "resources": "Ressources",
+    "allRightsReserved": "Tous droits réservés.",
+  "navigation": {
+    "tshirt": "T-shirts",
+    "hoodie": "Sweats à capuche",
+    "cap": "Casquettes",
+    "home": "Accueil",
+    "shop": "Boutique",
+    "aboutUs": "À propos de nous",
+    "wishlist": "Liste de souhaits",
+    "cart": "Panier",
+    "anime": "Anime",
+    "music": "Musique",
+    "quotes": "Citations",
+    "cars": "Voitures",
+    "women": "Femmes",
+    "shipping": "Expédition",
+    "qa": "FAQ",
+    "privacy": "Confidentialité"
+}
+
+  },
+  "meta": {
+    "title": "Vêtements personnalisés à la demande | WearGoat",
+    "description": "Explorez les vêtements personnalisés à la demande adaptés à votre style. Créez des t-shirts, des sweats à capuche uniques et plus encore avec la plateforme facile à utiliser de WearGoat au Maroc.",
+    "keywords": "vêtements à la demande, t-shirts personnalisés, mode marocaine, sweats personnalisés",
+    "ogTitle": "Vêtements personnalisés à la demande | WearGoat",
+    "ogDescription": "Découvrez les vêtements personnalisés à la demande de WearGoat, adaptés à votre style au Maroc.",
+    "shopPageTitle": "Achetez vos vêtements préférés chez WearGoat | Meilleures Catégories",
+    "shopPageDescription": "Explorez une large gamme de catégories de vêtements, de la mode urbaine à la mode formelle chez WearGoat. Trouvez les meilleures offres et les dernières tendances dans notre boutique.",
+    "shopPageKeywords": "WearGoat, Boutique, Mode, Vêtements, Catégories, Meilleures Offres",
+    "shopOgTitle": "Boutique WearGoat | Catégories de Mode et Offres",
+    "shopOgDescription": "Découvrez les dernières tendances de la mode chez WearGoat. Explorez des catégories comme la mode urbaine, les vêtements formels, et bien plus encore."
+  },
+  "shopPage": {
+    "shopDisplay": "Affichage du shop",
+    "showingProducts": "Affichage de {{count}} produits",
+    "filter": "Filtrer",
+    "sortBy": "Trier par :",
+    "selectOption": "Choisir une option",
+    "new": "Nouveau",
+    "trends": "Tendances",
+    "sales": "Promotions",
+    "discount": "Réduction",
+    "noProductsAvailable": "Aucun produit {{type}} disponible...",
+    "clearAll": "Tout effacer",
+    "Single column": "Colonne unique",
+    "Two columns": "Deux colonnes",
+    "Three columns": "Trois colonnes",
+    "Layout options": "Options de mise en page",
+    "layout": "mise en page",
+    "closeSidebar": "Fermer la barre latérale",
+    "filterSidebar": "Barre latérale de filtrage",
+    "collections": "Collections",
+    "categories": "Catégories",
+    "availability": "Disponibilité",
+    "inStock": "En stock",
+    "outOfStock": "Rupture de stock"
+  },
+  "collectionsPage": {
+    "title": "Toutes les Collections | WearGoat",
+    "head": "Toutes les Collections",
+    "description": "Découvrez toutes nos collections chez WearGoat. Découvrez les derniers designs et achetez vos articles préférés parmi nos collections sélectionnées.",
+    "ogTitle": "Collections | WearGoat",
+    "ogDescription": "Découvrez toutes nos collections chez WearGoat. Découvrez les derniers designs et achetez vos articles préférés parmi nos collections sélectionnées.",
+    "productCount": "{{count}} Produits"
+  },
+  "aboutPage": {
+    "title": "À propos de nous | WearGoat - Vêtements personnalisés et services d'impression à la demande",
+    "description": "Découvrez WearGoat, votre destination incontournable pour des vêtements personnalisés et des services d'impression à la demande. Créez des designs uniques et donnez vie à votre vision.",
+    "keywords": "vêtements sur mesure, t-shirts personnalisés, vêtements personnalisés, vêtements au Maroc, hoodies personnalisés",
+    "ogTitle": "À propos de nous | WearGoat - Vêtements personnalisés et services d'impression à la demande",
+    "ogDescription": "Chez WearGoat, nous proposons des vêtements personnalisés et des services d'impression à la demande pour vous aider à exprimer votre style unique. En savoir plus sur notre mission.",
+    "welcomeMessage": "Bienvenue chez WearGoat",
+    "tagline": "Votre style parfait et personnalisé.",
+    "aboutWearGoat": {
+      "title": "À propos de WearGoat",
+      "paragraph1": "WearGoat est votre destination privilégiée pour des vêtements personnalisés de haute qualité.",
+      "paragraph2": "Nous offrons une large gamme de produits conçus pour s'adapter à votre style unique."
+    },
+    "servicesTitle": "Nos Services",
+    "services": {
+      "preDesignedCollections": "Collections Préconçues",
+      "preDesignedCollectionsDescription": "Parcourez nos collections les plus populaires déjà conçues.",
+      "customDesignUpload": "Télécharger un Design Personnalisé",
+      "customDesignUploadDescription": "Téléchargez vos propres designs et rendez vos vêtements vraiment uniques.",
+      "cashOnDelivery": "Paiement à la livraison",
+      "cashOnDeliveryDescription": "Payez votre commande avec notre option sécurisée de paiement à la livraison.",
+      "personalTouch": "Une touche personnelle",
+      "personalTouchDescription": "Une expérience de service client personnalisée qui rend votre shopping inoubliable."
+    },
+    "howItWorksTitle": "Comment ça marche",
+    "howItWorks": [
+      {
+        "title": "Choisissez votre produit",
+        "description": "Sélectionnez parmi une large gamme de vêtements et de designs."
+      },
+      {
+        "title": "Personnalisez votre design",
+        "description": "Téléchargez votre design ou choisissez parmi nos collections préconçues."
+      },
+      {
+        "title": "Passez votre commande",
+        "description": "Complétez votre commande avec les informations de contact pour recevoir votre design personnalisé."
+      },
+      {
+        "title": "Recevez votre produit",
+        "description": "Profitez d'une livraison rapide et de produits de haute qualité directement à votre porte."
+      }
+    ],
+    "cta": {
+      "readyMessage": "Prêt à créer votre design personnalisé ?",
+      "startDesigning": "Commencer à Concevoir",
+      "shopDesigns": "Parcourez nos designs",
+      "createCustomDesign": "Créez votre Design Personnalisé"
+    },
+    "thumbnails": {
+      "altText": "Vêtements Personnalisés WearGoat",
+      "home": "Accueil",
+      "aboutUs": "À propos de nous"
+    }
+  },
+
+  "cartPage": {
+    "title": "Panier",
+    "meta_description": "Consultez et gérez les articles dans votre panier sur WearGoat. Mettez à jour les quantités, retirez des articles et passez à la caisse.",
+    "empty": "Votre panier est vide.",
+    "back_to_shop": "Retour à la boutique",
+    "product": "Produit",
+    "size": "Taille",
+    "color": "Couleur",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "subtotal": "Sous-total",
+    "shipping": "Livraison",
+    "emptyCart": "Vider le panier",
+    "unit": "Dh",
+    "total": "Total"
+  },
+  "wishPage": {
+    "title": "Liste de souhaits - Enregistrez vos articles préférés | WearGoat",
+    "metaDescription": "Consultez et gérez vos articles enregistrés sur WearGoat. Gardez une trace de vos produits préférés et accédez-y facilement pour de futurs achats.",
+    "ogTitle": "Liste de souhaits - Enregistrez vos articles préférés | WearGoat",
+    "ogDescription": "Gérez votre liste de souhaits sur WearGoat. Enregistrez vos produits préférés et revenez pour les acheter plus tard. Accès facile à vos articles enregistrés.",
+    "whishInfo": {
+      "title": "Liste de Souhaits",
+      "emptyStateMessage": "Vous n'avez aucun article dans votre liste de souhaits.",
+      "backToShopButton": "Retour au Magasin",
+      "productRemovedMessage": "Produit retiré de la liste de souhaits."
+    }
+  },
+  "shippingPage": {
+    "shipping": {
+      "title": "Informations de livraison",
+      "userName": "Nom complet",
+      "userNamePlaceholder": "Entrez votre nom complet",
+      "phoneNumber": "Numéro de téléphone",
+      "phoneNumberPlaceholder": "Entrez votre numéro de téléphone",
+      "address": "Adresse",
+      "email": "Email",
+      "emailPlaceholder": "Entrez votre adresse email",
+      "postalCode": "Code postal",
+      "postalCodePlaceholder": "Entrez votre code postal",
+      "gender": "Genre",
+      "male": "Homme",
+      "female": "Femme",
+      "summary": "Résumé de la commande",
+      "totalItems": "Nombre d'articles",
+      "totalPrice": "Prix total",
+      "deliveryCost": "Coût de livraison",
+      "backToCart": "Retour au panier",
+      "submitOrder": "Valider la commande"
+    },
+    "errors": {
+      "enterUserName": "Veuillez entrer votre nom complet.",
+      "enterPhoneNumber": "Veuillez entrer votre numéro de téléphone.",
+      "phoneNumberNumeric": "Le numéro de téléphone doit être numérique.",
+      "phoneNumberValid": "Le numéro de téléphone doit comporter au moins 10 chiffres.",
+      "addressRequired": "L'adresse est requise.",
+      "selectGender": "Veuillez sélectionner votre genre."
+    },
+    "shippingTitle": "Informations de livraison - Paiement à la livraison | WearGoat",
+    "shippingDescription": "Complétez votre achat chez WearGoat avec une livraison rapide et payez en toute sécurité par paiement à la livraison. Options de livraison fiables au Maroc.",
+    "ogTitle": "Informations de livraison - Paiement à la livraison | WearGoat",
+    "ogDescription": "Commandez vos produits préférés chez WearGoat et payez par paiement à la livraison. Livraison rapide et sécurisée disponible au Maroc."
+  },
+  "billPage": {
+    "title": "Facture de commande | WearGoat - Vêtements personnalisés et services d'impression à la demande",
+    "description": "Consultez votre facture de commande sur WearGoat. Trouvez les détails de votre commande, y compris les articles, le montant total et les informations de facturation. Option de paiement à la livraison disponible.",
+    "keywords": "facture de commande, devis, vêtements personnalisés, impression à la demande, paiement à la livraison, WearGoat",
+    "ogTitle": "Facture de commande | WearGoat - Vêtements personnalisés et services d'impression à la demande",
+    "ogDescription": "Consultez votre facture de commande sur WearGoat. Trouvez les détails de votre commande, y compris les articles, le montant total et les informations de facturation.",
+    "orderNumber": "Numéro de commande :",
+    "date": "Date :",
+    "total": "Total :",
+    "paymentMethod": "Méthode de paiement :",
+    "cashOnDelivery": "Paiement à la livraison",
+    "orderDetails": "Détails de la commande",
+    "product": "Produit",
+    "totalPrice": "Total",
+    "billingAddress": "Adresse de facturation",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "email": "Email",
+    "address": "Adresse",
+    "contactSoon": "Nous vous contacterons bientôt"
+  },
+  "productPage": {
+    "productNotFound": "Produit non trouvé",
+    "productNotFoundDesc": "Le produit que vous recherchez n'existe pas ou a été supprimé.",
+    "productTitleTemplate": "{{title}} {{category}} | WearGoat",
+    "productSummary": "{{summary}}",
+    "keywords": "{{title}}, {{category}}, vêtements personnalisés, impression à la demande",
+    "productTitle": "Titre du produit",
+    "inStock": "EN STOCK",
+    "outStock": "HORS STOCK",
+    "price": "Prix",
+    "currency": "Mad",
+    "description": "Description",
+    "color": "Couleur",
+    "fit": "Coupe",
+    "size": "Taille",
+    "quantity": "Quantité",
+    "addToCart": "Ajouter au panier",
+    "addToWishlist": "Ajouter aux favoris",
+    "removeFromWishlist": "Retirer des favoris",
+    "buyItNow": "Acheter maintenant",
+    "normalFit": "Normal",
+    "oversizeFit": "Oversize",
+    "productDescription": "Description du produit",
+    "shippingInformation": "Informations sur la livraison",
+    "productReviews": "Avis sur le produit",
+    "elegantTrendy": "Élégant & Tendance",
+    "shippingPolicy": "Politique de livraison",
+    "shippingQuality": "Qualité de la livraison",
+    "soon": "Bientôt disponible...",
+    "madeFrom": "Fabriqué en coton organique 100% doux mais durable",
+    "stormFlap": "Patte de tempête intérieure et garage pour la fermeture éclair pour le confort",
+    "colorVary": "La couleur peut légèrement varier en fonction de la luminosité de votre écran",
+    "harnessCoverage": "Augmente la couverture pour la compatibilité avec les harnais et les ceintures",
+    "shoulderMotion": "Les coutures du dos et de l'avant permettent un plein mouvement des épaules",
+    "shippingPolicyDetail1": "Notre service de livraison garantit que vous recevez votre commande dans les 24 heures suivant l'achat. Nous privilégions une expédition rapide et fiable pour garantir votre satisfaction.",
+    "shippingPolicyDetail2": "Nous proposons une option de paiement à la livraison pour votre commodité. Vous pouvez payer votre commande à la livraison, assurant ainsi une transaction sécurisée et sans tracas.",
+    "shippingPolicyDetail3": "Les retours sont acceptés dans les 7 jours suivant la réception de votre commande. Veuillez vous assurer que le produit est inutilisé et dans son emballage d'origine. Contactez notre service client pour obtenir des instructions de retour.",
+    "shippingQualityDetail": "Notre engagement envers la qualité s'étend à notre processus de livraison. Nous manipulons et emballons soigneusement votre commande pour garantir qu'elle arrive en parfait état. Si vous avez des préoccupations, notre équipe de support client est disponible pour vous aider.",
+    "relatedCategory": "Catégorie Associée",
+    "someDesignInDifferentCategories": "Certains designs dans différentes catégories",
+    "youMayAlsoLike": "Vous pourriez aussi aimer",
+    "relatedProduct": "Produit Associé"
+  }
+}
