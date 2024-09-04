@@ -1,0 +1,232 @@
+const Product = require("./../models/productModel");
+const cloudinary = require("./../utils/cloudinaryConfig");
+const { Readable } = require("stream");
+
+// Helper function to upload an image using buffer
+const uploadImage = (fileBuffer) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { resource_type: "image" },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result.secure_url);
+      }
+    );
+
+    // Convert buffer to readable stream
+    const readableStream = new Readable();
+    readableStream.push(fileBuffer);
+    readableStream.push(null); // End of stream
+
+    // Pipe the readable stream to Cloudinary upload stream
+    readableStream.pipe(stream);
+  });
+};
+
+
+
+exports.createProduct = async (req, res) => {
+  const {
+    title,
+    price,
+    type,
+    collections,
+    category,
+    inStock,
+    saleValue,
+    discountValue,
+    description,
+  } = req.body;
+
+  if (
+    !req.files ||
+    !req.files.whiteFront ||
+    !req.files.whiteBack ||
+    !req.files.blackFront ||
+    !req.files.blackBack
+  ) {
+    return res.status(400).json({ error: "All images must be provided." });
+  }
+
+  // Upload images in parallel
+  const [whiteFrontUrl, whiteBackUrl, blackFrontUrl, blackBackUrl] =
+    await Promise.all([
+      uploadImage(req.files.whiteFront[0].buffer),
+      uploadImage(req.files.whiteBack[0].buffer),
+      uploadImage(req.files.blackFront[0].buffer),
+      uploadImage(req.files.blackBack[0].buffer),
+    ]);
+
+  const newProduct = new Product({
+    title,
+    price,
+    images: {
+      white: {
+        front: whiteFrontUrl,
+        back: whiteBackUrl,
+      },
+      black: {
+        front: blackFrontUrl,
+        back: blackBackUrl,
+      },
+    },
+    type,
+    collections,
+    inStock,
+    category,
+    sale: type === "sale" ? { value: saleValue } : undefined,
+    discount: type === "discount" ? { value: discountValue } : undefined,
+    description,
+  });
+
+  await newProduct.save();
+  res.status(201).json(newProduct);
+};
+
+exports.updateProduct = async (req, res) => {
+  const { id } = req.params;
+  const updates = req.body;
+
+  const product = await Product.findById(id);
+  if (!product) {
+    return res.status(404).json({ error: "Product not found" });
+  }
+
+  // Check and update images if provided
+  if (req.files) {
+    const imageUpdates = {};
+
+    if (req.files.whiteFront) {
+      const whiteFrontUrl = await uploadImage(req.files.whiteFront[0].buffer);
+      imageUpdates["images.white.front"] = whiteFrontUrl;
+    }
+    if (req.files.whiteBack) {
+      const whiteBackUrl = await uploadImage(req.files.whiteBack[0].buffer);
+      imageUpdates["images.white.back"] = whiteBackUrl;
+    }
+    if (req.files.blackFront) {
+      const blackFrontUrl = await uploadImage(req.files.blackFront[0].buffer);
+      imageUpdates["images.black.front"] = blackFrontUrl;
+    }
+    if (req.files.blackBack) {
+      const blackBackUrl = await uploadImage(req.files.blackBack[0].buffer);
+      imageUpdates["images.black.back"] = blackBackUrl;
+    }
+
+    // Merge image updates with other updates
+    Object.assign(updates, imageUpdates);
+  }
+
+  // Update the product with the new fields
+  const updatedProduct = await Product.findByIdAndUpdate(id, updates, {
+    new: true,
+  });
+
+  res.status(200).json({
+    message: "Product updated successfully",
+  });
+};
+
+exports.getAllProduct = async (req, res) => {
+  const {
+    page = 1,
+    limit = 10,
+    category,
+    collections,
+    inStock,
+    sortBy,
+    type,
+    selection,
+  } = req.query;
+
+  const query = {};
+
+  if (category) query.category = category;
+  if (collections) query.collections = collections;
+  if (type) query.type = type;
+  if (inStock) query.inStock = inStock;
+  const sort = sortBy ? { [sortBy]: 1 } : { createdAt: -1 };
+
+  let products = [];
+
+  if (selection) {
+    const parsedSelection = JSON.parse(selection);
+
+    for (const { type: typ, count } of parsedSelection) {
+      const selectedProducts = await Product.find({ ...query, type: typ })
+        .sort(sort)
+        .limit(parseInt(count)); // Only fetch the specified count of products
+
+      products = [...products, ...selectedProducts];
+    }
+  } else {
+    products = await Product.find(query)
+      .sort(sort)
+      .skip((page - 1) * limit)
+      .limit(parseInt(limit));
+  }
+
+  const totalProducts = await Product.countDocuments(query);
+
+  res.status(200).json({
+    totalProducts,
+    totalPages: Math.ceil(totalProducts / limit),
+    currentPage: parseInt(page),
+    products,
+  });
+};
+
+exports.getProductBySlug = async (req, res) => {
+  const slug = req.params.id;
+  const product = await Product.findOne({slug : slug});
+
+  if (!product) {
+    return res.status(404).json({ error: "product not found" });
+  }
+  res.status(200).json(product);
+};
+
+exports.deleteProduct = async (req, res) => {
+  const { id } = req.params;
+
+  const product = await Product.findByIdAndDelete(id);
+
+  if (!product) {
+    return res.status(404).json({ error: "product not found" });
+  }
+
+  res.status(200).json({ message: "product deleted successfully" });
+};
+
+exports.searchProducts = async (req, res) => {
+  const { query, limit = 10, page = 1 } = req.query;
+
+  const regex = new RegExp(`^${query}`, "i");
+  const queryObj = {
+    $or: [
+      { category: regex },
+      { collections: regex },
+      { title: regex },
+      { type: regex },
+    ],
+  };
+
+  // const sortBy =
+  //   sortType === "sales"
+  //     ? { sales: sortValue === 'desc' ? -1 : 1 } // -1 for descending, 1 for ascending
+  //     : { createdAt: sortValue === 'desc' ? -1 : 1 };
+
+  // console.log('sortBy : ',sortBy)
+  const products = await Product.find(queryObj)
+    .sort({ createdAt: -1 })
+    .skip((page - 1) * limit)
+    .limit(parseInt(limit));
+
+  const totalProducts = await Product.countDocuments(queryObj);
+
+  res.status(200).json({
+    totalPages: Math.ceil(totalProducts / limit),
+    totalProducts: totalProducts,
+    products,
+  });
+};
