@@ -35,11 +35,11 @@ const Shop = () => {
       <TopNotification />
       <HeaderNav />
       <Thumbnail />
-      <main className="xs:mt-4 sm:mt-6 mt-16">
+      
         <Element name="shop-display">
           <ShopDisplay />
         </Element>
-      </main>
+   
       <LazyLoad
         height={200}
         offset={100}
