@@ -4,6 +4,7 @@ import SectionTitle from "../../GeneralComponents/SectionTitle";
 import CartSwiper from "../../GeneralComponents/swipers/cartSwiper/CartSwiper";
 import Spinner from "../../GeneralComponents/Spinner";
 import { useGetAllProductsQuery } from "../../../Admin/api/productsApiSlice";
+import ProductSkeleton from "../../GeneralComponents/skeleton/ProductSkeleton";
 
 const RelatedCategory = ({ category, id }) => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const RelatedCategory = ({ category, id }) => {
         title={t("productPage.relatedCategory")}
         subTitle={t("productPage.someDesignInDifferentCategories")}
       />
-      {isLoading ? <Spinner /> : <CartSwiper products={products} />}
+      {isLoading ? <ProductSkeleton index={1} /> : <CartSwiper products={products} />}
     </section>
   );
 };

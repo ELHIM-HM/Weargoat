@@ -44,7 +44,7 @@ const HeaderHero = () => {
         "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725371892/xsoogkle9pr4tewdirgu.jpg",
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
-      buttonUrl: "/shop/red-blue", // Static URL
+      buttonUrl: "Cars T-shirt", // Static URL
       category: "t-shirt",
       collections: "cars",
       type: "",
@@ -99,14 +99,14 @@ const HeaderHero = () => {
       <button
         onClick={prevSlide}
         aria-label={t("headerHero.prevSlide")}
-        className="buttonSlide absolute top-1/2 left-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-4 transition-all duration-[0.9s] md:hidden z-30"
+        className="buttonSlide  xs:opacity-30 absolute top-1/2 left-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-4 transition-all duration-[0.9s] md:hidden z-30"
       >
         <FontAwesomeIcon icon={faArrowLeft} size="xl" />
       </button>
       <button
         onClick={nextSlide}
         aria-label={t("headerHero.nextSlide")}
-        className="buttonSlide absolute top-1/2 right-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-4 transition-all duration-300 md:hidden z-30"
+        className="buttonSlide xs:opacity-30 absolute top-1/2 right-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-4 transition-all duration-300 md:hidden z-30"
       >
         <FontAwesomeIcon icon={faArrowRight} size="xl" />
       </button>
@@ -121,14 +121,13 @@ const HeaderHero = () => {
           >
             <div className="w-full h-full relative">
               <LazyLoadImage
-                className="w-full h-full object-cover object-left md:object-center"
+                className="w-full h-full object-cover object-left md:object-center "
                 src={slide.image}
                 alt={t("headerHero.altText", { title: slide.title })}
                 width="auto"
                 height="auto"
               />
-
-              <div className="absolute inset-0 bg-black opacity-0"></div>
+              <div className="absolute inset-0 bg-black xs:opacity-30"></div>
             </div>
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 text-center w-full">
               <div
@@ -138,7 +137,7 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <p className="text-base sm:text-lg md:text-xl font-medium text-[#a5a4a4]">
+                <p className="text-base xs:hidden sm:text-lg md:text-xl font-medium text-[#a5a4a4]">
                   {slide.promoText}
                 </p>
               </div>
@@ -149,12 +148,12 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <h2 className="text-3xl sm:text-5xl md:text-6xl text-wrap font-bold">
+                <h2 className="text-3xl xs:hidden sm:text-5xl md:text-6xl text-wrap font-bold">
                   {formatTitle(slide.title)}
                 </h2>
               </div>
               <div
-                className={`overflow-hidden transition-all duration-500 ease-in-out delay-200 ${
+                className={`overflow-hidden xs:mt-48 transition-all duration-500 ease-in-out delay-200 ${
                   index === currentSlide
                     ? "translate-y-0 opacity-100 z-10"
                     : "translate-y-full opacity-100 z-0"
@@ -168,7 +167,7 @@ const HeaderHero = () => {
                       slide.type
                     )
                   }
-                  className={`mt-6 px-6 py-2 border cursor-pointer border-[#a5a4a4] text-gray-300 text-base rounded hover:border-black hover:text-black transition-all duration-[0.9s] ${
+                  className={`mt-6 px-6 py-2  border cursor-pointer border-[#a5a4a4] text-gray-300 text-base rounded hover:border-black hover:text-black transition-all duration-[0.9s] ${
                     index === currentSlide ? "z-10" : "z-0"
                   }`}
                   aria-label={t("headerHero.shopNow", { title: slide.title })}

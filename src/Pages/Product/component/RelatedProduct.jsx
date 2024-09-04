@@ -5,6 +5,7 @@ import CartSwiper from "../../GeneralComponents/swipers/cartSwiper/CartSwiper";
 
 import Spinner from "../../GeneralComponents/Spinner";
 import { useGetAllProductsQuery } from "../../../Admin/api/productsApiSlice";
+import ProductSkeleton from "../../GeneralComponents/skeleton/ProductSkeleton";
 
 const RelatedProduct = ({ collection, id }) => {
   const { t } = useTranslation();
@@ -21,7 +22,7 @@ const RelatedProduct = ({ collection, id }) => {
         title={t("productPage.relatedProduct")}
         subTitle={t("productPage.youMayAlsoLike")}
       />
-      {isLoading ? <Spinner /> : <CartSwiper products={products} />}
+      {isLoading ? <ProductSkeleton index={1} /> : <CartSwiper products={products} />}
     </section>
   );
 };

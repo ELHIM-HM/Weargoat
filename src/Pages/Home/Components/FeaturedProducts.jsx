@@ -62,7 +62,7 @@ const FeaturedProducts = () => {
     return () => clearInterval(timer);
   }, []);
 
-  if (isLoading) return <Spinner />;
+
 
   // const initialCountdowns = {};
   // data.products.forEach((product) => {
