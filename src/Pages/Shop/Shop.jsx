@@ -16,9 +16,9 @@ const Shop = () => {
     <>
       <Helmet>
         <title>{t("meta.shopPageTitle")}</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        {/* <link rel="icon" href="/assets/brand.png" type="image/png" />
         <link rel="preload" href="/assets/brand.png" as="image" />
-        <link rel="preload" href="/path/to/your/styles.css" as="style" />
+        <link rel="preload" href="/path/to/your/styles.css" as="style" /> */}
         <meta name="description" content={t("meta.shopPageDescription")} />
         <meta name="keywords" content={t("meta.shopPageKeywords")} />
         <meta property="og:title" content={t("meta.shopOgTitle")} />
