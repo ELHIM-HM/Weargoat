@@ -121,6 +121,7 @@ const HeaderHero = () => {
           >
             <div className="w-full h-full relative">
               <LazyLoadImage
+                
                 className="w-full h-full object-cover object-left md:object-center "
                 src={slide.image}
                 alt={t("headerHero.altText", { title: slide.title })}
