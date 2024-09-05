@@ -15,7 +15,6 @@ const ProductSection = ({ product }) => {
   const [selectedSize, setSelectedSize] = useState("M");
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
- 
 
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
@@ -94,16 +93,13 @@ const ProductSection = ({ product }) => {
             >
               {product.title} {product.category}
             </h1>
-            <div className="flex flex-row items-center gap-6">
-              <span className=" text-lg text-gray-500">
-                {product.type} {product.category}
-              </span>
+            <div className="flex flex-row items-center gap-2">
               <span
                 className={`border ${
                   product.inStock
                     ? "border-green-500 text-green-500"
                     : "border-red-400 text-red-400"
-                } text-[12px] flex items-center px-1`}
+                } text-[12px] flex items-center  px-1`}
                 aria-label={
                   product.inStock
                     ? t("productPage.inStock")
@@ -114,6 +110,28 @@ const ProductSection = ({ product }) => {
                 {product.inStock
                   ? t("productPage.inStock")
                   : t("productPage.outStock")}
+              </span>
+              <span>
+                {product.type === "discount" && (
+                  <span className=" bg-red-500  text-white text-[12px] px-3 py-[2px]  z-10">
+                    {t("discount")}
+                  </span>
+                )}
+                {product.type === "sale" && (
+                  <span className=" bg-green-500 text-white text-[12px] px-3 py-[2px]  z-10">
+                    {t("sale")}
+                  </span>
+                )}
+                {product.type === "new" && (
+                  <span className=" bg-blue-500 text-white text-[12px] px-3 py-[2px]  z-10">
+                    {t("new")}
+                  </span>
+                )}
+                {product.type === "trend" && (
+                  <span className=" bg-orange-500 text-white text-[12px] px-3 py-[2px]  z-10">
+                    {t("trend")}
+                  </span>
+                )}
               </span>
             </div>
 
@@ -336,7 +354,11 @@ const ProductSection = ({ product }) => {
                     id="decrement-button"
                     onClick={decreaseQuantity}
                     aria-label="Decrease quantity"
-                    className={`${i18n.language === 'ar' ? "border-l-0 rounded-r-lg" :  "border-r-0 rounded-l-lg"}  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
+                    className={`${
+                      i18n.language === "ar"
+                        ? "border-l-0 rounded-r-lg"
+                        : "border-r-0 rounded-l-lg"
+                    }  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900 dark:text-black"
@@ -367,7 +389,11 @@ const ProductSection = ({ product }) => {
                     id="increment-button"
                     onClick={increaseQuantity}
                     aria-label="Increase quantity"
-                    className={`${i18n.language === 'ar' ? "border-r-0 rounded-l-lg" :  "border-l-0 rounded-r-lg"}  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
+                    className={`${
+                      i18n.language === "ar"
+                        ? "border-r-0 rounded-l-lg"
+                        : "border-l-0 rounded-r-lg"
+                    }  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900"

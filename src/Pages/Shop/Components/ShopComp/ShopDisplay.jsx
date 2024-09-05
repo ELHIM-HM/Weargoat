@@ -98,7 +98,7 @@ export default function ShopDisplay() {
     <section
       ref={shopDisplayRef}
       id="shopDisplay"
-      className="flex relative container mx-auto mt-8"
+      className="flex relative sm:container sm:mx-auto w-full sm:w-lg mt-8"
       aria-labelledby="Products-heading"
     >
       <h1 id="Products-heading" className="sr-only">

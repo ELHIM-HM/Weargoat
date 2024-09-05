@@ -245,9 +245,6 @@ const FeaturedProducts = () => {
                         className="hidden md:inline fontAwesome transition-opacity duration-300"
                       />
                       <span className="text md:hidden transition-opacity duration-300">
-                        {t("addToCart")}
-                      </span>
-                      <span className="text md:hidden transition-opacity duration-300">
                         {isInCart(product._id) ? t("inCart") : t("addToCart")}
                       </span>
                     </button>
