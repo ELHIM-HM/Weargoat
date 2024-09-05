@@ -58,12 +58,15 @@ const App = () => {
 
   useEffect(() => {
     const storedUserId = Cookies.get("user_id");
+ 
     if (storedUserId) {
       dispatch(setUserId(storedUserId));
       fetchUserData(storedUserId);
     } else {
       createNewUser();
     }
+
+
   }, []);
 
   useSocketUserInfo(userId);
@@ -82,14 +85,17 @@ const App = () => {
 
   const createNewUser = async () => {
     try {
-      const { data } = await createUser().unwrap();
-      const newUserId = data.user_id;
-      Cookies.set("user_id", newUserId, { expires: 365 });
+      const newUserId = await createUser().unwrap();
+
+      Cookies.set("user_id", newUserId, {
+        expires: 365,
+      });
       dispatch(setUserId(newUserId));
     } catch (error) {
       console.error("Error creating new user:", error);
     }
   };
+
   const handleBeforeUnload = () => {
     if (userId) {
       const url = `${import.meta.env.VITE_API_BASE_URL}/users/${userId}`;

@@ -50,8 +50,6 @@ const Shipping = () => {
     }
   }, [data]);
 
- 
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -134,14 +132,16 @@ const Shipping = () => {
           })
         );
 
-     
+        const id = userId ? userId : "123";
+        console.log("user id : ", userId);
+        console.log(" id : ", id);
 
         const data = await createOrder({
           cartList,
           customs: customs || [],
           userData,
           totalOrderPrice: totalOrderPrice + selectedCityInfo.deliveredPrice,
-          userId,
+          userId: id,
         }).unwrap();
 
         navigate("/bill", {
@@ -186,8 +186,6 @@ const Shipping = () => {
     handleTotalPrice();
     dispatch(addToTotalPrice(totalPrice));
   }
-
-
 
   return (
     <main className="mt-[100px]">
@@ -489,7 +487,7 @@ const Shipping = () => {
             <p>
               {totalOrderPrice +
                 (selectedCityInfo ? selectedCityInfo.deliveredPrice : 0.0)}{" "}
-                {t("cartPage.unit")}
+              {t("cartPage.unit")}
             </p>
           </div>
         </div>

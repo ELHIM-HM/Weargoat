@@ -40,7 +40,13 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
       providesTags: (result, error, arg) => [{ type: "OrdersStateCount" }],
     }),
     createOrder: builder.mutation({
-      query: ({ cartList, customs, userData, totalOrderPrice, userId }) => ({
+      query: ({
+        cartList,
+        customs,
+        userData,
+        totalOrderPrice,
+        userId = "123",
+      }) => ({
         url: `/orders/${userId}`,
         method: "POST",
         body: { cartList, userData, totalOrderPrice, customs },
