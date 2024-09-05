@@ -8,12 +8,13 @@ const ServiceComp = ({ title, description, image, icon, order = false }) => {
   const [setRef, isVisible] = useIntersectionObserver({ threshold: 0.1 });
   const [hasAnimated, setHasAnimated] = useState(false); // Track animation state
   const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
 
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !isRTL) {
       setHasAnimated(true); // Set animation state to true when element becomes visible
     }
-  }, [isVisible]);
+  }, [isVisible, isRTL]);
 
   return (
     <article
@@ -35,14 +36,12 @@ const ServiceComp = ({ title, description, image, icon, order = false }) => {
             : `md:flex md:justify-center md:mr-16 ${
                 hasAnimated ? "md:animate-slide-in-right" : "md:opacity-0"
               }`
-        }`}
+        } ${isRTL ? "md:opacity-100" : ""}`}
       >
         <LazyLoadImage
           className="rounded-lg object-cover md:w-[200px] md:h-[200px] md:rounded-full lg:w-[300px] lg:h-[300px] xl:w-[400px] xl:h-[400px] 2xl:w-[450px] 2xl:h-[450px]"
           src={image}
           alt={`${title} image`} // More descriptive alt text
-          width="auto"
-          height="auto"
         />
       </div>
       <div
@@ -52,15 +51,13 @@ const ServiceComp = ({ title, description, image, icon, order = false }) => {
                 hasAnimated ? "md:animate-slide-in-left" : "md:opacity-0"
               }`
             : `${hasAnimated ? "md:animate-slide-in-right" : "md:opacity-0"}`
-        } lg:mb-8`}
+        } ${isRTL ? "md:opacity-100" : ""} `}
       >
         {icon && (
           <LazyLoadImage
             className="mt-4 w-[48px] h-[48px] mb-4 lg:w-[64px] lg:h-[64px]"
             src={icon}
             alt={`${title} icon`} // More descriptive alt text
-            width="auto"
-            height="auto"
           />
         )}
         <h2

@@ -15,6 +15,7 @@ const ProductSection = ({ product }) => {
   const [selectedSize, setSelectedSize] = useState("M");
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
+ 
 
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
@@ -335,7 +336,7 @@ const ProductSection = ({ product }) => {
                     id="decrement-button"
                     onClick={decreaseQuantity}
                     aria-label="Decrease quantity"
-                    className="bg-white border border-r-0 border-gray-300 rounded-l-lg p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none"
+                    className={`${i18n.language === 'ar' ? "border-l-0 rounded-r-lg" :  "border-r-0 rounded-l-lg"}  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900 dark:text-black"
@@ -366,7 +367,7 @@ const ProductSection = ({ product }) => {
                     id="increment-button"
                     onClick={increaseQuantity}
                     aria-label="Increase quantity"
-                    className="bg-white border border-l-0 border-gray-300 rounded-r-lg p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none"
+                    className={`${i18n.language === 'ar' ? "border-r-0 rounded-l-lg" :  "border-l-0 rounded-r-lg"}  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900"

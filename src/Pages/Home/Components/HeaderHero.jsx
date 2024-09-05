@@ -41,7 +41,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide1.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725371892/xsoogkle9pr4tewdirgu.jpg",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542131/headerAudi_1_clliii.avif",
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
       buttonUrl: "Cars T-shirt", // Static URL
@@ -52,7 +52,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide2.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725371892/d4nvmoqnjuoi45g3d6mw.jpg",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542132/animeHero_1_lqi9rz.avif",
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
@@ -63,7 +63,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide3.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725371891/neo7muiiuvxmls1spyjy.jpg",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542131/rapHero_1_gkszjx.avif",
       promoText: t("headerHero.slide3.promoText"),
       buttonText: t("headerHero.slide3.buttonText"),
       buttonUrl: "/shop/green-yellow",
@@ -93,7 +93,7 @@ const HeaderHero = () => {
 
   return (
     <section
-      className="relative overflow-hidden h-screen hoverEffect text-white"
+      className="relative overflow-hidden h-[700px] sm:h-screen hoverEffect text-white"
       aria-labelledby="hero-title"
     >
       <button
@@ -119,17 +119,14 @@ const HeaderHero = () => {
             }`}
             aria-hidden={index !== currentSlide}
           >
-            <div className="w-full h-full relative">
-              <LazyLoadImage
-                
-                className="w-full h-full object-cover object-left md:object-center "
-                src={slide.image}
-                alt={t("headerHero.altText", { title: slide.title })}
-                width="auto"
-                height="auto"
-              />
-              <div className="absolute inset-0 bg-black xs:opacity-30"></div>
-            </div>
+            <LazyLoadImage
+              className="w-full h-full object-cover object-left md:object-center "
+              src={slide.image}
+              alt={t("headerHero.altText", { title: slide.title })}
+              width="auto"
+              height="auto"
+            />
+
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 text-center w-full">
               <div
                 className={`overflow-hidden transition-all duration-500 ease-in-out ${
@@ -138,7 +135,7 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <p className="text-base xs:hidden sm:text-lg md:text-xl font-medium text-[#a5a4a4]">
+                <p className="text-base hidden sm:block sm:text-lg md:text-xl font-medium text-[#a5a4a4]">
                   {slide.promoText}
                 </p>
               </div>
@@ -149,18 +146,18 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <h2 className="text-3xl xs:hidden sm:text-5xl md:text-6xl text-wrap font-bold">
+                <h2 className="text-3xl hidden sm:block sm:text-5xl md:text-6xl text-wrap font-bold">
                   {formatTitle(slide.title)}
                 </h2>
               </div>
               <div
-                className={`overflow-hidden xs:mt-48 transition-all duration-500 ease-in-out delay-200 ${
+                className={`overflow-hidden rounded  bg-white w-fit mx-auto py-2  mt-48 sm:mt-0 transition-all duration-500 ease-in-out delay-200 ${
                   index === currentSlide
                     ? "translate-y-0 opacity-100 z-10"
                     : "translate-y-full opacity-100 z-0"
                 }`}
               >
-                <a
+                <button
                   onClick={() =>
                     handleButtonClick(
                       slide.category,
@@ -168,7 +165,7 @@ const HeaderHero = () => {
                       slide.type
                     )
                   }
-                  className={`mt-6 px-6 py-2  border cursor-pointer border-[#a5a4a4] text-gray-300 text-base rounded hover:border-black hover:text-black transition-all duration-[0.9s] ${
+                  className={` px-6    cursor-pointer font-bold    text-black text-base rounded hover:border-black hover:text-black transition-all duration-[0.9s] ${
                     index === currentSlide ? "z-10" : "z-0"
                   }`}
                   aria-label={t("headerHero.shopNow", { title: slide.title })}
@@ -180,7 +177,7 @@ const HeaderHero = () => {
                       i18n.language === "ar" ? "rotate-180 mr-2 " : "ml-2 "
                     }`}
                   />
-                </a>
+                </button>
               </div>
             </div>
           </div>

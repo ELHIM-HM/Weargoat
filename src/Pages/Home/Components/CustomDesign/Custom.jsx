@@ -519,7 +519,9 @@ const Custom = () => {
           <aside
             className={`w-3/4 lg:w-1/3 bg-white p-6 rounded-lg shadow-lg transition-all duration-300 ease-in-out ${
               showSidebar ? "fixed inset-0 z-50" : "hidden lg:block"
-            }`}
+            } `}
+            aria-label="Customization Sidebar"
+            aria-hidden = {!showSidebar}
           >
             <button
               onClick={toggleSidebar}
@@ -555,6 +557,7 @@ const Custom = () => {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
+                  aria-label={t('customDesign.category')}
                 >
                   <option value="T-shirt">{t("customDesign.T-shirt")}</option>
                 </select>
@@ -591,6 +594,7 @@ const Custom = () => {
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
+                  aria-label={t('customDesign.size')}
                 >
                   <option value="S">S</option>
                   <option value="M">M</option>

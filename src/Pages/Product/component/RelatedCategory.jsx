@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import SectionTitle from "../../GeneralComponents/SectionTitle";
 import CartSwiper from "../../GeneralComponents/swipers/cartSwiper/CartSwiper";
-import Spinner from "../../GeneralComponents/Spinner";
 import { useGetAllProductsQuery } from "../../../Admin/api/productsApiSlice";
 import ProductSkeleton from "../../GeneralComponents/skeleton/ProductSkeleton";
 

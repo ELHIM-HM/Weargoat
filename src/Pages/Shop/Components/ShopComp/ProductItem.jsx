@@ -77,7 +77,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   return (
     <div
       key={product._id}
-      className="relative group overflow-hidden shadow-2xl md:shadow-sm md:hover:shadow-2xl pb-6 md:pb-0 md:hover:px-2 transition-all duration-[0.9s]"
+      className="relative group overflow-hidden shadow-2xl md:shadow-sm md:hover:shadow-2xl pb-6 md:pb-0 md:hover:pb-4 md:hover:px-2 transition-all duration-[0.9s]"
     >
       <div
         className="relative"
@@ -104,7 +104,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           </span>
         )}
         <Link
-          className="block relative w-full  aspect-square"
+          className="block relative w-full  aspect-square h-[400px]"
           onClick={() => {
             window.scrollTo(0, 0);
           }}

@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import ServiceComp from "./ServiceComp";
 
 const OurService = () => {
   const { t, i18n } = useTranslation();
+  
 
   return (
     <section

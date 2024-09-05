@@ -104,14 +104,22 @@ const Footer = () => {
             height="auto"
           />
         </div>
-        <h2 id="footer-title" className="text-xl w-fit mx-auto text-[#808080]">
+        <h2 id="footer-title" className="text-xl w-fit mx-auto text-gray-600">
           {t("footer.contactUs")}
         </h2>
         <address className="flex flex-col items-center gap-2 w-fit mx-auto">
           <p className="text-lg">
             <strong>{t("footer.phone")}</strong>{" "}
-            <a href="tel:+0691122944">069 112 2944</a> /{" "}
-            <a href="tel:+0625789636">062 578 9636</a>
+            <div>
+              <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_1}`}>
+                {import.meta.env.VITE_SUPPORT_NUMBER_1}
+              </a>{" "}
+              /{" "}
+              <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_2}`}>
+                {import.meta.env.VITE_SUPPORT_NUMBER_2}
+              </a>{" "}
+              /{" "}
+            </div>
           </p>
           <p className="text-lg">
             <strong>{t("footer.email")}</strong>{" "}
@@ -167,7 +175,7 @@ const Footer = () => {
       <hr className="border-gray-400 mt-6 lg:col-span-6" />
       <div className="flex flex-row justify-center py-4 lg:col-span-6 lg:justify-normal lg:px-8">
         <div className="flex flex-row items-center gap-1">
-          <p className="text-[#808080]">&copy; {currentYear} </p>
+          <p className="text-gray-600">&copy; {currentYear} </p>
           <div className="w-fit mx-auto flex flex-row gap-0.5">
             <LazyLoadImage
               className="w-[16px] h-[16px] object-cover object-center"
@@ -184,7 +192,7 @@ const Footer = () => {
               height="auto"
             />
           </div>
-          <p className="text-[#808080]"> {t("footer.allRightsReserved")}</p>
+          <p className="text-gray-600"> {t("footer.allRightsReserved")}</p>
         </div>
       </div>
     </footer>

@@ -10,7 +10,6 @@ import ProductSection from "./component/ProductSection";
 import ProductDetail from "./component/ProductDetail";
 import RelatedProduct from "./component/RelatedProduct";
 import RelatedCategory from "./component/RelatedCategory";
-import { useDispatch } from "react-redux";
 import { useGetProductBySlugQuery } from "../../Admin/api/productsApiSlice";
 import Spinner from "../GeneralComponents/Spinner";
 import LazyLoad from "react-lazyload";
@@ -24,8 +23,6 @@ const Product = () => {
       setProduct(location.state.product);
     }
   }, [location.state]);
-
-  console.log("slug : ", slug);
 
   const { data, isLoading } = useGetProductBySlugQuery(slug, {
     skip: !!product,
@@ -50,8 +47,29 @@ const Product = () => {
             name="description"
             content={t("productPage.productNotFoundDesc")}
           />
-          <meta name="robots" content="noindex, nofollow" />
+
+          <link
+            rel="icon"
+            href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+            type="image/avif"
+          />
+
+          <link
+            rel="canonical"
+            href={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
+          />
+
+          <meta
+            property="og:url"
+            content={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
+          />
+
+          <meta
+            property="og:image"
+            content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+          />
         </Helmet>
+
         <TopNotification />
         <HeaderNav />
         <section aria-labelledby="no-product" role="alert">
@@ -75,7 +93,7 @@ const Product = () => {
         <meta
           name="description"
           content={t("productPage.productSummary", {
-            summary: product.summary,
+            summary: product.description,
           })}
         />
         <meta
@@ -89,17 +107,29 @@ const Product = () => {
         <meta
           property="og:description"
           content={t("productPage.productSummary", {
-            summary: product.summary,
+            summary: product.description,
           })}
         />
         <meta property="og:image" content={product.images.black.front} />
         <meta
           property="og:url"
-          content={`https://www.weargoat.store/product/${product.id}`}
+          content={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
         />
         <meta property="og:type" content="product" />
+
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
+
+        <link
+          rel="canonical"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
+        />
+
         {/* Facebook and Instagram Meta Tags */}
-        <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
+        <meta property="fb:app_id" content={import.meta.env.VITE_FACEBOOK_ID} />
         <meta property="og:site_name" content="WearGoat" />
 
         {/* Structured Data for a Product */}
@@ -109,7 +139,7 @@ const Product = () => {
               "@context": "https://schema.org",
               "@type": "Product",
               "name": "${product.title}",
-              "description": "${product.summary}",
+              "description": "${product.description}",
               "image": "${product.images.black.front}",
               "brand": {
                 "@type": "Brand",
@@ -118,7 +148,7 @@ const Product = () => {
               "sku": "${product.sku}",
               "offers": {
                 "@type": "Offer",
-                "url": "https://www.weargoat.store/product/${product.id}",
+                "url": ${import.meta.env.VITE_DOMAIN_NAME}product/${slug},
                 "priceCurrency": "MAD",
                 "price": "${product.price}",
                 "itemCondition": "https://schema.org/NewCondition",
@@ -138,13 +168,14 @@ const Product = () => {
               "@context": "https://schema.org",
               "@type": "Organization",
               "name": "WearGoat",
-              "url": "https://www.weargoat.store/",
-              "logo": "https://www.weargoat.store/logo.jpg",
-              "sameAs": [
-                "https://www.facebook.com/weargoat",
-                "https://www.instagram.com/weargoat_official",
-                "https://www.tiktok.com/@weargoat"
-              ]
+              "url": ${import.meta.env.VITE_DOMAIN_NAME},
+            
+        "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            "sameAs": [
+              ${import.meta.env.VITE_FACEBOOK_LINK}
+              ${import.meta.env.VITE_INSTAGRAM_LINK}
+              ${import.meta.env.VITE_TIKTOK_LINK}
+            ],
             }
           `}
         </script>
@@ -155,7 +186,7 @@ const Product = () => {
       <LazyLoad height={300} offset={200} once>
         <ProductDetail
           title={product.title}
-          description={product.summary}
+          description={product.description}
           category={product.category}
           image={product.images.black.front}
         />

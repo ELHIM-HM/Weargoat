@@ -36,42 +36,8 @@ const ProductDetail = ({ description, image, title, category }) => {
         <LazyLoadImage
           src={image}
           alt={t("productPage.elegantTrendy")}
-          className="w-full object-cover rounded-3xl lg:w-[600px] lg:h-[350px]"
-          width="auto"
-          height="auto"
+          className="w-full object-cover rounded-3xl lg:w-[500px] lg:h-[350px]"
         />
-        {/* <div className="absolute top-1/3 right-14 transform -translate-y-1/2 translate-x-1/2">
-          <div className="relative flex items-center justify-center ">
-            <img
-              src={qualityClothes}
-              alt={t("productPage.elegantTrendy")}
-              className="w- h-[490px] rounded-full border-4 border-white shadow-lg"
-            />
-          </div>
-          <div>
-            <svg
-              className="absolute inset-0 w-full h-full"
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <path
-                  id="circlePath"
-                  d="
-        M 47, 12
-        a 20,20 0 1,1 0,75
-        a 20,20 0 1,1 0,-75
-      "
-                />
-              </defs>
-              <text fill="white" className="text-[9px] font-semibold">
-                <textPath href="#circlePath" startOffset="0%">
-                  {t("productPage.premium")} {title} {category}
-                </textPath>
-              </text>
-            </svg>
-          </div>
-        </div> */}
       </div>
     </div>
   );

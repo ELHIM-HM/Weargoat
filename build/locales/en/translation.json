@@ -13,13 +13,13 @@
   },
   "headerHero": {
     "slide1": {
-      "title": "Car T-shirts",
-      "promoText": "Special offer: 129DH",
+      "title": "T-shirt Red/Blue 2",
+      "promoText": "Special offer: 79DH",
       "buttonText": "Shop Red/Blue"
     },
     "slide2": {
-      "title": "Anime T-shirts",
-      "promoText": "This month from 129DH",
+      "title": "T-shirt Black/White 1",
+      "promoText": "This month from 99DH",
       "buttonText": "Shop Black/White"
     },
     "slide3": {
@@ -157,14 +157,14 @@
     }
   },
   "meta": {
-    "title": "Custom Print-on-Demand Clothing | WearGoat",
-    "description": "Explore custom print-on-demand clothing tailored to your style. Create unique t-shirts, hoodies, and more with WearGoat's easy-to-use platform in Morocco.",
-    "keywords": "print-on-demand clothing, custom t-shirts, Moroccan fashion, custom hoodies",
-    "ogTitle": "Custom Print-on-Demand Clothing | WearGoat",
-    "ogDescription": "Discover WearGoat's custom print-on-demand clothing, tailored to your style in Morocco.",
+    "title": "Custom Print-on-Demand T-Shirts & More | WearGoat Morocco",
+    "description": "Discover WearGoat's custom print-on-demand t-shirts, and more. Tailor your style with our easy-to-use platform in Morocco. Satisfaction guaranteed!",
+    "keywords": "weargoat, weargoat store, weargoat home, market print, promo print, mega print, printcenter, multiprint, mix print, clothing stores near me, high quality custom t shirt, personalized, print on demand maroc, print on demand morocco, print shop near me, printing near me, printing services, t print, t shirt a personnaliser, t shirt anime, t shirt with logo, t shirt basic, t shirt white, t shirt california, t shirt high neck, t shirt design, t shirt design arabic, t shirt bulk morocco, t shirt supplier, t shirt men, t shirt men sale, t shirt printed, t shirt black, t shirt black oversize, t shirt oversize white, t shirt oversize women, t shirt oversize men, t shirt cheap, t shirt personalized, t shirt custom, t shirt advertising, tee shirt, tee shirt 3xl, tee shirt white, tee shirt casablanca, tee shirt cotton, tee shirt women, tee shirt simple, tee shirts, tee shirts custom",
+    "ogTitle": "Custom Print-on-Demand T-Shirts & More | WearGoat Morocco",
+    "ogDescription": "Discover WearGoat's custom print-on-demand t-shirts, and more. Tailor your style with our easy-to-use platform in Morocco. Satisfaction guaranteed!",
     "shopPageTitle": "Shop Your Favorite Fashion at WearGoat | Best Categories",
     "shopPageDescription": "Explore a wide range of clothing categories, from streetwear to formal fashion at WearGoat. Find the best deals and latest trends in our shop.",
-    "shopPageKeywords": "WearGoat, Shop, Fashion, Clothing, Categories, Best Deals",
+    "shopPageKeywords": "weargoat, weargoat shop,compression shirt, custom print t shirt, custom printing shirt, custom t shirts, t shirt 100 cotton, t shirt white printed men, t shirt white oversize, t shirt cotton men, t shirt design, t shirt bulk morocco, t shirt women, t shirt men long, t shirt men long sleeve, t shirt printed back, t shirt large, t shirt long, t shirt long men, t shirt half long sleeve men, t shirt black, t shirt oversize women, t shirt oversize men, t shirt sport men, t shirt custom fit, t shirt sale, t shirt clothing, t shirt xxxl",
     "shopOgTitle": "WearGoat Shop | Fashion Categories and Deals",
     "shopOgDescription": "Discover the latest fashion trends at WearGoat. Explore categories like streetwear, formal clothing, and more."
   },
@@ -197,6 +197,7 @@
     "title": "All Collections | WearGoat",
     "head": "All Collections",
     "description": "Explore all our collections at WearGoat. Discover the latest designs and shop your favorite items from our curated collections.",
+    "keywords": "weargoat, weargoat collections, market print, promo print, mega print, printcenter, multiprint, mix print, custom print t shirt, custom printing shirt, high quality custom t shirt, print on demand maroc, print on demand morocco, printing services, t shirt design, t shirt design arabic, t shirt bulk morocco, t shirt supplier, t shirt men, t shirt men sale, t shirt printed, t shirt black, t shirt oversize white, t shirt oversize women, t shirt oversize men, t shirt custom, tee shirts custom",
     "ogTitle": "Collections | WearGoat",
     "ogDescription": "Explore all our collections at WearGoat. Discover the latest designs and shop your favorite items from our curated collections.",
     "productCount": "{{count}} Products"
@@ -205,7 +206,7 @@
   "aboutPage": {
     "title": "About Us | WearGoat - Custom Clothing and Print-on-Demand Services",
     "description": "Discover WearGoat, your go-to destination for custom clothing and print-on-demand services. Create unique designs and bring your vision to life.",
-    "keywords": "custom clothing, custom t-shirts, personalized apparel, clothing in Morocco, custom hoodies",
+    "keywords": "weargoat, weargoat store, weargoat about us, weargoat story,clothing stores near me, personalized, high quality custom t shirt, print on demand maroc, print on demand morocco, printing services, tee shirt casablanca, tee shirt cotton, tee shirts, tee shirts custom",
     "ogTitle": "About Us | WearGoat - Custom Clothing and Print-on-Demand Services",
     "ogDescription": "At WearGoat, we offer custom clothing and print-on-demand services to help you express your unique style. Learn more about our mission.",
     "welcomeMessage": "Welcome to WearGoat",
@@ -298,6 +299,7 @@
       "emailPlaceholder": "Enter your email address",
       "postalCode": "Postal Code",
       "postalCodePlaceholder": "Enter your postal code",
+      "city": "The City",
       "gender": "Gender",
       "male": "Male",
       "female": "Female",
@@ -343,7 +345,8 @@
     "contactSoon": "We'll contact you soon"
   },
   "productPage": {
-    "productNotFound": "Product not found",
+    "productNotFound": "Product not found",    
+    "premium":  "Premium",
     "productNotFoundDesc": "The product you are looking for does not exist or has been removed.",
     "productTitleTemplate": "{{title}} {{category}} | WearGoat",
     "productSummary": "{{summary}}",
@@ -384,5 +387,10 @@
     "someDesignInDifferentCategories": "Some designs in different categories",
     "youMayAlsoLike": "You may also like",
     "relatedProduct": "Related Product"
+  },  "notFoundPage": {
+    "title": "Page not found",
+    "message": "Sorry, we couldn’t find the page you’re looking for.",
+    "goHome": "Go back home"
   }
+
 }

@@ -10,6 +10,7 @@ import { setHomeProduct } from "../../../Admin/api/productSlice";
 import { addToCart } from "../../../Admin/api/cart/cartSlice";
 import { addToWish, removeFromWish } from "../../../Admin/api/wishs/wishSlice";
 import ProductSkeleton from "../../GeneralComponents/skeleton/ProductSkeleton";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 const FeaturedProducts = () => {
   const { t, i18n } = useTranslation(); // Get translation function and language
@@ -61,8 +62,6 @@ const FeaturedProducts = () => {
 
     return () => clearInterval(timer);
   }, []);
-
-
 
   // const initialCountdowns = {};
   // data.products.forEach((product) => {
@@ -129,7 +128,7 @@ const FeaturedProducts = () => {
           : homeProducts?.map((product) => (
               <div
                 key={product._id}
-                className="relative group overflow-hidden shadow-2xl md:shadow-sm md:hover:shadow-2xl pb-6 md:pb-3 md:hover:pb-6 transition-all duration-300"
+                className="relative group overflow-hidden w-full shadow-2xl md:shadow-sm md:hover:shadow-2xl pb-6 md:pb-3 md:hover:pb-6 transition-all duration-300"
               >
                 <div
                   className="relative"
@@ -137,31 +136,31 @@ const FeaturedProducts = () => {
                   role="group"
                 >
                   {product.type === "discount" && (
-                    <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-3 py-1 z-10">
+                    <span className="absolute top-2 left-2 bg-red-600 text-white text-xs px-3 py-1 z-10">
                       {t("discount")}
                     </span>
                   )}
                   {product.type === "sale" && (
-                    <span className="absolute top-2 left-2 bg-green-500 text-white text-xs px-3 py-1 z-10">
+                    <span className="absolute top-2 left-2 bg-green-600 text-white text-xs px-3 py-1 z-10">
                       {t("sale")}
                     </span>
                   )}
                   {product.type === "new" && (
-                    <span className="absolute top-2 left-2 bg-blue-500 text-white text-xs px-3 py-1 z-10">
+                    <span className="absolute top-2 left-2 bg-blue-600 text-white text-xs px-3 py-1 z-10">
                       {t("new")}
                     </span>
                   )}
                   {product.type === "trend" && (
-                    <span className="absolute top-2 left-2 bg-orange-500 text-white text-xs px-3 py-1 z-10">
+                    <span className="absolute top-2 left-2 bg-orange-600 text-white text-xs px-3 py-1 z-10">
                       {t("trend")}
                     </span>
                   )}
                   <Link
-                    className="block relative w-full h-[490px] aspect-square"
+                    className="block relative w-full h-[300px] aspect-square"
                     to={`/product/${product.slug}`}
                     state={{ product }}
                   >
-                    <img
+                    <LazyLoadImage
                       src={
                         selectedColor[product._id] === "black"
                           ? product.images.black.front
@@ -170,7 +169,7 @@ const FeaturedProducts = () => {
                       alt={`Front view of ${product.title}`}
                       className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
                     />
-                    <img
+                    <LazyLoadImage
                       src={
                         selectedColor[product._id] === "black"
                           ? product.images.black.back

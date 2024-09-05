@@ -14,15 +14,21 @@ const AboutUs = () => {
     <>
       <Helmet>
         <title>{t("aboutPage.title")}</title>
-        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
 
         <meta name="description" content={t("aboutPage.description")} />
 
         <meta name="keywords" content={t("aboutPage.keywords")} />
 
-        <link rel="canonical" href="https://www.weargoat.store/aboutUs" />
+        <link
+          rel="canonical"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}aboutUs`}
+        />
 
-        <meta name="robots" content="index, follow" />
 
         {/* Open Graph / Meta */}
         <meta property="og:title" content={t("aboutPage.ogTitle")} />
@@ -30,30 +36,33 @@ const AboutUs = () => {
           property="og:description"
           content={t("aboutPage.ogDescription")}
         />
-        <meta property="og:url" content="https://www.weargoat.store/aboutUs" />
-        <meta property="og:type" content="website" />
-        {/* <meta
-          property="og:image"
-          content="https://www.weargoat.store/assets/metaImage.png"
-        /> */}
         <meta
-          property="fb:app_id"
-          content="YOUR_FACEBOOK_APP_ID" // Replace with your actual Facebook App ID
+          property="og:url"
+          content={`${import.meta.env.VITE_DOMAIN_NAME}aboutUs`}
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:image"
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
 
+        <meta property="fb:app_id" content={import.meta.env.VITE_FACEBOOK_ID} />
+
         {/* Structured Data for a Clothing Store */}
-            {/* "logo": "https://www.weargoat.store/assets/brand.png", */}
+
         <script type="application/ld+json">
           {`
           {
             "@context": "https://schema.org",
             "@type": "ClothingStore",
             "name": "WearGoat",
-            "url": "https://www.weargoat.store/aboutUs",
+            "url": ${import.meta.env.VITE_DOMAIN_NAME},
+            
+            "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             "sameAs": [
-              "https://www.facebook.com/weargoat",
-              "https://www.instagram.com/weargoat_official",
-              "https://www.tiktok.com/@weargoat"
+              ${import.meta.env.VITE_FACEBOOK_LINK}
+              ${import.meta.env.VITE_INSTAGRAM_LINK}
+              ${import.meta.env.VITE_TIKTOK_LINK}
             ],
             "description": "${t("aboutPage.description")}"
           }

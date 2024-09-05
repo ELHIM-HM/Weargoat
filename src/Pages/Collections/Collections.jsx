@@ -13,12 +13,18 @@ const Collections = () => {
     <>
       <Helmet>
         <title>{t("collectionsPage.title")}</title>
-        <link rel="icon" href="/assets/brand.png" type="image/png" />
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
 
         <meta name="description" content={t("collectionsPage.description")} />
-        <link rel="canonical" href="https://www.weargoat.store/collections" />
-
-        <meta name="robots" content="index, follow" />
+        <meta name="keywords" content={t("collectionsPage.keywords")} />
+        <link
+          rel="canonical"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}collections`}
+        />
 
         <meta property="og:title" content={t("collectionsPage.ogTitle")} />
         <meta
@@ -27,11 +33,12 @@ const Collections = () => {
         />
         <meta
           property="og:image"
-          content="https://www.weargoat.store/assets/metaImage.png"
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
+
         <meta
           property="og:url"
-          content="https://www.weargoat.store/collections"
+          content={`${import.meta.env.VITE_DOMAIN_NAME}collections`}
         />
         <meta property="og:type" content="website" />
       </Helmet>

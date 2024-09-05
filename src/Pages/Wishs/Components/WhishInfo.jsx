@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 
 const whishInfo = () => {
   const { t, i18n } = useTranslation();
- 
+
   const [selectedColor, setSelectedColor] = useState({});
   const handleColorChange = (productId, color) => {
     setSelectedColor((prevState) => ({
@@ -47,7 +47,7 @@ const whishInfo = () => {
           aria-live="polite"
           className="flex justify-center items-center flex-col h-[70vh]"
         >
-          <p className="text-2xl opacity-[0.8]">
+          <p className="text-2xl opacity-[0.8] text-center">
             {t("wishPage.whishInfo.emptyStateMessage")}
           </p>
           <Link

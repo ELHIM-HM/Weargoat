@@ -13,11 +13,18 @@ const Cart = () => {
     <>
       <Helmet>
         <title>{t("cartPage.title")} | WearGoat</title>
-        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
+
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
 
         <meta name="description" content={t("cartPage.meta_description")} />
-        <link rel="canonical" href="https://www.weargoat.store/cart" />
-        <meta name="robots" content="noindex, nofollow" />
+        <link
+          rel="canonical"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}cart`}
+        />
         <meta
           property="og:title"
           content={`${t("cartPage.title")} | WearGoat`}
@@ -26,18 +33,20 @@ const Cart = () => {
           property="og:description"
           content={t("cartPage.meta_description")}
         />
-        {/* <meta
+        <meta
           property="og:image"
-          content="https://www.weargoat.store/assets/metaImage.png"
-        /> */}
-        <meta property="og:url" content="https://www.weargoat.store/cart" />
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+        />
+        <meta
+          property="og:url"
+          content={`${import.meta.env.VITE_DOMAIN_NAME}cart`}
+        />
         <meta property="og:type" content="website" />
       </Helmet>
       <TopNotification />
       <HeaderNav />
       <CartShow />
       <Footer />
-      
     </>
   );
 };

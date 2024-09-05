@@ -22,7 +22,7 @@ const TopNotification = () => {
   return (
     <header
       id="topNotification"
-      className="mx-5 flex items-center justify-between px-2"
+      className="mx-5 py-2 md:py-0 flex items-center justify-between px-2"
       aria-label={t("topNotification.support")}
     >
       <Link

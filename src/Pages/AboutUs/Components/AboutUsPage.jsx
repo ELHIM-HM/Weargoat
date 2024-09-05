@@ -52,7 +52,7 @@ const AboutUsPage = () => {
           <h2 className="text-3xl font-bold text-center mb-12">
             {t("aboutPage.servicesTitle")}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
             <div className="text-center" role="listitem">
               <FontAwesomeIcon
                 icon={faTshirt}
@@ -128,16 +128,16 @@ const AboutUsPage = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">{t("aboutPage.cta.readyMessage")}</h2>
           <p className="text-xl mb-8">{t("aboutPage.cta.startDesigning")}</p>
-          <div className="space-x-1">
+          <div className="space-x-1 ">
             <Link
               to="/shop"
-              className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-2"
+              className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-2 md:my-0"
               aria-label={t("aboutPage.cta.shopDesigns")}
             >
               {t("aboutPage.cta.shopDesigns")}
             </Link>
             <button
-              className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300"
+              className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-4 md:my-0"
               onClick={() =>
                 scrollToSection("/", "customDesign", null, null, null)
               }

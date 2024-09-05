@@ -22,54 +22,58 @@ const Home = () => {
     <>
       <Helmet>
         <title>{t("meta.title")}</title>
-        {/* <link rel="icon" href="/assets/brand.png" type="image/png" /> */}
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
         <meta name="description" content={t("meta.description")} />
         <meta name="keywords" content={t("meta.keywords")} />
-        <link rel="canonical" href="https://www.weargoat.store/" />
+        <link rel="canonical" href={import.meta.env.VITE_DOMAIN_NAME} />
 
         {/* Hreflang for Multilingual SEO */}
         <link
           rel="alternate"
-          href="https://www.weargoat.store/ar"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}ar`}
           hreflang="ar"
         />
         <link
           rel="alternate"
-          href="https://www.weargoat.store/fr"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}fr`}
           hreflang="fr"
         />
         <link
           rel="alternate"
-          href="https://www.weargoat.store/en"
+          href={`${import.meta.env.VITE_DOMAIN_NAME}er`}
           hreflang="en"
         />
 
         {/* Open Graph / Facebook */}
         <meta property="og:title" content={t("meta.ogTitle")} />
         <meta property="og:description" content={t("meta.ogDescription")} />
-        <meta property="og:url" content="https://www.weargoat.store/" />
+        <meta property="og:url" content={import.meta.env.VITE_DOMAIN_NAME} />
         <meta property="og:type" content="website" />
-        {/* <meta
+        <meta
           property="og:image"
-          content="https://www.weargoat.store/assets/metaImage.png"
-        /> */}
-        <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+        />
+        <meta property="fb:app_id" content={import.meta.env.VITE_FACEBOOK_ID} />
 
         {/* Structured Data for Clothing Store */}
 
-        {/* "logo": "https://www.weargoat.store/assets/brand.png", */}
         <script type="application/ld+json">
           {`
           {
             "@context": "https://schema.org",
             "@type": "ClothingStore",
             "name": "WearGoat",
-            "url": "https://www.weargoat.store/",
+            "url": ${import.meta.env.VITE_DOMAIN_NAME},
             
+        "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             "sameAs": [
-              "https://www.facebook.com/weargoat",
-              "https://www.instagram.com/weargoat_official",
-              "https://www.tiktok.com/@weargoat"
+              ${import.meta.env.VITE_FACEBOOK_LINK}
+              ${import.meta.env.VITE_INSTAGRAM_LINK}
+              ${import.meta.env.VITE_TIKTOK_LINK}
             ],
             "description": "${t("meta.description")}",
             "address": {
@@ -78,8 +82,8 @@ const Home = () => {
               "addressCountry": "MA"
             },
             "telephone": [
-              "+212-691122944",
-              "+212-625789636"
+              ${import.meta.env.VITE_SUPPORT_NUMBER_1},
+              ${import.meta.env.VITE_SUPPORT_NUMBER_2},
             ],
             "priceRange": "MAD"
           }

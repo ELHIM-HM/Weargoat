@@ -161,12 +161,17 @@
   "meta": {
     "title": "Vêtements personnalisés à la demande | WearGoat",
     "description": "Explorez les vêtements personnalisés à la demande adaptés à votre style. Créez des t-shirts, des sweats à capuche uniques et plus encore avec la plateforme facile à utiliser de WearGoat au Maroc.",
-    "keywords": "vêtements à la demande, t-shirts personnalisés, mode marocaine, sweats personnalisés",
+
+    "keywords": "achat t shirt homme, acheter t shirt, acheter t shirt personnalisé, casablanca clothing, creation t shirt, créer son t shirt, custom print t shirt, custom printing shirt, custom t shirts, impression sur t shirt, impression sur tee shirt, impression t shirt, impression tee shirt, personalized, personnalisation t shirt, personnaliser t shirt, print on demand maroc, print on demand morocco, tee shirts custom, t shirt personnalisé, t shirt personnalisés, t shirt printing, t shirt publicitaire, t shirt sur mesure, impression t shirt personnalisé, print shop near me, printing near me, printing services, casquette avec logo, one way impression, fast printing, high quality custom t shirt",
+
+
     "ogTitle": "Vêtements personnalisés à la demande | WearGoat",
     "ogDescription": "Découvrez les vêtements personnalisés à la demande de WearGoat, adaptés à votre style au Maroc.",
+
     "shopPageTitle": "Achetez vos vêtements préférés chez WearGoat | Meilleures Catégories",
     "shopPageDescription": "Explorez une large gamme de catégories de vêtements, de la mode urbaine à la mode formelle chez WearGoat. Trouvez les meilleures offres et les dernières tendances dans notre boutique.",
-    "shopPageKeywords": "WearGoat, Boutique, Mode, Vêtements, Catégories, Meilleures Offres",
+    "shopPageKeywords": "WearGoat, Boutique, achat tee shirt homme, acheter t shirt en gros, acheter t shirt homme, acheter t shirt maroc, casablanca tee shirt, casablanca tee shirt homme, compression shirt, tee shirts, tee shirts longs femme, t shirt homme, t shirt homme basic, t shirt homme col v, t shirt homme coton, t shirt homme long, t shirt homme manches longues, t shirt homme oversize, t shirt homme maroc, t shirt blanc homme, t shirt blanc imprimé homme, t shirt noir homme, t shirt oversize homme, oversize t shirt homme, oversize t shirt maroc, oversized t shirt, t shirt slim, t shirt sport homme, t shirt 100 coton, t shirt a personnaliser, t shirt anime, t shirt basique homme, t shirt col montant, t shirt coton homme, t shirt long, t shirt manches mi longue homme, t shirt pas cher, t shirt tres cher, tee shirt blanc homme, tee shirt femme, tee shirt homme basic, tee shirt homme livraison rapide, tee shirt homme marque, tee shirt homme original, tee shirt homme pas cher",
+
     "shopOgTitle": "Boutique WearGoat | Catégories de Mode et Offres",
     "shopOgDescription": "Découvrez les dernières tendances de la mode chez WearGoat. Explorez des catégories comme la mode urbaine, les vêtements formels, et bien plus encore."
   },
@@ -199,6 +204,8 @@
     "title": "Toutes les Collections | WearGoat",
     "head": "Toutes les Collections",
     "description": "Découvrez toutes nos collections chez WearGoat. Découvrez les derniers designs et achetez vos articles préférés parmi nos collections sélectionnées.",
+    "keywords": "achat t shirt, acheter t shirt en gros, casablanca tee shirt, tee shirt 3xl, t shirt basic, t shirt basic homme, t shirt blanc coton epais, t shirt blanc femme, t shirt blanc oversize, t shirt brodé personnalisé, t shirt california, t shirt design, t shirt design arabic, t shirt en gros maroc, t shirt femme, t shirt large, t shirt large femme, t shirt long, t shirt lin homme, t shirt noir oversize, t shirt oversize blanc, t shirt oversize epais, t shirt oversize femme, t shirt noir basique femme, tee shirt 3xl homme, tee shirt blanc pas cher, tee shirt coton, tee shirt simple, tee shirt homme en gros, tee shirt homme petit prix, tee shirt sans manche homme, fournisseur de t shirt, fournisseur t shirt, fournisseur t shirt maroc, fournisseur t shirt oversize",
+
     "ogTitle": "Collections | WearGoat",
     "ogDescription": "Découvrez toutes nos collections chez WearGoat. Découvrez les derniers designs et achetez vos articles préférés parmi nos collections sélectionnées.",
     "productCount": "{{count}} Produits"
@@ -206,7 +213,7 @@
   "aboutPage": {
     "title": "À propos de nous | WearGoat - Vêtements personnalisés et services d'impression à la demande",
     "description": "Découvrez WearGoat, votre destination incontournable pour des vêtements personnalisés et des services d'impression à la demande. Créez des designs uniques et donnez vie à votre vision.",
-    "keywords": "vêtements sur mesure, t-shirts personnalisés, vêtements personnalisés, vêtements au Maroc, hoodies personnalisés",
+    "keywords": "casablanca clothing, casablanca tee shirt homme, de vetements, impression t shirt maroc, impression tee shirt, machine impression t shirt maroc, t shirt maroc 1998, t shirt maroc 2024, t shirt maroc blanc, t shirt maroc noir, nike t shirt maroc, t shirt homme maroc, t shirt femme maroc, oversize homme, oversize t shirt maroc, t shirt homme en solde, yes print, 24 print, fournisseur t shirt, fournisseur tee shirt, fournisseur tee shirt maroc, t shirt fournisseur, plus size, merch, nouveau t shirt maroc, shirt casablanca, site de t shirt, fournisseur tee shirt",
     "ogTitle": "À propos de nous | WearGoat - Vêtements personnalisés et services d'impression à la demande",
     "ogDescription": "Chez WearGoat, nous proposons des vêtements personnalisés et des services d'impression à la demande pour vous aider à exprimer votre style unique. En savoir plus sur notre mission.",
     "welcomeMessage": "Bienvenue chez WearGoat",
@@ -297,7 +304,8 @@
       "address": "Adresse",
       "email": "Email",
       "emailPlaceholder": "Entrez votre adresse email",
-      "postalCode": "Code postal",
+      "postalCode": "Code postal",      
+      "city": "La ville",
       "postalCodePlaceholder": "Entrez votre code postal",
       "gender": "Genre",
       "male": "Homme",
@@ -345,6 +353,7 @@
   },
   "productPage": {
     "productNotFound": "Produit non trouvé",
+    "premium":  "Premium",
     "productNotFoundDesc": "Le produit que vous recherchez n'existe pas ou a été supprimé.",
     "productTitleTemplate": "{{title}} {{category}} | WearGoat",
     "productSummary": "{{summary}}",
@@ -385,5 +394,10 @@
     "someDesignInDifferentCategories": "Certains designs dans différentes catégories",
     "youMayAlsoLike": "Vous pourriez aussi aimer",
     "relatedProduct": "Produit Associé"
+  },
+  "notFoundPage": {
+    "title": "Page non trouvée",
+    "message": "Désolé, nous n’avons pas pu trouver la page que vous recherchez.",
+    "goHome": "Retourner à l'accueil"
   }
 }

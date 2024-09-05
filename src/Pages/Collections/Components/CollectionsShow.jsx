@@ -15,40 +15,42 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
 
   return (
     collection.status && (
-      <article
-        className="block relative rounded-3xl group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg"
-        role="listitem"
-      >
-        <img
-          src={collection.image}
-          alt={`Collection cover for ${collection.name}`}
-          className="w-full h-[600px] object-cover object-center rounded-3xl transition-all duration-[0.9s] blur-sm md:blur-none md:group-hover:blur-md"
-        />
-        <div className="absolute top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
-          <h2 className="text-3xl font-extrabold w-full">{collection.name}</h2>
-          <button
-            onClick={() => {
-              const categoryName = type === "category" ? collection.name : null;
-              const collectionName =
-                type === "collection" ? collection.name : null;
-              if (categoryName) {
-                dispatch(setCategory(categoryName));
-              }
+      <li>
+        <article className="block relative rounded-3xl group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg">
+          <img
+            src={collection.image}
+            alt={`Collection cover for ${collection.name}`}
+            className="w-full h-[600px] object-cover object-center rounded-3xl transition-all duration-[0.9s] blur-sm md:blur-none md:group-hover:blur-md"
+          />
+          <div className="absolute top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
+            <h2 className="text-3xl font-extrabold w-full">
+              {collection.name}
+            </h2>
+            <button
+              onClick={() => {
+                const categoryName =
+                  type === "category" ? collection.name : null;
+                const collectionName =
+                  type === "collection" ? collection.name : null;
+                if (categoryName) {
+                  dispatch(setCategory(categoryName));
+                }
 
-              if (collectionName) {
-                dispatch(setCollections(collectionName));
-              }
-              scroll("/shop", "shop-display");
-            }}
-            className="font-bold border-[1px] border-solid border-white px-6 py-2 w-[200px] rounded-sm mt-2 transition-all duration-[0.9s] md:hover:bg-slate-500"
-            aria-label={`View ${collection.name} collection`}
-          >
-            {t("collectionsPage.productCount", {
-              count: collection.totalProducts,
-            })}
-          </button>
-        </div>
-      </article>
+                if (collectionName) {
+                  dispatch(setCollections(collectionName));
+                }
+                scroll("/shop", "shop-display");
+              }}
+              className="font-bold border-[1px] border-solid border-white px-6 py-2 w-[200px] rounded-sm mt-2 transition-all duration-[0.9s] md:hover:bg-slate-500"
+              aria-label={`View ${collection.name} collection`}
+            >
+              {t("collectionsPage.productCount", {
+                count: collection.totalProducts,
+              })}
+            </button>
+          </div>
+        </article>
+      </li>
     )
   );
 };
@@ -78,7 +80,7 @@ const CollectionsShow = () => {
         <section className="my-6 mb-12">
           <h1 className="text-3xl font-bold">{t("collectionsPage.head")}</h1>
         </section>
-        <div
+        <ul
           className="grid grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
           role="list"
         >
@@ -108,7 +110,7 @@ const CollectionsShow = () => {
               />
             ))
           )}
-        </div>
+        </ul>
       </main>
     </>
   );

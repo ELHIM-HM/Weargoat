@@ -1,23 +1,4 @@
-// import React from "react";
 
-// const Spinner = () => {
-//   return (
-//     <div className="relative flex justify-center">
-//       {" "}
-//       {/* Relative positioning */}
-//       <div className="absolute inset-0 flex items-center justify-center h-full w-full">
-//         <div
-//           className="h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent"
-//           role="status"
-//         >
-//           <span className="sr-only">Loading...</span>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Spinner;
 
 import React from "react";
 

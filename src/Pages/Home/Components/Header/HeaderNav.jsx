@@ -74,7 +74,7 @@ const HeaderNav = () => {
   return (
     <header
       id="header"
-      className={`px-6 py-0 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
+      className={`px-6 py-2 md:py-0 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
         ${isActive ? "fixedHeader top-0" : ""}`}
       aria-label={t("mainNavigation")}
     >
@@ -183,8 +183,8 @@ const HeaderNav = () => {
           </li>
         </ul>
       </nav>
-      <div
-        className="cursor-pointer order-3 md:hidden"
+      <button
+        className=" order-3 md:hidden"
         onClick={toggleMobileMenu}
         aria-label={t("toggleMobileMenu")}
         aria-expanded={isMobileMenuOpen}
@@ -205,7 +205,7 @@ const HeaderNav = () => {
             isMobileMenuOpen ? "-rotate-45 -translate-y-[11px]" : ""
           }`}
         ></span>
-      </div>
+      </button>
       <ul
         className="flex items-center order-2 md:order-3 space-x-2"
         role="list"

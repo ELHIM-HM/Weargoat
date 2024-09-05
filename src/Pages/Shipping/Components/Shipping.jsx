@@ -132,9 +132,7 @@ const Shipping = () => {
           })
         );
 
-        const id = userId ? userId : "123";
-        console.log("user id : ", userId);
-        console.log(" id : ", id);
+        const id = userId ? userId : "66cd7c59f763e00d2591f820";
 
         const data = await createOrder({
           cartList,
