@@ -109,26 +109,6 @@ exports.updateUserData = async (req, res) => {
   res.status(200).json({ message: "Data updated successfully" });
 };
 
-exports.getProductList = async (req, res) => {
-  const { productIds } = req.query;
-
-  console.log("recived products ids : ", productIds);
-
-  if (!Array.isArray(productIds) || productIds.length === 0) {
-    return res.status(400).json({ message: "No product Ids provided" });
-  }
-
-  const ids = productIds.map((item) => item.product);
-
-  const products = await Product.find().where("_id").in(ids).exec();
-
-  const sortedProducts = ids.map((id) =>
-    products.find((product) => product._id.toString() === id)
-  );
-
-  res.status(200).json({ products: sortedProducts });
-};
-
 exports.totalActiveUser = async (req, res) => {
   const totalActiveUsers = await User.countDocuments({
     isActive: true,
@@ -139,9 +119,8 @@ exports.totalActiveUser = async (req, res) => {
 exports.createUser = async (req, res) => {
   const newUser = new User();
   await newUser.save();
-  res.status(201).json({ user_id: newUser._id });
+  res.status(201).json(newUser._id);
 };
-
 
 // exports.getUserdata = async (req, res) => {
 //   const userId = req.params.id;
@@ -157,4 +136,3 @@ exports.createUser = async (req, res) => {
 //     wishList: user.wishList,
 //   });
 // };
-

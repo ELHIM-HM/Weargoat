@@ -3,6 +3,10 @@ const corsMidd = (req, res, next) => {
     "Access-Control-Allow-Origin",
     "https://weargoat-j2hj.onrender.com"
   );
+  // res.setHeader(
+  //   "Access-Control-Allow-Origin",
+  //   "http://localhost:5173"
+  // );
 
   res.setHeader(
     "Access-Control-Allow-Methods",
