@@ -21,7 +21,7 @@ const Thumbnails = () => {
       />
       <div className="absolute inset-0 flex justify-center items-center z-20">
         <nav aria-label="breadcrumb" className="flex items-center">
-          <Link to="/" className="text-3xl font-bold text-white">
+          <Link to="/" className="text-xl sm:text-3xl font-bold text-white">
             {t("home")}
           </Link>
           <FontAwesomeIcon
@@ -30,7 +30,7 @@ const Thumbnails = () => {
             className="mx-2 text-white mt-2"
             aria-hidden="true"
           />
-          <h2 className="text-5xl font-extrabold text-white">{t("shop")}</h2>
+          <h2 className="text-xl sm:text-3xl font-extrabold text-white">{t("shop")}</h2>
         </nav>
       </div>
     </section>

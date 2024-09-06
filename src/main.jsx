@@ -1,11 +1,10 @@
-import React, { useEffect, Suspense } from "react";
+import React, { useEffect, Suspense, useRef } from "react";
 import ReactDOM from "react-dom/client";
 import "./i18n"; // Import the i18n configuration
 import {
   BrowserRouter as Router,
   Route,
   Routes,
-  Navigate,
 } from "react-router-dom";
 import queryClient from "./api/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -16,8 +15,10 @@ import Cookies from "js-cookie";
 import "./index.css";
 import { store } from "./Admin/api/store";
 import { Provider, useDispatch, useSelector } from "react-redux";
+import NProgress from 'nprogress'
+NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.3 });
 
-// const Home = React.lazy(() => import("./Pages/Home/Home"));
+
 import Home from "../src/Pages/Home/Home";
 const Shop = React.lazy(() => import("./Pages/Shop/Shop"));
 const Product = React.lazy(() => import("./Pages/Product/Product"));
@@ -47,6 +48,9 @@ import {
 import { setWishLength } from "./Admin/api/wishs/wishSlice";
 import Spinner from "./Pages/GeneralComponents/Spinner";
 
+
+
+
 const App = () => {
   const dispatch = useDispatch();
   const { userId, cartList } = useSelector((state) => state.cartList);
@@ -58,15 +62,13 @@ const App = () => {
 
   useEffect(() => {
     const storedUserId = Cookies.get("user_id");
- 
+
     if (storedUserId) {
       dispatch(setUserId(storedUserId));
       fetchUserData(storedUserId);
     } else {
       createNewUser();
     }
-
-
   }, []);
 
   useSocketUserInfo(userId);
@@ -117,11 +119,13 @@ const App = () => {
   }, [cartList, wishList, userId]);
 
   return (
-    <Router>
+    <>
       <ScrollToTop />
+
       <Suspense fallback={<Spinner />}>
         <Routes>
           <Route path="/" element={<Home />} />
+
           <Route path="/shop" element={<Shop />} />
           <Route path={`/product/:slug`} element={<Product />} />
           <Route path="/wishs" element={<WishList />} />
@@ -148,14 +152,16 @@ const App = () => {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-    </Router>
+    </>
   );
 };
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}>
     <Provider store={store}>
-      <App />
+      <Router>
+        <App />
+      </Router>
     </Provider>
   </QueryClientProvider>
 );

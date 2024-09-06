@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import Spinner from "../../../GeneralComponents/Spinner";
 import { useGetAllCategorysNamesQuery } from "../../../../Admin/api/categorysApiSlice";
 import { useGetAllCollectionsNamesQuery } from "../../../../Admin/api/collectionsApiSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -23,10 +22,12 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
 
   const handleClickCategory = (category) => {
     dispatch(setCategory(category));
+    handleCloseSidebar();
   };
 
   const handleClickCollection = (collection) => {
     dispatch(setCollections(collection));
+    handleCloseSidebar();
   };
 
   return (

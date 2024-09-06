@@ -11,11 +11,13 @@ import {
   setType,
 } from "../../../Admin/api/productSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const CategoryShowcase = () => {
   const { scrollToSection } = useScrollToSection();
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
+  const { handleScroll } = usePageNavigation();
 
   const categories = [
     {
@@ -73,10 +75,23 @@ const CategoryShowcase = () => {
     },
   ];
 
-  const handleButtonClick = (page, element, category, collections, type) => {
+  const handleButtonClick = async (
+    page,
+    element,
+    category,
+    collections,
+    type
+  ) => {
     dispatch(setCategory(category));
     dispatch(setCollections(collections));
     dispatch(setType(type));
+
+    if (page === "/shop") {
+      await handleScroll("/shop", "shop-display", () =>
+        import("../../Shop/Shop")
+      );
+    }
+
     scrollToSection(page, element);
   };
 

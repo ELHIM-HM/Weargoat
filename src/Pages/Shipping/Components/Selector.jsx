@@ -13,9 +13,11 @@ const Selector = ({ setSelectedCityInfo }) => {
   const [selectedPerson, setSelectedPerson] = useState(data[7]);
   const [query, setQuery] = useState("");
 
-  if (selectedPerson) {
-    setSelectedCityInfo(selectedPerson);
-  }
+  useEffect(() => {
+    if (selectedPerson) {
+      setSelectedCityInfo(selectedPerson);
+    }
+  }, [selectedPerson]);
 
   const filteredPeople =
     query === ""

@@ -1,6 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+#nprogress .bar {
+  background: #166534 !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px #166534, 0 0 5px #166534 !important;
+}
+
 /* navbar header style */
 @layer components {
   .custom-range {
@@ -26,6 +36,7 @@
 body {
   @apply overflow-x-hidden;
 }
+
 .liHoverColor {
   @apply hover:text-green-800 transition-all duration-75;
 }
@@ -165,14 +176,3 @@ input[type="number"]::-webkit-outer-spin-button {
     transform: rotate(360deg);
   }
 }
-
-
-
-
-
-
-
-
-
-
-

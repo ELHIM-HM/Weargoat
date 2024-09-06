@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
@@ -9,8 +9,20 @@ import { useTranslation } from "react-i18next";
 import { Element } from "react-scroll";
 import LazyLoad from "react-lazyload";
 
-const Shop = () => {
+
+const Shop = ({onLoaded}) => {
   const { t } = useTranslation();
+
+  const handleRouteChange = () => {
+    NProgress.done(); // Complete the progress bar when the page finishes loading
+  };
+
+  useEffect(() => {
+    // The component has finished rendering, so call the onLoaded function
+    if (onLoaded) {
+      onLoaded();  // Unblock the navigation when loading is done
+    }
+  }, [onLoaded]);
 
   return (
     <>
@@ -35,11 +47,11 @@ const Shop = () => {
       <TopNotification />
       <HeaderNav />
       <Thumbnail />
-      
-        <Element name="shop-display">
-          <ShopDisplay />
-        </Element>
-   
+
+      <Element name="shop-display">
+        <ShopDisplay />
+      </Element>
+
       <LazyLoad
         height={200}
         offset={100}

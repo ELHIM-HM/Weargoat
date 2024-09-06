@@ -11,6 +11,7 @@ import {
   setCollections,
   setType,
 } from "../../../Admin/api/productSlice";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const HeaderHero = () => {
   const { t, i18n } = useTranslation();
@@ -18,6 +19,7 @@ const HeaderHero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const totalSlides = 3;
   const dispatch = useDispatch();
+  const { handleScroll } = usePageNavigation();
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -84,11 +86,14 @@ const HeaderHero = () => {
     );
   };
 
-  const handleButtonClick = (category, collections, type) => {
+  const handleButtonClick = async (category, collections, type) => {
     dispatch(setType(type));
     dispatch(setCategory(category));
     dispatch(setCollections(collections));
-    scrollToSection("/shop", "shop-display");
+
+    await handleScroll("/shop", "shop-display", () =>
+      import("../../Shop/Shop")
+    );
   };
 
   return (

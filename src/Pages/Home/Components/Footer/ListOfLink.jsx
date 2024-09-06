@@ -1,12 +1,13 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   clearAll,
   setCategory,
   setCollections,
 } from "../../../../Admin/api/productSlice";
 import useScrollToSection from "../../../../Hooks/useScrollToSection";
+import usePageNavigation from "../../../../Hooks/usePageNavigation";
 
 // Custom Hook to Get Screen Width
 const useScreenWidth = () => {
@@ -28,20 +29,31 @@ const ListOfLink = ({ title, links, left = false, id }) => {
   const width = useScreenWidth();
   const isSmallScreen = width < 1024;
   const dispatch = useDispatch();
-  const { scrollToSection } = useScrollToSection();
+  const { handleNavigation, handleScroll } = usePageNavigation();
+  const navigate = useNavigate();
 
   const handleLinkClick = (page, element, value) => {
     if (id === "Categories") {
       dispatch(clearAll());
       dispatch(setCategory(value));
-      scrollToSection(page, element);
+      handleScroll(page, element, () => import("../../../Shop/Shop"));
     } else if (id === "Collections") {
       dispatch(clearAll());
       dispatch(setCollections(value));
-      scrollToSection(page, element);
+      handleScroll(page, element, () => import("../../../Shop/Shop"));
     } else if (id === "Pages") {
-      scrollToSection(page, element);
-    } else if (id === "Resources") scrollToSection(page, element);
+      if (page === "/") {
+        navigate("/");
+      } else if (page === "/shop") {
+        handleNavigation(page, () => import("../../../Shop/Shop"));
+      } else if (page === "/aboutUs") {
+        handleNavigation(page, () => import("../../../AboutUs/AboutUs"));
+      } else if (page === "/wishs") {
+        handleNavigation(page, () => import("../../../Wishs/WishList"));
+      } else if (page === "/cart") {
+        handleNavigation(page, () => import("../../../Cart/Cart"));
+      }
+    } else if (id === "Resources") navigate("/");
   };
 
   return (

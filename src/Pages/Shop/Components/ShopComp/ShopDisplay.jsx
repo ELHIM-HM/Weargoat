@@ -6,7 +6,7 @@ import Sidebar from "./Sidebar";
 import LayoutButtons from "./LayoutButtons";
 import ProductItem from "./ProductItem";
 import { useTranslation } from "react-i18next";
-import Spinner from "../../../GeneralComponents/Spinner";
+
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -161,11 +161,11 @@ export default function ShopDisplay() {
           </div>
         </div>
 
-        <div className="mb-4 flex flex-row gap-x-2 ml-0">
+        <div className="mb-4 flex flex-row gap-x-4 ml-0 mt-4">
           {type && (
             <span
               onClick={() => dispatch(setType(""))}
-              className="bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
+              className="capitalize  bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
               {type}
               <FontAwesomeIcon size="xs" icon={faRemove} />
@@ -174,7 +174,7 @@ export default function ShopDisplay() {
           {category && (
             <span
               onClick={() => dispatch(setCategory(""))}
-              className="bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
+              className="capitalize  bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
               {category}
               <FontAwesomeIcon size="xs" icon={faRemove} />
@@ -183,7 +183,7 @@ export default function ShopDisplay() {
           {collections && (
             <span
               onClick={() => dispatch(setCollections(""))}
-              className="bg-gray-200 gap-1 font font-normal cursor-pointer  px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
+              className="capitalize  bg-gray-200 gap-1 font font-normal cursor-pointer  px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
               {collections}
               <FontAwesomeIcon size="xs" icon={faRemove} />
@@ -221,15 +221,13 @@ export default function ShopDisplay() {
             endMessage={<p className="text-center pt-14"></p>}
             style={{ overflowY: "hidden" }}
           >
-            {products?.length === 0 &&
-              totalProducts === 0 &&
-              !isLoading && (
-                <div className="py-24 flex flex-col gap-8 md:gap-12 lg:md-16 w-fit mx-auto">
-                  <h2 className="text-xl md:text-2xl  font font-medium  ">
-                    {t("shopPage.noProductsAvailable", { type })}
-                  </h2>
-                </div>
-              )}
+            {products?.length === 0 && totalProducts === 0 && !isLoading && (
+              <div className="py-24 flex flex-col gap-8 md:gap-12 lg:md-16 w-fit mx-auto">
+                <h2 className="text-xl md:text-2xl  font font-medium  ">
+                  {t("shopPage.noProductsAvailable", { type })}
+                </h2>
+              </div>
+            )}
 
             <div
               className={`grid gap-y-8 grid-transition ${

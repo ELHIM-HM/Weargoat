@@ -4,7 +4,8 @@ import { apiSlice } from "./apiSlice";
 import alertReducer from "./alertSlice";
 import productReducer from "./productSlice";
 import cartReducer from "./cart/cartSlice";
-import wishReducer from './wishs/wishSlice'
+import wishReducer from "./wishs/wishSlice";
+import loadingReducer from "./loadingSlice";
 
 export const store = configureStore({
   reducer: {
@@ -13,7 +14,8 @@ export const store = configureStore({
     alert: alertReducer,
     product: productReducer,
     cartList: cartReducer,
-    wishList : wishReducer
+    wishList: wishReducer,
+    loading: loadingReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(apiSlice.middleware),

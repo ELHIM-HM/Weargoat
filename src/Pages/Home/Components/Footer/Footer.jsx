@@ -159,11 +159,11 @@ const Footer = () => {
         />
         <ListOfLink
           id="Collections"
-          title={t("footer.pages")}
-          links={list2}
+          title={t("footer.collections")}
+          links={list3}
           left={true}
         />
-        <ListOfLink id="Pages" title={t("footer.collections")} links={list3} />
+        <ListOfLink id="Pages" title={t("footer.pages")} links={list2} />
         <ListOfLink
           id="Resources"
           title={t("footer.resources")}

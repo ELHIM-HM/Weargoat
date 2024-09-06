@@ -15,6 +15,9 @@ import { useGetCartListQuery } from "../../../Admin/api/usersApiSlice";
 import { useCreateOrderMutation } from "../../../Admin/api/orders/ordersApiSlice";
 import Spinner from "../../GeneralComponents/Spinner";
 import uploadImageToCloudinary from "../../GeneralComponents/UploadImage";
+import NProgress from "nprogress";
+import { addLoadedPage } from "../../../Admin/api/loadingSlice";
+
 
 const Shipping = () => {
   const { t, i18n } = useTranslation();
@@ -24,6 +27,7 @@ const Shipping = () => {
   const { cartList, totalOrderPrice, cartLength, userId, custom } = useSelector(
     (state) => state.cartList
   );
+  const { preLoadedPages } = useSelector((state) => state.loading);
   const [errors, setErrors] = useState({});
   const [selectedCityInfo, setSelectedCityInfo] = useState(null);
 
@@ -141,6 +145,16 @@ const Shipping = () => {
           totalOrderPrice: totalOrderPrice + selectedCityInfo.deliveredPrice,
           userId: id,
         }).unwrap();
+
+        if (preLoadedPages["/bill"]) {
+          navigate("/bill");
+          return;
+        }
+
+        NProgress.start();
+        await import("../../Bill/Bill");
+        dispatch(addLoadedPage("/bill"));
+        NProgress.done();
 
         navigate("/bill", {
           state: {

@@ -20,6 +20,9 @@ import {
   updateCustomDesign,
 } from "../../../Admin/api/cart/cartSlice";
 import { useGetCartListQuery } from "../../../Admin/api/usersApiSlice";
+import NProgress from "nprogress";
+import { addLoadedPage } from "../../../Admin/api/loadingSlice";
+NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.3 });
 
 const CartShow = () => {
   const dispatch = useDispatch();
@@ -29,10 +32,13 @@ const CartShow = () => {
   const { cartList, cartLength, userId, custom } = useSelector(
     (state) => state.cartList
   );
+  const { preLoadedPages } = useSelector((state) => state.loading);
 
   const { data, isLoading } = useGetCartListQuery(userId, {
     skip: cartList.length === cartLength,
   });
+
+
 
   useEffect(() => {
     if (data) {
@@ -76,9 +82,22 @@ const CartShow = () => {
     return subTotal;
   };
 
-  const handleShippingClick = () => {
-    dispatch(addToTotalPrice(totalPrice));
-    navigate("/shipping");
+  const handleShippingClick = async () => {
+    if (preLoadedPages["/shipping"]) {
+      navigate("/shipping");
+      return;
+    }
+
+    try {
+      NProgress.start();
+      await import("../../Shipping/Shipping");
+      dispatch(addLoadedPage("/shipping"));
+      dispatch(addToTotalPrice(totalPrice));
+      NProgress.done();
+      navigate("/shipping");
+    } catch (error) {
+      console.error(`Error loading  shipping}`, error);
+    }
   };
 
   const handleTotalPrice = () => {
@@ -446,10 +465,9 @@ const CartShow = () => {
                 >
                   {t("cartPage.emptyCart")}
                 </button>
-                <Link
-                  onClick={() => handleShippingClick()}
-                  to="/shipping"
-                  className="w-full block text-center md:w-max bg-black text-white px-4 py-2 rounded-md hover:bg-white hover:text-black border border-black transition-all duration-300"
+                <button
+                  onClick={handleShippingClick}
+                  className="w-full  text-center md:w-max bg-black text-white px-4 py-2 rounded-md hover:bg-white hover:text-black border border-black transition-all duration-300"
                   aria-label={t("cartPage.shipping")}
                 >
                   {t("cartPage.shipping")}
@@ -459,7 +477,7 @@ const CartShow = () => {
                       i18n.language == "ar" ? "rotate-180 mr-2" : "ml-2"
                     } `}
                   />
-                </Link>
+                </button>
               </div>
             </div>
             <div className="mb-3 text-center md:w-[150px] md:text-right">

@@ -47,9 +47,9 @@ function AdminDashboard() {
           className="flex items-center mt-3 flex-wrap gap-2 mx-auto"
           aria-label="Home"
         >
-          <img src="/assets/logoBlack.png" alt="Logo" className="w-10" />
+          <img src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538220/logo_ggdpli.avif" alt="Logo" className="w-10" />
           <img
-            src="/assets/textBlack.png"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538220/textlogo_apcc0u.avif"
             alt="Brand Name"
             className="block w-20"
           />

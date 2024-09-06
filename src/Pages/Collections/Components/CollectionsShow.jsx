@@ -9,6 +9,7 @@ import Spinner from "../../GeneralComponents/Spinner";
 import useScrollToSection from "../../../Hooks/useScrollToSection";
 import { useDispatch } from "react-redux";
 import { setCategory, setCollections } from "../../../Admin/api/productSlice";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 const CollectionCard = ({ collection, type, scroll, dispatch }) => {
   const { t } = useTranslation();
@@ -16,14 +17,14 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
   return (
     collection.status && (
       <li>
-        <article className="block relative rounded-3xl group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg">
-          <img
+        <article className="block relative rounded group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg">
+          <LazyLoadImage
             src={collection.image}
             alt={`Collection cover for ${collection.name}`}
-            className="w-full h-[600px] object-cover object-center rounded-3xl transition-all duration-[0.9s] blur-sm md:blur-none md:group-hover:blur-md"
+            className="w-full h-[400px] sm:h-[600px] object-cover object-center rounded transition-all duration-[0.9s] capitalize  md:blur-none md:group-hover:blur-md"
           />
-          <div className="absolute top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
-            <h2 className="text-3xl font-extrabold w-full">
+          <div className="absolute  top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
+            <h2 className="text-3xl font-extrabold w-full capitalize">
               {collection.name}
             </h2>
             <button
@@ -76,12 +77,12 @@ const CollectionsShow = () => {
 
   return (
     <>
-      <main className="text-center mt-[50px] py-6 container w-[95%] mx-auto">
+      <main className="text-center mt-[50px] py-6  sm:container w-[95%] mx-auto">
         <section className="my-6 mb-12">
           <h1 className="text-3xl font-bold">{t("collectionsPage.head")}</h1>
         </section>
         <ul
-          className="grid grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
+          className="grid  grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
           role="list"
         >
           {isLoadingCol ? (
