@@ -120,7 +120,7 @@ const CartShow = () => {
   handleTotalPrice();
 
   const backToShopclick = async () => {
-    await handleNavigation("/shop", import("../../Shop/shop"));
+    await handleNavigation("/shop", import("../../Shop/Shop"));
   };
 
   return (
