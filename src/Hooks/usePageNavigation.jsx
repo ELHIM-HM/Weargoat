@@ -10,7 +10,7 @@ const usePageNavigation = () => {
   const { preLoadedPages } = useSelector((state) => state.loading);
   const { scrollToSection } = useScrollToSection();
 
-  const handleNavigation = async (page, componentLoader) => {
+  const handleNavigation = async (page, componentLoader, product = null) => {
     if (preLoadedPages[page]) {
       navigate(page);
       return;
@@ -21,7 +21,11 @@ const usePageNavigation = () => {
       await componentLoader();
       dispatch(addLoadedPage(page));
       NProgress.done();
-      navigate(page);
+      if (product) {
+        navigate(page, { state: { product } });
+      } else {
+        navigate(page);
+      }
     } catch (error) {
       NProgress.done(); // Make sure NProgress stops on error
       console.error(`Error loading page: ${page}`, error);

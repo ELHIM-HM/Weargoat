@@ -22,6 +22,7 @@ import {
 import { useGetCartListQuery } from "../../../Admin/api/usersApiSlice";
 import NProgress from "nprogress";
 import { addLoadedPage } from "../../../Admin/api/loadingSlice";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.3 });
 
 const CartShow = () => {
@@ -33,12 +34,11 @@ const CartShow = () => {
     (state) => state.cartList
   );
   const { preLoadedPages } = useSelector((state) => state.loading);
+  const { handleNavigation } = usePageNavigation();
 
   const { data, isLoading } = useGetCartListQuery(userId, {
     skip: cartList.length === cartLength,
   });
-
-
 
   useEffect(() => {
     if (data) {
@@ -59,6 +59,10 @@ const CartShow = () => {
     dispatch(
       updateCustomDesign({ index, updates: { quantity: currentQuantity + 1 } })
     );
+  };
+
+  const onShopClick = async () => {
+    await handleNavigation();
   };
 
   const handleDecrementCustom = (index) => {
@@ -123,8 +127,8 @@ const CartShow = () => {
           className="flex justify-center items-center flex-col h-[70vh]"
         >
           <p className="text-2xl opacity-[0.8]">{t("cartPage.empty")}</p>
-          <Link
-            to="/shop"
+          <button
+            onClick={onShopClick}
             aria-label={t("cartPage.back_to_shop")}
             className="bg-black text-white my-2 border px-8 py-2 rounded-md border-black hover:bg-white hover:text-black transition-all duration-300"
           >
@@ -136,7 +140,7 @@ const CartShow = () => {
               } `}
             />
             {t("cartPage.back_to_shop")}
-          </Link>
+          </button>
         </section>
       ) : (
         <section>

@@ -9,10 +9,16 @@ import {
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import useScrollToSection from "../../../Hooks/useScrollToSection";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const AboutUsPage = () => {
   const { t } = useTranslation();
   const { scrollToSection } = useScrollToSection();
+  const { handleNavigation } = usePageNavigation();
+
+  const onShopClick = async () => {
+    await handleNavigation("/shop", () => import("../../Shop/Shop"));
+  };
 
   return (
     <main className="bg-white text-black">
@@ -29,7 +35,9 @@ const AboutUsPage = () => {
         ></div>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center text-white">
-            <h1 className="text-5xl font-bold mb-4">{t("aboutPage.welcomeMessage")}</h1>
+            <h1 className="text-5xl font-bold mb-4">
+              {t("aboutPage.welcomeMessage")}
+            </h1>
             <p className="text-xl">{t("aboutPage.tagline")}</p>
           </div>
         </div>
@@ -41,7 +49,9 @@ const AboutUsPage = () => {
           <h2 className="text-3xl font-bold mb-6">
             {t("aboutPage.aboutWearGoat.title")}
           </h2>
-          <p className="text-xl mb-4">{t("aboutPage.aboutWearGoat.paragraph1")}</p>
+          <p className="text-xl mb-4">
+            {t("aboutPage.aboutWearGoat.paragraph1")}
+          </p>
           <p className="text-xl">{t("aboutPage.aboutWearGoat.paragraph2")}</p>
         </div>
       </section>
@@ -52,7 +62,10 @@ const AboutUsPage = () => {
           <h2 className="text-3xl font-bold text-center mb-12">
             {t("aboutPage.servicesTitle")}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            role="list"
+          >
             <div className="text-center" role="listitem">
               <FontAwesomeIcon
                 icon={faTshirt}
@@ -112,13 +125,17 @@ const AboutUsPage = () => {
         </h2>
         <div className="max-w-4xl mx-auto">
           <ol className="list-decimal pl-6 space-y-6">
-            {Array.isArray(t("aboutPage.howItWorks", { returnObjects: true })) &&
-              t("aboutPage.howItWorks", { returnObjects: true }).map((step, index) => (
-                <li key={index} className="text-lg">
-                  <span className="font-semibold">{step.title}:</span>{" "}
-                  {step.description}
-                </li>
-              ))}
+            {Array.isArray(
+              t("aboutPage.howItWorks", { returnObjects: true })
+            ) &&
+              t("aboutPage.howItWorks", { returnObjects: true }).map(
+                (step, index) => (
+                  <li key={index} className="text-lg">
+                    <span className="font-semibold">{step.title}:</span>{" "}
+                    {step.description}
+                  </li>
+                )
+              )}
           </ol>
         </div>
       </section>
@@ -126,21 +143,21 @@ const AboutUsPage = () => {
       {/* Call to Action */}
       <section className="bg-black text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">{t("aboutPage.cta.readyMessage")}</h2>
+          <h2 className="text-3xl font-bold mb-4">
+            {t("aboutPage.cta.readyMessage")}
+          </h2>
           <p className="text-xl mb-8">{t("aboutPage.cta.startDesigning")}</p>
           <div className="space-x-1 ">
-            <Link
-              to="/shop"
+            <button
+              onClick={onShopClick}
               className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-2 md:my-0"
               aria-label={t("aboutPage.cta.shopDesigns")}
             >
               {t("aboutPage.cta.shopDesigns")}
-            </Link>
+            </button>
             <button
               className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-4 md:my-0"
-              onClick={() =>
-                scrollToSection("/", "customDesign", null, null, null)
-              }
+              onClick={() => scrollToSection("/", "CustomDesign")}
               aria-label={t("aboutPage.cta.createCustomDesign")}
             >
               {t("aboutPage.cta.createCustomDesign")}

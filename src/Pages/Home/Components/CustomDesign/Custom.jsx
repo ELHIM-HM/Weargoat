@@ -7,6 +7,7 @@ import { useDispatch } from "react-redux";
 import { addCustom } from "../../../../Admin/api/cart/cartSlice";
 import { useNavigate } from "react-router-dom";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import usePageNavigation from "../../../../Hooks/usePageNavigation";
 
 const Custom = () => {
   const { t, i18n } = useTranslation();
@@ -22,6 +23,7 @@ const Custom = () => {
   );
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { handleNavigation } = usePageNavigation();
 
   const [designs, setDesigns] = useState({
     front: {
@@ -246,7 +248,7 @@ const Custom = () => {
     setView("front"); // Go back to front view
     setTotalPrice(baseCapital); // Reset price to base capital
 
-    navigate("/cart");
+    handleNavigation("/cart", () => import("../../../Cart/Cart"));
   };
 
   // Convert percentage to pixels based on container size
@@ -521,7 +523,7 @@ const Custom = () => {
               showSidebar ? "fixed inset-0 z-50" : "hidden lg:block"
             } `}
             aria-label="Customization Sidebar"
-            aria-hidden = {!showSidebar}
+            aria-hidden={!showSidebar}
           >
             <button
               onClick={toggleSidebar}
@@ -557,7 +559,7 @@ const Custom = () => {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
-                  aria-label={t('customDesign.category')}
+                  aria-label={t("customDesign.category")}
                 >
                   <option value="T-shirt">{t("customDesign.T-shirt")}</option>
                 </select>
@@ -594,7 +596,7 @@ const Custom = () => {
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
-                  aria-label={t('customDesign.size')}
+                  aria-label={t("customDesign.size")}
                 >
                   <option value="S">S</option>
                   <option value="M">M</option>

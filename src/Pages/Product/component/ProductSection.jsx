@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToWish, removeFromWish } from "../../../Admin/api/wishs/wishSlice";
 import { addToCart } from "../../../Admin/api/cart/cartSlice";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const ProductSection = ({ product }) => {
   const { t, i18n } = useTranslation();
@@ -15,6 +16,7 @@ const ProductSection = ({ product }) => {
   const [selectedSize, setSelectedSize] = useState("M");
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
+  const { handleNavigation } = usePageNavigation();
 
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
@@ -43,9 +45,9 @@ const ProductSection = ({ product }) => {
     }
   };
 
-  const handleBuyNowClick = (product) => {
+  const handleBuyNowClick = async (product) => {
     handleAddToCart(product);
-    navigate("/cart");
+    await handleNavigation("/cart", () => import("../../Cart/Cart"));
   };
 
   const handleAddToCart = (product) => {

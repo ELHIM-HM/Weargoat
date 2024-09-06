@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useGetWishListQuery } from "../../../Admin/api/usersApiSlice";
 import { removeFromWish, setWish } from "../../../Admin/api/wishs/wishSlice";
 import { useTranslation } from "react-i18next";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const whishInfo = () => {
   const { t, i18n } = useTranslation();
@@ -22,6 +23,7 @@ const whishInfo = () => {
   const { wishLength, longWishList } = useSelector((state) => state.wishList);
   const { userId } = useSelector((state) => state.cartList);
   const dispatch = useDispatch();
+  const { handleNavigation } = usePageNavigation();
 
   const { data, isLoading } = useGetWishListQuery(userId, {
     skip: longWishList.length === wishLength,
@@ -33,8 +35,9 @@ const whishInfo = () => {
     }
   }, [data]);
 
-  console.log("user fetched wishList : ", data);
-  console.log("wishlist length : ", wishLength);
+  const onShopClick = async () => {
+    await handleNavigation();
+  };
 
   const handleRomoveFromWishs = (id) => {
     dispatch(removeFromWish(id));
@@ -50,8 +53,8 @@ const whishInfo = () => {
           <p className="text-2xl opacity-[0.8] text-center">
             {t("wishPage.whishInfo.emptyStateMessage")}
           </p>
-          <Link
-            to="/shop"
+          <button
+            onClick={onShopClick}
             className="mt-4"
             aria-label={t("wishPage.whishInfo.backToShopButton")}
           >
@@ -64,11 +67,11 @@ const whishInfo = () => {
               />
               <span>{t("wishPage.whishInfo.backToShopButton")}</span>
             </button>
-          </Link>
+          </button>
         </section>
       )}
 
-      <section className="grid grid-cols-2 mt-14  md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-y-14">
+      <section className="grid grid-cols-1 mt-14  md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-y-14">
         {longWishList?.map((product, index) => (
           <div key={index} className="relative">
             <ProductItem
