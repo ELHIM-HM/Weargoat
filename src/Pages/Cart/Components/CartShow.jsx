@@ -119,6 +119,10 @@ const CartShow = () => {
 
   handleTotalPrice();
 
+  const backToShopclick = async () => {
+    await handleNavigation("/shop", import("../../Shop/shop"));
+  };
+
   return (
     <main className="container w-3/4 mx-auto my-6 mt-[150px]">
       {cartLength === 0 && custom.length === 0 ? (
@@ -444,8 +448,8 @@ const CartShow = () => {
           }
           <div className="flex flex-col-reverse md:flex-row justify-between items-center">
             <div className="md:flex w-full justify-between items-center grow md:mr-5">
-              <Link
-                to="/shop"
+              <button
+                onClick={backToShopclick}
                 className="block w-full text-center md:w-max bg-white my-2 text-black px-4 py-2 rounded-md border border-black hover:bg-black hover:text-white transition-all duration-300 md:mr-3"
                 aria-label={t("cartPage.back_to_shop")}
               >
@@ -456,7 +460,7 @@ const CartShow = () => {
                   } `}
                 />
                 {t("cartPage.back_to_shop")}
-              </Link>
+              </button>
               <div className="md:flex items-center">
                 <button
                   className={`w-full selection md:w-max bg-white my-2 text-black px-4 py-2 rounded-md border border-black hover:bg-black hover:text-white transition-all duration-300 ${
