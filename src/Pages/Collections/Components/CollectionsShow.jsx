@@ -10,9 +10,11 @@ import useScrollToSection from "../../../Hooks/useScrollToSection";
 import { useDispatch } from "react-redux";
 import { setCategory, setCollections } from "../../../Admin/api/productSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const CollectionCard = ({ collection, type, scroll, dispatch }) => {
   const { t } = useTranslation();
+  const { handleScroll } = usePageNavigation();
 
   return (
     collection.status && (
@@ -28,7 +30,7 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
               {collection.name}
             </h2>
             <button
-              onClick={() => {
+              onClick={async () => {
                 const categoryName =
                   type === "category" ? collection.name : null;
                 const collectionName =
@@ -40,7 +42,10 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
                 if (collectionName) {
                   dispatch(setCollections(collectionName));
                 }
-                scroll("/shop", "shop-display");
+
+                await handleScroll("/shop", "shop-display", () =>
+                  import("../../Shop/Shop")
+                );
               }}
               className="font-bold border-[1px] border-solid border-white px-6 py-2 w-[200px] rounded-sm mt-2 transition-all duration-[0.9s] md:hover:bg-slate-500"
               aria-label={`View ${collection.name} collection`}
