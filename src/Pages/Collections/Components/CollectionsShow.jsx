@@ -77,7 +77,7 @@ const CollectionsShow = () => {
 
   return (
     <>
-      <main className="text-center mt-[50px] py-6  sm:container w-[95%] sm:mx-auto">
+      <main className="text-center mt-[50px] py-6  sm:container w-[95%] mx-auto ">
         <section className="my-6 mb-12">
           <h1 className="text-3xl font-bold">{t("collectionsPage.head")}</h1>
         </section>
