@@ -18,7 +18,6 @@ import uploadImageToCloudinary from "../../GeneralComponents/UploadImage";
 import NProgress from "nprogress";
 import { addLoadedPage } from "../../../Admin/api/loadingSlice";
 
-
 const Shipping = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -403,7 +402,7 @@ const Shipping = () => {
           <div
             className={`${
               cartList?.length > 2
-                ? " h-[45vh] overflow-y-scroll scrollbar-thin"
+                ? " sm:h-[45vh] sm:overflow-y-scroll sm:scrollbar-thin"
                 : ""
             } `}
           >

@@ -35,8 +35,6 @@ const HeaderNav = () => {
   const [activePath, setActivePath] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
-  const [isPageReady, setIsPageReady] = useState(false);
-  const [wantedPage, setWantedPage] = useState("");
   const dispatch = useDispatch();
   const { preLoadedPages } = useSelector((state) => state.loading);
 
@@ -155,7 +153,7 @@ const HeaderNav = () => {
         }`}
       >
         <ul
-          className="list-none flex flex-col md:flex-row md:items-center"
+          className="list-none flex flex-col gap-5 md:gap-0 md:flex-row md:items-center"
           role="list"
         >
           <li
@@ -168,20 +166,20 @@ const HeaderNav = () => {
               onClick={() =>
                 handleNavigation("/shop", () => import("../../../Shop/Shop"))
               }
-              className="block p-2"
+              className="px-2 md:py-2"
               aria-label={t("shop")}
             >
               {t("shop")}
             </button>
           </li>
           <li
-            className={`py-1 border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
+            className={`border-b-[1px]  w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
           ${activePath === "/collections" ? "md:after:w-full" : "after:w-0"}
           `}
             role="listitem"
           >
             <button
-              className="block p-2"
+              className=" px-2 md:py-2"
               aria-label={t("collections")}
               onClick={() =>
                 handleNavigation("/collections", () =>
@@ -193,13 +191,13 @@ const HeaderNav = () => {
             </button>
           </li>
           <li
-            className={`py-1 border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
+            className={` border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
           ${activePath === "/aboutUs" ? "md:after:w-full" : "after:w-0"}
           `}
             role="listitem"
           >
             <button
-              className="block p-2"
+              className="px-2 md:py-2"
               aria-label={t("aboutUs")}
               onClick={() =>
                 handleNavigation("/aboutUs", () =>

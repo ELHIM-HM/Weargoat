@@ -115,21 +115,20 @@ const CategoryShowcase = () => {
               aria-label={`Category: ${category.title}`}
             >
               <LazyLoadImage
-                className="w-full h-full object-cover transition-transform duration-[0.5s] group-hover:scale-110"
+                className="w-full h-full object-cover rounded transition-transform duration-[0.5s] group-hover:scale-110"
                 src={category.image}
                 alt={category.title}
-                width="auto"
-                height="auto"
               />
               <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center p-4 transition-opacity duration-300 opacity-100 group-hover:opacity-90">
-                <h2 className="xs:mb-1 text-white xs:text-sm text-xl md:text-2xl lg:text-3xl font-bold mb-2 text-center">
+                <h2 className="mb-2 text-white text-lg md:text-2xl lg:text-3xl font-bold text-center">
                   {category.title}
                 </h2>
-                <p className="text-gray-300 xs:text-[10px] text-xs md:text-sm lg:text-base mb-4 text-center">
+
+                <p className="text-gray-300 text-sm md:text-sm lg:text-base mb-4 text-center">
                   {category.subtitle}
-                </p>
+                </p>
                 <button
-                  className="border border-[#a5a4a4] xs:p-1 xs:px-1.5 xs:text-[10px] text-gray-300 py-1 px-3 md:py-2 md:px-4 rounded-full text-sm md:text-base font-semibold transition-all duration-[0.9s] hover:bg-black hover:text-white"
+                   className="md:border md:border-[#a5a4a4] xs:text-[10px] bg-black sm:bg-transparent text-white sm:text-gray-300 py-1 px-3 md:py-2 md:px-4 rounded md:rounded-full text-sm md:text-base font-semibold transition-all duration-[0.9s] md:hover:bg-black md:hover:text-white"
                   aria-label={`${category.buttonText} - ${category.title}`}
                 >
                   {category.buttonText}

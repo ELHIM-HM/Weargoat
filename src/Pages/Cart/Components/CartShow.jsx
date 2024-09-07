@@ -164,7 +164,7 @@ const CartShow = () => {
             <div
               className={`${
                 cartLength > 2
-                  ? " h-[45vh] overflow-y-scroll scrollbar-thin"
+                  ? " h-[45vh] overflow-y-scroll scrollbar-thin  scrollbar-track-black scrollbar-track-rounded-lg scrollbar-thumb-gray-950 scrollbar-corner-rounded "
                   : ""
               } `}
             >

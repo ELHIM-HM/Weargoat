@@ -32,12 +32,10 @@ const BenefitsSection = () => {
 
   return (
     <section
-      className="py-16 lg:py-8 lg:px-20"
+      className="py-4 lg:py-8 lg:px-20"
       aria-labelledby="benefits-heading"
     >
       <div className="px-4">
-        
-         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {benefits.map((benefit, index) => (
             <article
@@ -59,7 +57,7 @@ const BenefitsSection = () => {
               </div>
               <h3
                 id={`benefit-title-${index}`}
-                className="text-xl font-semibold"
+                className="text-lg sm:text-xl font-semibold"
               >
                 {benefit.title}
               </h3>

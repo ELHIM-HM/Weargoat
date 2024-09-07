@@ -408,7 +408,6 @@ const Custom = () => {
     return Object.values(designs).every((design) => design.image === null);
   };
 
-  const currentImage = imageMapping[category][color][view];
   const currentFrame = frames[category][view];
 
   const toggleSidebar = () => setShowSidebar(!showSidebar);
@@ -508,7 +507,7 @@ const Custom = () => {
 
   return (
     <section id="customDesign" className="bg-gray-100">
-      <div className="container mx-auto px-4 py-8">
+      <div className="sm:container sm:mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-8 text-center">
           {t("customDesign.customDesignTitle")}
         </h1>
@@ -721,7 +720,7 @@ const Custom = () => {
           <div className="w-full lg:w-2/3 flex flex-col items-center">
             <div className="flex justify-center space-x-2 sm:space-x-4 mb-4">
               <button
-                className={`px-1 sm:px-4 sm:py-2 rounded relative ${
+                className={`px-2  sm:px-4 py-2 rounded relative ${
                   i18n.language == "ar" ? "ml-2" : "mr-2"
                 } ${
                   view === "front"
@@ -747,7 +746,7 @@ const Custom = () => {
               {category !== "Cap" && (
                 <>
                   <button
-                    className={`px-1 sm:px-4 sm:py-2 rounded relative ${
+                    className={`px-2  sm:px-4 py-2 rounded relative ${
                       view === "back"
                         ? "bg-black text-white"
                         : "bg-gray-200 text-gray-700"
@@ -769,7 +768,7 @@ const Custom = () => {
                     </span>
                   </button>
                   <button
-                    className={`px-1 sm:px-4 sm:py-2 rounded relative ${
+                    className={`px-2  sm:px-4 py-2 rounded relative ${
                       view === "leftSleeve"
                         ? "bg-black text-white"
                         : "bg-gray-200 text-gray-700"
@@ -791,7 +790,7 @@ const Custom = () => {
                     </span>
                   </button>
                   <button
-                    className={`px-1 sm:px-4 sm:py-2 rounded relative ${
+                    className={`px-2  sm:px-4 py-2 rounded relative ${
                       view === "rightSleeve"
                         ? "bg-black text-white"
                         : "bg-gray-200 text-gray-700"
@@ -815,7 +814,7 @@ const Custom = () => {
                 </>
               )}
             </div>
-            <div className="text-center mb-4">
+            <div className="text-center text-sm mb-4">
               <p>{t("customDesign.atLeastOneView")}</p>
             </div>
             <div
