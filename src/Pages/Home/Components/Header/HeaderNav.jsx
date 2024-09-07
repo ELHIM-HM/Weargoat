@@ -157,8 +157,10 @@ const HeaderNav = () => {
           role="list"
         >
           <li
-            className={`border-b-[1px] border-solid w-fit ml-1 border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
-              activePath === "/shop" ? "md:after:w-full" : "after:w-0"
+            className={`border-b-[1px] border-solid ml-1 w-fit border-[#d4d3d3bb] md:border-none  md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
+              activePath === "/shop"
+                ? "md:after:w-full text-green-800 "
+                : "after:w-0"
             }`}
             role="listitem"
           >
@@ -174,7 +176,11 @@ const HeaderNav = () => {
           </li>
           <li
             className={`border-b-[1px]  w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
-          ${activePath === "/collections" ? "md:after:w-full" : "after:w-0"}
+          ${
+            activePath === "/collections"
+              ? "md:after:w-full text-green-800"
+              : "after:w-0"
+          }
           `}
             role="listitem"
           >
@@ -192,7 +198,11 @@ const HeaderNav = () => {
           </li>
           <li
             className={` border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
-          ${activePath === "/aboutUs" ? "md:after:w-full" : "after:w-0"}
+          ${
+            activePath === "/aboutUs"
+              ? "md:after:w-full text-green-800"
+              : "after:w-0"
+          }
           `}
             role="listitem"
           >

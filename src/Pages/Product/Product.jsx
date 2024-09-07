@@ -11,7 +11,6 @@ import ProductDetail from "./component/ProductDetail";
 import RelatedProduct from "./component/RelatedProduct";
 import RelatedCategory from "./component/RelatedCategory";
 import { useGetProductBySlugQuery } from "../../Admin/api/productsApiSlice";
-import Spinner from "../GeneralComponents/Spinner";
 import LazyLoad from "react-lazyload";
 import ProductSectionSkeleton from "../GeneralComponents/skeleton/ProductSectionSkeleton";
 
@@ -35,8 +34,25 @@ const Product = () => {
     }
   }, [data]);
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  let desc;
+  if (i18n.language == "ar") {
+    desc = product?.descriptionMetaAr;
+  } else if (i18n.language == "En") {
+    desc = product?.descriptionMetaEn;
+  } else {
+    desc = product?.descriptionMetaFr;
+  }
 
+  let displayProductDescription = "";
+
+  if (i18n.language === "ar") {
+    displayProductDescription = product?.descriptionAr;
+  } else if (i18n.language === "fr") {
+    displayProductDescription = product?.descriptionFr;
+  } else if (i18n.language === "en") {
+    displayProductDescription = product?.descriptionEn;
+  }
   return (
     <>
       <Helmet>
@@ -46,26 +62,22 @@ const Product = () => {
             category: product?.category,
           })}
         </title>
-        <meta
-          name="description"
-          content={t("productPage.productSummary", {
-            summary: product?.description,
-          })}
-        />
-        <meta
-          name="keywords"
-          content={t("productPage.keywords", {
-            title: product?.title,
-            category: product?.category,
-          })}
-        />
+        <meta name="description" content={desc} />
+
+
+        {i18n.language == "ar" && (
+          <meta name="keywords" content={product?.keywordsMetaAr} />
+        )}
+        {i18n.language == "en" && (
+          <meta name="keywords" content={product?.keywordsMetaEn} />
+        )}
+        {i18n.language == "fr" && (
+          <meta name="keywords" content={product?.keywordsMetaFr} />
+        )}
+
+    
         <meta property="og:title" content={`${product?.title} | WearGoat`} />
-        <meta
-          property="og:description"
-          content={t("productPage.productSummary", {
-            summary: product?.description,
-          })}
-        />
+        <meta property="og:description" content={desc} />
         <meta property="og:image" content={product?.images.black.front} />
         <meta
           property="og:url"
@@ -95,7 +107,7 @@ const Product = () => {
               "@context": "https://schema.org",
               "@type": "Product",
               "name": "${product?.title}",
-              "description": "${product?.description}",
+              "description": "${desc}",
               "image": "${product?.images.black.front}",
               "brand": {
                 "@type": "Brand",
@@ -139,14 +151,17 @@ const Product = () => {
       <TopNotification />
       <HeaderNav />
       {product ? (
-        <ProductSection product={product} />
+        <ProductSection
+          product={product}
+          displayProductDescription={displayProductDescription}
+        />
       ) : (
         <ProductSectionSkeleton />
       )}
       <LazyLoad height={300} offset={200} once>
         <ProductDetail
           title={product?.title}
-          description={product?.description}
+          description={displayProductDescription}
           category={product?.category}
           image={product?.images.black.front}
         />

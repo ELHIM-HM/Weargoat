@@ -28,15 +28,30 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
   const [updateProduct, { isLoading: isLoadingUpdate }] =
     useUpdateProductMutation();
 
-  
-
   const validateFields = () => {
     const newErrors = {};
 
     if (!addedData.title) newErrors.title = "Title is required.";
     if (addedData.price <= 0) newErrors.price = "Price must be greater than 0.";
     if (!addedData.price) newErrors.price = "Price is required";
-    if (!addedData.description) newErrors.description = "Summary is required.";
+    if (!addedData.descriptionAr)
+      newErrors.descriptionAr = "Arabic Description is required.";
+    if (!addedData.descriptionEn)
+      newErrors.descriptionEn = "English Description is required.";
+    if (!addedData.descriptionFr)
+      newErrors.descriptionFr = "French Description is required.";
+    if (!addedData.descriptionMetaAr)
+      newErrors.descriptionMetaAr = "Arabic Description Meta is required.";
+    if (!addedData.descriptionMetaEn)
+      newErrors.descriptionMetaEn = "English Description Meta is required.";
+    if (!addedData.descriptionMetaFr)
+      newErrors.descriptionMetaFr = "French Description Meta is required.";
+    if (!addedData.keywordsMetaAr)
+      newErrors.keywordsMetaAr = "Arabic Keywords Meta is required.";
+    if (!addedData.keywordsMetaEn)
+      newErrors.keywordsMetaEn = "English Keywords Meta is required.";
+    if (!addedData.keywordsMetaFr)
+      newErrors.keywordsMetaFr = "French Keywords Meta is required.";
     if (
       !addedData.whiteFront ||
       !addedData.whiteBack ||
@@ -66,7 +81,6 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
     setServerError(null);
     onClose();
   };
-
 
   const handleSave = async () => {
     if (modelGoal === "add") {
@@ -237,22 +251,208 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
             )}
           </div>
 
+          {/* product descriptions */}
           <div className="mb-4">
-            <label className="block text-sm font-medium mb-1">Summary</label>
+            <label className="block text-sm font-medium mb-1">
+              Description (AR)
+            </label>
             <textarea
-              name="description"
+              name="descriptionAr"
+              // type="text"
               value={
-                addedData.description ||
-                (itemToEdit ? itemToEdit.description : "")
+                addedData.descriptionAr ||
+                (itemToEdit ? itemToEdit.descriptionAr : "")
               }
               onChange={handleInputChange}
               required
-              className={`w-full border ${
-                errors.description ? "border-red-500" : "border-gray-300"
+              className={`w-full border h-9  ${
+                errors.descriptionAr ? "border-red-500" : "border-gray-300"
               } rounded-lg p-2`}
             />
-            {errors.description && (
-              <p className="text-red-500 text-sm mt-1">{errors.description}</p>
+            {errors.descriptionAr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionAr}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Description (EN)
+            </label>
+            <textarea
+              name="descriptionEn"
+              value={
+                addedData.descriptionEn ||
+                (itemToEdit ? itemToEdit.descriptionEn : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.descriptionEn ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.descriptionEn && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionEn}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Description (FR)
+            </label>
+            <textarea
+              name="descriptionFr"
+              value={
+                addedData.descriptionFr ||
+                (itemToEdit ? itemToEdit.descriptionFr : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.descriptionFr ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.descriptionFr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionFr}
+              </p>
+            )}
+          </div>
+
+          {/* meta descriptions  */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Description (AR)
+            </label>
+            <textarea
+              name="descriptionMetaAr"
+              value={
+                addedData.descriptionMetaAr ||
+                (itemToEdit ? itemToEdit.descriptionMetaAr : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.descriptionMetaAr ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.descriptionMetaAr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionMetaAr}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Description (EN)
+            </label>
+            <textarea
+              name="descriptionMetaEn"
+              value={
+                addedData.descriptionMetaEn ||
+                (itemToEdit ? itemToEdit.descriptionMetaEn : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.descriptionMetaEn ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.descriptionMetaEn && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionMetaEn}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Description (FR)
+            </label>
+            <textarea
+              name="descriptionMetaFr"
+              value={
+                addedData.descriptionMetaFr ||
+                (itemToEdit ? itemToEdit.descriptionMetaFr : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9 ${
+                errors.descriptionMetaFr ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.descriptionMetaFr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.descriptionMetaFr}
+              </p>
+            )}
+          </div>
+
+          {/* meta keywords  */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Keywords (AR)
+            </label>
+            <textarea
+              name="keywordsMetaAr"
+              value={
+                addedData.keywordsMetaAr ||
+                (itemToEdit ? itemToEdit.keywordsMetaAr : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.keywordsMetaAr ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.keywordsMetaAr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.keywordsMetaAr}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Keywords (EN)
+            </label>
+            <textarea
+              name="keywordsMetaEn"
+              value={
+                addedData.keywordsMetaEn ||
+                (itemToEdit ? itemToEdit.keywordsMetaEn : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9  ${
+                errors.keywordsMetaEn ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.keywordsMetaEn && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.keywordsMetaEn}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium mb-1">
+              Meta Keywords (FR)
+            </label>
+            <textarea
+              name="keywordsMetaFr"
+              value={
+                addedData.keywordsMetaFr ||
+                (itemToEdit ? itemToEdit.keywordsMetaFr : "")
+              }
+              onChange={handleInputChange}
+              required
+              className={`w-full border h-9 ${
+                errors.keywordsMetaFr ? "border-red-500" : "border-gray-300"
+              } rounded-lg p-2`}
+            />
+            {errors.keywordsMetaFr && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.keywordsMetaFr}
+              </p>
             )}
           </div>
 

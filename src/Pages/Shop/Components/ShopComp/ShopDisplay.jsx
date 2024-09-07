@@ -205,7 +205,7 @@ export default function ShopDisplay() {
           style={{
             height: "90vh",
           }}
-          className="overflow-y-scroll scrollbar-thin scrollbar-track-black scrollbar-thumb-gray-950"
+          className="overflow-y-scroll scrollbar-thin scrollbar-track-black md:scrollbar-track-gray-100   scrollbar-thumb-gray-950 "
         >
           <InfiniteScroll
             dataLength={products?.length}

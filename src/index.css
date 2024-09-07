@@ -45,7 +45,7 @@ body {
 }
 
 .liHoverBorder::after {
-  @apply absolute content-[''] top-[80%] w-0 h-[2px] bg-green-800 rounded-lg;
+  @apply absolute content-[''] top-full md:top-[80%] left-0 w-full h-[2px] bg-green-800 rounded-lg;
 }
 
 .liHoverBorder:hover::after {

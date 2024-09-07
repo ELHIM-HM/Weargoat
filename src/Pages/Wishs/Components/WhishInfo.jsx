@@ -36,7 +36,7 @@ const whishInfo = () => {
   }, [data]);
 
   const onShopClick = async () => {
-    await handleNavigation();
+    await handleNavigation('/shop',()=>import('../../Shop/Shop'));
   };
 
   const handleRomoveFromWishs = (id) => {
@@ -44,7 +44,7 @@ const whishInfo = () => {
   };
 
   return (
-    <main className="xs:sm:mt-10 container mx-auto px-2 py-8 max-w-sm xs:max-w-sm sm:max-w-lg md:max-w-2xl  lg:max-w-[56rem]">
+    <main className="sm:container mx-auto px-4 py-8 mt-10">
       {wishLength === 0 && (
         <section
           aria-live="polite"
@@ -71,7 +71,7 @@ const whishInfo = () => {
         </section>
       )}
 
-      <section className="grid grid-cols-1 mt-14  md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-y-14">
+      <section className="grid grid-cols-1 sm:grid-cols-2 mt-14  md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-y-14">
         {longWishList?.map((product, index) => (
           <div key={index} className="relative">
             <ProductItem

@@ -9,7 +9,7 @@ import { addToWish, removeFromWish } from "../../../Admin/api/wishs/wishSlice";
 import { addToCart } from "../../../Admin/api/cart/cartSlice";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
 
-const ProductSection = ({ product }) => {
+const ProductSection = ({ product  , displayProductDescription}) => {
   const { t, i18n } = useTranslation();
   const [selectedColor, setSelectedColor] = useState("Black");
   const [fit, setFit] = useState("normal");
@@ -73,6 +73,8 @@ const ProductSection = ({ product }) => {
   const isInCart = (id) => {
     return cartList.some((item) => item.product === id);
   };
+
+  
 
   return (
     <>
@@ -157,7 +159,7 @@ const ProductSection = ({ product }) => {
                 className="text-gray-600"
                 aria-describedby="product-description "
               >
-                {product.description}
+                {displayProductDescription}
               </p>
             </div>
 
