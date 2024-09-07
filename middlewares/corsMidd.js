@@ -1,12 +1,22 @@
 const corsMidd = (req, res, next) => {
-  res.setHeader(
-    "Access-Control-Allow-Origin",
-    "https://weargoat-j2hj.onrender.com"
-  );
-  // res.setHeader(
-  //   "Access-Control-Allow-Origin",
-  //   "http://localhost:5173"
-  // );
+  const allowedOrigins = [
+    "http://localhost:5173",
+    "https://weargoat-j2hj.onrender.com",
+  ];
+
+  const origin = req.headers.origin;
+
+  // Block requests without an Origin header (likely non-browser requests)
+  if (!origin) {
+    return res
+      .status(403)
+      .json({ message: "Forbidden. Invalid request source." });
+  }
+
+  // Check if the origin is allowed
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
 
   res.setHeader(
     "Access-Control-Allow-Methods",

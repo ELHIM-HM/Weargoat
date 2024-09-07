@@ -23,8 +23,6 @@ const uploadImage = (fileBuffer) => {
   });
 };
 
-
-
 exports.createProduct = async (req, res) => {
   const {
     title,
@@ -35,7 +33,15 @@ exports.createProduct = async (req, res) => {
     inStock,
     saleValue,
     discountValue,
-    description,
+    descriptionMetaAr,
+    descriptionMetaFr,
+    descriptionMetaEn,
+    keywordsMetaAr,
+    keywordsMetaFr,
+    keywordsMetaEn,
+    descriptionAr,
+    descriptionFr,
+    descriptionEn,
   } = req.body;
 
   if (
@@ -76,7 +82,15 @@ exports.createProduct = async (req, res) => {
     category,
     sale: type === "sale" ? { value: saleValue } : undefined,
     discount: type === "discount" ? { value: discountValue } : undefined,
-    description,
+    descriptionMetaAr,
+    descriptionMetaFr,
+    descriptionMetaEn,
+    keywordsMetaAr,
+    keywordsMetaFr,
+    keywordsMetaEn,
+    descriptionAr,
+    descriptionFr,
+    descriptionEn,
   });
 
   await newProduct.save();
@@ -178,7 +192,7 @@ exports.getAllProduct = async (req, res) => {
 
 exports.getProductBySlug = async (req, res) => {
   const slug = req.params.id;
-  const product = await Product.findOne({slug : slug});
+  const product = await Product.findOne({ slug: slug });
 
   if (!product) {
     return res.status(404).json({ error: "product not found" });

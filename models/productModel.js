@@ -55,7 +55,31 @@ const productSchema = new mongoose.Schema(
       required: true,
       default: true,
     },
-    description: {
+    descriptionMetaAr: {
+      type: String,
+    },
+    descriptionMetaFr: {
+      type: String,
+    },
+    descriptionMetaEn: {
+      type: String,
+    },
+    keywordsMetaAr: {
+      type: String,
+    },
+    keywordsMetaFr: {
+      type: String,
+    },
+    keywordsMetaEn: {
+      type: String,
+    },
+    descriptionAr: {
+      type: String,
+    },
+    descriptionFr: {
+      type: String,
+    },
+    descriptionEn: {
       type: String,
     },
   },
