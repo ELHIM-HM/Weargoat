@@ -43,7 +43,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide1.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542131/headerAudi_1_clliii.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733165/WhatsApp_Image_2024-09-05_at_18.56.21_1e10e6a9_gq5erl.avif",
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
       buttonUrl: "Cars T-shirt", // Static URL
@@ -54,7 +54,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide2.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542132/animeHero_1_lqi9rz.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733165/WhatsApp_Image_2024-09-02_at_17.30.43_7b1c52e0_i83uvy.avif",
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
@@ -65,7 +65,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide3.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725542131/rapHero_1_gkszjx.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733164/WhatsApp_Image_2024-09-02_at_17.54.29_2ec33e90_uxocyx.avif",
       promoText: t("headerHero.slide3.promoText"),
       buttonText: t("headerHero.slide3.buttonText"),
       buttonUrl: "/shop/green-yellow",
