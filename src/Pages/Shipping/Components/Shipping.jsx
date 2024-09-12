@@ -452,51 +452,49 @@ const Shipping = () => {
                 </div>
               ))
             )}
-            {isLoadingOrder ? (
-              <Spinner />
-            ) : (
-              custom?.map((item, index) => (
-                <div
-                  key={index}
-                  className={`flex items-center justify-between ${
-                    2 == 2
-                      ? "border-b-2 border-slate-300"
-                      : "border-b-[1px] border-slate-300"
-                  } py-2 border-solid`}
-                >
-                  <div className="flex items-center ">
-                    <img
-                      src={
-                        (item.capturedImages.front &&
-                          item.capturedImages.front.fullPreviewImageBase64) ||
-                        (item.capturedImages.back &&
-                          item.capturedImages.back?.fullPreviewImageBase64) ||
-                        (item.capturedImages.rightSleeve &&
-                          item.capturedImages.rightSleeve
-                            ?.fullPreviewImageBase64) ||
-                        (item.capturedImages.leftSleeve &&
-                          item.capturedImages.leftSleeve
-                            ?.fullPreviewImageBase64)
-                      }
-                      alt="view of custom design"
-                      className="w-20 h-24 object-cover object-center rounded-sm"
-                    />
-                    <div className="ml-2 ">
-                      <p className="text-sm font-medium capitalize">
-                        {item.color}
-                      </p>
-                      <p className="text-xs font-bold">
-                        {item.size} x {item.quantity}
-                      </p>
+            {isLoadingOrder
+              ? ""
+              : custom?.map((item, index) => (
+                  <div
+                    key={index}
+                    className={`flex items-center justify-between ${
+                      2 == 2
+                        ? "border-b-2 border-slate-300"
+                        : "border-b-[1px] border-slate-300"
+                    } py-2 border-solid`}
+                  >
+                    <div className="flex items-center ">
+                      <img
+                        src={
+                          (item.capturedImages.front &&
+                            item.capturedImages.front.fullPreviewImageBase64) ||
+                          (item.capturedImages.back &&
+                            item.capturedImages.back?.fullPreviewImageBase64) ||
+                          (item.capturedImages.rightSleeve &&
+                            item.capturedImages.rightSleeve
+                              ?.fullPreviewImageBase64) ||
+                          (item.capturedImages.leftSleeve &&
+                            item.capturedImages.leftSleeve
+                              ?.fullPreviewImageBase64)
+                        }
+                        alt="view of custom design"
+                        className="w-20 h-24 object-cover object-center rounded-sm"
+                      />
+                      <div className="ml-2 ">
+                        <p className="text-sm font-medium capitalize">
+                          {item.color}
+                        </p>
+                        <p className="text-xs font-bold">
+                          {item.size} x {item.quantity}
+                        </p>
+                      </div>
                     </div>
+                    <p className="text-md font-semibold">
+                      {item.totalPrice}
+                      {t("cartPage.unit")}
+                    </p>
                   </div>
-                  <p className="text-md font-semibold">
-                    {item.totalPrice}
-                    {t("cartPage.unit")}
-                  </p>
-                </div>
-              ))
-            )}
+                ))}
           </div>
 
           <div className="text-sm font-normal -tracking-tighter my-4 flex justify-between items-center border-b-2 pb-3 border-black">
