@@ -11,10 +11,25 @@ import { useDispatch } from "react-redux";
 import { setCategory, setCollections } from "../../../Admin/api/productSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
+import { useGetAllCategorysQuery } from "../../../Admin/api/categorysApiSlice";
+import { useGetAllCollectionsQuery } from "../../../Admin/api/collectionsApiSlice";
 
-const CollectionCard = ({ collection, type, scroll, dispatch }) => {
-  const { t } = useTranslation();
+const CollectionCard = ({ collection, type, dispatch }) => {
+  const { t ,i18n} = useTranslation();
   const { handleScroll } = usePageNavigation();
+  const getItemLangue = (item, view) => {
+    if (!item) return ""; // handle case when item is undefined
+    if (i18n.language === "ar") {
+      return view === "category" ? item.categoryAr : item.collectionAr;
+    }
+    if (i18n.language === "fr") {
+      return view === "category" ? item.categoryFr : item.collectionFr;
+    }
+    if (i18n.language === "en") {
+      return view === "category" ? item.categoryEn : item.collectionEn;
+    }
+    return ""; // Default empty return if no match
+  };
 
   return (
     collection.status && (
@@ -27,7 +42,9 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
           />
           <div className="absolute  top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
             <h2 className="text-3xl font-extrabold w-full capitalize">
-              {collection.name}
+              {type === "category"
+                ? getItemLangue(collection, "category")
+                : getItemLangue(collection, "collection")}
             </h2>
             <button
               onClick={async () => {
@@ -64,21 +81,14 @@ const CollectionCard = ({ collection, type, scroll, dispatch }) => {
 const CollectionsShow = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-
-  const [shouldFetch, setShouldFetch] = useState(true);
-  const { data: collections, isLoading: isLoadingCol } = useGetCollections({
-    shouldFetch: shouldFetch,
-  });
-  const { data: categorys, isLoading: isLoadingCat } = useGetCategorys({
-    shouldFetch: shouldFetch,
-  });
   const { scrollToSection } = useScrollToSection();
 
-  useEffect(() => {
-    if (collections && categorys && shouldFetch) {
-      setShouldFetch(false);
-    }
-  }, [collections, categorys, shouldFetch]);
+  const { data: collections, isLoading: isLoadingCol } =
+    useGetAllCategorysQuery({ page: 1, limit: 20 });
+  const { data: categorys, isLoading: isLoadingCat } =
+    useGetAllCollectionsQuery({ page: 1, limit: 20 });
+
+  
 
   return (
     <>
@@ -93,28 +103,32 @@ const CollectionsShow = () => {
           {isLoadingCol ? (
             <Spinner aria-label="Loading collections" />
           ) : (
-            collections?.collections?.map((collection, key) => (
-              <CollectionCard
-                key={key}
-                collection={collection}
-                type="collection"
-                scroll={scrollToSection}
-                dispatch={dispatch}
-              />
-            ))
+            collections?.categorys?.map((collection, key) =>
+              collection.status ? (
+                <CollectionCard
+                  key={key}
+                  collection={collection}
+                  type="category"
+                  scroll={scrollToSection}
+                  dispatch={dispatch}
+                />
+              ) : null
+            )
           )}
           {isLoadingCat ? (
             <Spinner aria-label="Loading categories" />
           ) : (
-            categorys?.categorys?.map((category, key) => (
-              <CollectionCard
-                key={key}
-                collection={category}
-                type="category"
-                scroll={scrollToSection}
-                dispatch={dispatch}
-              />
-            ))
+            categorys?.collections?.map((category, key) =>
+              category.status ? (
+                <CollectionCard
+                  key={key}
+                  collection={category}
+                  type="collection"
+                  scroll={scrollToSection}
+                  dispatch={dispatch}
+                />
+              ) : null
+            )
           )}
         </ul>
       </main>

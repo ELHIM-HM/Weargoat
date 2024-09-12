@@ -102,11 +102,11 @@ const Home = () => {
       <LazyLoad height={300} offset={200} once>
         <FeaturedProducts />
       </LazyLoad>
-      <LazyLoad height={300} offset={200} once>
-        <Element name="custom">
-          <Custom />
-        </Element>
-      </LazyLoad>
+
+      <Element name="custom">
+        <Custom />
+      </Element>
+
       <LazyLoad height={300} offset={200} once>
         <OurService />
       </LazyLoad>

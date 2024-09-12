@@ -62,7 +62,7 @@ const CartShow = () => {
   };
 
   const onShopClick = async () => {
-    await handleNavigation('/shop',()=>import('../../Shop/Shop'));
+    await handleNavigation("/shop", () => import("../../Shop/Shop"));
   };
 
   const handleDecrementCustom = (index) => {
@@ -119,8 +119,6 @@ const CartShow = () => {
 
   handleTotalPrice();
 
-
-
   return (
     <main className="container w-3/4 mx-auto my-6 mt-[150px]">
       {cartLength === 0 && custom.length === 0 ? (
@@ -150,7 +148,14 @@ const CartShow = () => {
             {t("cartPage.title")}
           </h1>
           <ul className="hidden md:flex md:justify-between items-center text-center font-semibold mb-4">
-            <li className="w-1/3 text-left">{t("cartPage.product")}</li>
+            <li
+              className={`w-1/3 ${
+                i18n.language == "ar" ? "text-right mr-6" : "text-left"
+              } `}
+            >
+              {t("cartPage.product")}
+                         
+            </li>
             <li className="w-1/12">{t("cartPage.size")}</li>
             <li className="w-1/12">{t("cartPage.color")}</li>
             <li className="w-1/12">{t("cartPage.price")}</li>
@@ -176,7 +181,7 @@ const CartShow = () => {
                   key={index}
                 >
                   <div className="w-max mx-auto md:m-0 md:flex md:w-1/3 items-center ">
-                    <div className="relative w-max mx-auto md:m-0 md:mb-4 md:mr-4">
+                    <div className="relative w-max mx-auto md:m-0 md:mb-4 md:mx-4">
                       <img
                         src={product[product.color]}
                         alt={`Cart view of ${product.title}`}
@@ -193,7 +198,7 @@ const CartShow = () => {
                     </div>
                     <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0">
                       <p className="text-sm font-semibold">{product.title}</p>
-                      <p className="text-xs text-gray-500">{product.color}</p>
+                      <p className="text-xs text-gray-500">{product.color === 'black' ? t('cartPage.black') : t('cartPage.white')}</p>
                     </div>
                   </div>
                   <label
@@ -486,22 +491,23 @@ const CartShow = () => {
                 </button>
               </div>
             </div>
-            <div className="mb-3 text-center md:w-[150px] md:text-right">
+            <div className="mb-3 text-center md:w-[150px] md:text-right text-nowrap">
               <span
-                className={`text-lg font-normal" ${
+                className={` font-normal" ${
                   i18n.language == "ar" ? "mr-2" : "ml-2"
                 } `}
               >
                 {t("cartPage.total")} :
               </span>
               <span
-                className={`text-xl font-bold" ${
-                  i18n.language == "ar" ? "mr-2" : "ml-2"
+                className={`text-xl font-bold " ${
+                  i18n.language == "ar" ? "" : "ml-2"
                 } `}
               >
-                {totalPrice} {t("cartPage.unit")}
+                {totalPrice}
+                <span className="text-xs"> {t("cartPage.unit")}</span>
               </span>
-            </div>
+            </div>
           </div>
         </section>
       )}

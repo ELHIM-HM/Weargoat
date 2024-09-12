@@ -9,7 +9,7 @@ const CollectionSelector = ({
   newProduct,
   setNewProduct,
   suggestedCollections,
-  existCollection
+  existCollection,
 }) => {
   const handleSelectCollection = (collection) => {
     setNewProduct({ ...newProduct, collections: collection });
@@ -26,7 +26,8 @@ const CollectionSelector = ({
           setActiveCat(false);
         }}
       >
-        {newProduct.collections || (existCollection ? existCollection :  "Select Collection")}
+        {newProduct.collections ||
+          (existCollection ? existCollection : "Select Collection")}
         <FontAwesomeIcon icon={faAngleDown} />
       </button>
       {activeCol && (
@@ -35,9 +36,9 @@ const CollectionSelector = ({
             <p
               key={key}
               className="p-2 hover:bg-gray-100 cursor-pointer"
-              onClick={() => handleSelectCollection(collection.name)}
+              onClick={() => handleSelectCollection(collection.collectionEn)}
             >
-              {collection.name}
+              {collection.collectionEn}
             </p>
           ))}
         </div>

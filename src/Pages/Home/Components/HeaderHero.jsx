@@ -5,7 +5,7 @@ import { faArrowRight, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 
 import { useDispatch } from "react-redux";
-import useScrollToSection from "../../../Hooks/useScrollToSection";
+
 import {
   setCategory,
   setCollections,
@@ -17,9 +17,9 @@ const HeaderHero = () => {
   const { t, i18n } = useTranslation();
 
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 3;
+  const totalSlides = 2;
   const dispatch = useDispatch();
-  const { handleScroll } = usePageNavigation();
+  const { handleScroll, handleNavigation } = usePageNavigation();
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -37,8 +37,6 @@ const HeaderHero = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const { scrollToSection } = useScrollToSection();
-
   const slides = [
     {
       title: t("headerHero.slide1.title"),
@@ -47,9 +45,7 @@ const HeaderHero = () => {
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
       buttonUrl: "Cars T-shirt", // Static URL
-      category: "t-shirt",
-      collections: "cars",
-      type: "",
+      slug: "mercedes-g63-cars",
     },
     {
       title: t("headerHero.slide2.title"),
@@ -58,21 +54,19 @@ const HeaderHero = () => {
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
-      category: "t-shirt",
-      collections: "anime",
-      type: "",
+      slug: "",
     },
-    {
-      title: t("headerHero.slide3.title"),
-      image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733164/WhatsApp_Image_2024-09-02_at_17.54.29_2ec33e90_uxocyx.avif",
-      promoText: t("headerHero.slide3.promoText"),
-      buttonText: t("headerHero.slide3.buttonText"),
-      buttonUrl: "/shop/green-yellow",
-      category: "t-shirt",
-      collections: "rap&music",
-      type: "",
-    },
+    // {
+    //   title: t("headerHero.slide3.title"),
+    //   image:
+    //     "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733164/WhatsApp_Image_2024-09-02_at_17.54.29_2ec33e90_uxocyx.avif",
+    //   promoText: t("headerHero.slide3.promoText"),
+    //   buttonText: t("headerHero.slide3.buttonText"),
+    //   buttonUrl: "/shop/green-yellow",
+    //   category: "t-shirt",
+    //   collections: "rap&music",
+    //   type: "",
+    // },
   ];
 
   const formatTitle = (title) => {
@@ -86,15 +80,7 @@ const HeaderHero = () => {
     );
   };
 
-  const handleButtonClick = async (category, collections, type) => {
-    dispatch(setType(type));
-    dispatch(setCategory(category));
-    dispatch(setCollections(collections));
-
-    await handleScroll("/shop", "shop-display", () =>
-      import("../../Shop/Shop")
-    );
-  };
+ 
 
   return (
     <section
@@ -167,10 +153,8 @@ const HeaderHero = () => {
               >
                 <button
                   onClick={() =>
-                    handleButtonClick(
-                      slide.category,
-                      slide.collections,
-                      slide.type
+                    handleNavigation(`/product/${slide.slug}`, () =>
+                      import("../../Product/Product")
                     )
                   }
                   className={`px-6 cursor-pointer font-semibold sm:font-bold py-2 text-black bg-white md:hover:text-white md:hover:bg-black w-fit rounded   transition-all duration-[0.9s] ${

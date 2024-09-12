@@ -28,6 +28,9 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
   const [updateProduct, { isLoading: isLoadingUpdate }] =
     useUpdateProductMutation();
 
+  console.log("suggestedCategories  : ", suggestedCategories);
+  console.log("suggestedCollections  : ", suggestedCollections);
+
   const validateFields = () => {
     const newErrors = {};
 
@@ -465,7 +468,7 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
               newProduct={addedData}
               setNewProduct={setAddedData}
               suggestedCategories={suggestedCategories}
-              existCategory={itemToEdit ? itemToEdit.category : ""}
+              existCategory={itemToEdit ? itemToEdit.categoryEn : ""}
             />
             {errors.category && (
               <p className="text-red-500 text-sm mt-1">{errors.category}</p>
@@ -481,7 +484,7 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
               newProduct={addedData}
               setNewProduct={setAddedData}
               suggestedCollections={suggestedCollections}
-              existCollection={itemToEdit ? itemToEdit.collections : ""}
+              existCollection={itemToEdit ? itemToEdit.collectionEn : ""}
             />
             {errors.collection && (
               <p className="text-red-500 text-sm mt-1">{errors.collection}</p>

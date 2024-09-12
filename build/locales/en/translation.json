@@ -13,19 +13,19 @@
   },
   "headerHero": {
     "slide1": {
-      "title": "T-shirt Red/Blue 2",
-      "promoText": "Special offer: 79DH",
-      "buttonText": "Shop Red/Blue"
+      "title": "Mercedes G63 Black",
+      "promoText": "Luxury and power combined",
+      "buttonText": "Explore the G63"
     },
     "slide2": {
-      "title": "T-shirt Black/White 1",
-      "promoText": "This month from 99DH",
-      "buttonText": "Shop Black/White"
+      "title": "Fushiguro  Anime Character",
+      "promoText": "Step into the shadow world",
+      "buttonText": "Discover Fushiguro"
     },
     "slide3": {
-      "title": "T-shirt Green/Yellow 3",
-      "promoText": "Limited edition: 129DH",
-      "buttonText": "Shop Green/Yellow"
+      "title": "Snoop Dogg  Music Legend",
+      "promoText": "The sound of hip-hop awaits",
+      "buttonText": "Listen to Snoop Dogg"
     },
     "prevSlide": "View Previous Slide",
     "nextSlide": "View Next Slide",
@@ -46,8 +46,8 @@
       "buttonText": "Shop Now"
     },
     "customDesign": {
-      "title": "",
-      "subtitle": "",
+      "title": "Custom Design",
+      "subtitle": "Customize Your Design",
       "buttonText": "Shop Now"
     },
     "caps": {
@@ -271,6 +271,8 @@
     "product": "Product",
     "size": "Size",
     "color": "Color",
+    "black": "black",
+    "white": "white",
     "price": "Price",
     "quantity": "Quantity",
     "subtotal": "Subtotal"
@@ -345,8 +347,8 @@
     "contactSoon": "We'll contact you soon"
   },
   "productPage": {
-    "productNotFound": "Product not found",    
-    "premium":  "Premium",
+    "productNotFound": "Product not found",
+    "premium": "Premium",
     "productNotFoundDesc": "The product you are looking for does not exist or has been removed.",
     "productTitleTemplate": "{{title}} {{category}} | WearGoat",
     "productSummary": "{{summary}}",
@@ -387,10 +389,10 @@
     "someDesignInDifferentCategories": "Some designs in different categories",
     "youMayAlsoLike": "You may also like",
     "relatedProduct": "Related Product"
-  },  "notFoundPage": {
+  },
+  "notFoundPage": {
     "title": "Page not found",
     "message": "Sorry, we couldn’t find the page you’re looking for.",
     "goHome": "Go back home"
   }
-
 }

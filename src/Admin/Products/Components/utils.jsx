@@ -1,5 +1,3 @@
-// utils.js
-
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
@@ -29,12 +27,12 @@ export function CategoryOrCollectionModal({
   const [errors, setErrors] = React.useState({});
   const [serverError, setServerError] = useState(null);
   const [addedData, setAddedData] = useState({
-    name: "",
+    nameAr: "",
+    nameEn: "",
+    nameFr: "",
     status: "",
     image: "",
   });
-
-
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -57,19 +55,29 @@ export function CategoryOrCollectionModal({
   const handleSubmit = async () => {
     if (modelGoal === "add") {
       const newErrors = {};
-      if (!addedData.name) newErrors.name = "Title is required.";
       if (!addedData.image) newErrors.image = "Image is required.";
+      if (!addedData.nameAr) newErrors.nameAr = "Arabic Title is required.";
+      if (!addedData.nameEn) newErrors.nameEn = "English Title is required.";
+      if (!addedData.nameFr) newErrors.nameFr = "French Title is required.";
 
       if (Object.keys(newErrors).length > 0) {
         setErrors(newErrors);
 
-   
         return;
       }
 
       const formData = new FormData();
       formData.append("image", addedData.image);
-      formData.append("name", addedData.name);
+
+      if (view === "categorys") {
+        formData.append("categoryEn", addedData.nameEn);
+        formData.append("categoryAr", addedData.nameAr);
+        formData.append("categoryFr", addedData.nameFr);
+      } else if (view === "collections") {
+        formData.append("collectionEn", addedData.nameEn);
+        formData.append("collectionAr", addedData.nameAr);
+        formData.append("collectionFr", addedData.nameFr);
+      }
 
       if (addedData.status) {
         const slectedStatus = addedData.status === "active" ? true : false;
@@ -84,10 +92,13 @@ export function CategoryOrCollectionModal({
         }
 
         setAddedData({
-          name: "",
+          nameAr: "",
+          nameEn: "",
+          nameFr: "",
           status: "",
           image: "",
         });
+        setServerError(null);
         onClose();
       } catch (err) {
         console.error("error on creating :", err);
@@ -103,22 +114,21 @@ export function CategoryOrCollectionModal({
         formData.append("status", slectedStatus);
       }
 
-
-
       try {
         if (view === "collections") {
- 
           await updateCategory({ id: itemToEdit._id, formData }).unwrap();
         } else if (view === "categorys") {
-       
           await updateCollection({ id: itemToEdit._id, formData }).unwrap();
         }
-       
+
         setAddedData({
-          name: "",
+          nameAr: "",
+          nameEn: "",
+          nameFr: "",
           status: "",
           image: "",
         });
+        setServerError(null);
         onClose();
       } catch (err) {
         console.error("error on creating :", err);
@@ -131,7 +141,9 @@ export function CategoryOrCollectionModal({
 
   const onCancel = () => {
     setAddedData({
-      name: "",
+      nameAr: "",
+      nameEn: "",
+      nameFr: "",
       status: "",
       image: "",
     });
@@ -153,18 +165,70 @@ export function CategoryOrCollectionModal({
           <h2 className="text-lg font-medium mb-4">
             {modelGoal === "update" ? "Update" : "New"}
           </h2>
+
+          {/* Title in Arabic */}
           <div className="mb-4">
-            <label className="block font-medium mb-2">Title</label>
+            <label className="block font-medium mb-2">Title (AR)</label>
             <input
               type="text"
-              name="name"
-              value={addedData.name || (itemToEdit ? itemToEdit.name : "")}
+              name="nameAr"
+              value={
+                addedData.nameAr ||
+                (itemToEdit
+                  ? view === "collections"
+                    ? itemToEdit?.collectionAr
+                    : itemToEdit?.categoryAr
+                  : "")
+              }
               onChange={modelGoal === "add" ? handleInputChange : () => {}}
               className={`w-full p-2 border ${
                 modelGoal === "update" && "cursor-not-allowed"
-              }   rounded ${errors.name ? "border-red-500" : ""}`}
+              } rounded ${errors.nameAr ? "border-red-500" : ""}`}
             />
-            {errors.name && <ValidationError message={errors.name} />}
+            {errors.nameAr && <ValidationError message={errors.nameAr} />}
+          </div>
+          {/* Title in english */}
+          <div className="mb-4">
+            <label className="block font-medium mb-2">Title (EN)</label>
+            <input
+              type="text"
+              name="nameEn"
+              value={
+                addedData.nameEn ||
+                (itemToEdit
+                  ? view === "collections"
+                    ? itemToEdit?.collectionEn
+                    : itemToEdit?.categoryEn
+                  : "")
+              }
+              onChange={modelGoal === "add" ? handleInputChange : () => {}}
+              className={`w-full p-2 border ${
+                modelGoal === "update" && "cursor-not-allowed"
+              } rounded ${errors.nameEn ? "border-red-500" : ""}`}
+            />
+            {errors.nameEn && <ValidationError message={errors.nameEn} />}
+          </div>
+          {/* Title in french */}
+          <div className="mb-4">
+            <label className="block font-medium mb-2">Title (FR)</label>
+            <input
+              type="text"
+              name="nameFr"
+              value={
+                addedData.nameFr ||
+                (itemToEdit
+                  ? view === "collections"
+                    ? itemToEdit?.collectionFr
+                    : itemToEdit?.categoryFr
+                  : "")
+              }
+              onChange={modelGoal === "add" ? handleInputChange : () => {}}
+              className={`w-full p-2 border ${
+                modelGoal === "update" && "cursor-not-allowed"
+              } rounded ${errors.nameFr ? "border-red-500" : ""}`}
+            />
+            {errors.nameFr && <ValidationError message={errors.nameFr} />}
+                      
           </div>
           <ImageUploadCollection
             image={
@@ -222,7 +286,7 @@ export function CategoryOrCollectionModal({
   ) : null;
 }
 
-export function DataTableRow({ item, onEdit }) {
+export function DataTableRow({ item, onEdit, view }) {
   //
   return (
     <tr key={item._id} className="border-t">
@@ -233,7 +297,9 @@ export function DataTableRow({ item, onEdit }) {
           className="w-14 h-16 object-cover rounded"
         />
       </td>
-      <td className="px-4 sm:px-0 py-2">{item.name}</td>
+      <td className="px-4 sm:px-0 py-2">
+        {view === "categorys" ? item.categoryEn : item.collectionEn}
+      </td>
       <td className="px-4 sm:px-0 py-2">{item.totalProducts}</td>
       <td className="px-0 py-2">
         {item.status ? (
@@ -253,13 +319,7 @@ export function DataTableRow({ item, onEdit }) {
   );
 }
 
-export function CollectionTable({
-  view,
-  categories,
-  collections,
-  onEdit,
-  setModelGoal,
-}) {
+export function CollectionTable({ view, categories, collections, onEdit }) {
   const items =
     view === "categorys" ? categories?.categorys : collections?.collections;
 
@@ -293,7 +353,12 @@ export function CollectionTable({
           </tr>
         ) : (
           items?.map((item) => (
-            <DataTableRow key={item._id} item={item} onEdit={onEdit} />
+            <DataTableRow
+              key={item._id}
+              item={item}
+              onEdit={onEdit}
+              view={view}
+            />
           ))
         )}
       </tbody>

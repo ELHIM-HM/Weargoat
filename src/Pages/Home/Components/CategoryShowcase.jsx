@@ -5,13 +5,14 @@ import useScrollToSection from "../../../Hooks/useScrollToSection";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import {
-  clearAll,
+  
   setCategory,
   setCollections,
   setType,
 } from "../../../Admin/api/productSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
+
 
 const CategoryShowcase = () => {
   const { scrollToSection } = useScrollToSection();
@@ -21,38 +22,39 @@ const CategoryShowcase = () => {
 
   const categories = [
     {
-      page: "/shop",
-      element: "shop-display",
-      category: "t-shirt",
-      type: "trend",
-      collections: null,
-      title: t("categories.trendingTshirts.title"),
-      subtitle: t("categories.trendingTshirts.subtitle"),
-      buttonText: t("categories.trendingTshirts.buttonText"),
-      image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725380689/TrendT-shirt_dfcahf.avif",
-      className: "col-span-2 row-span-2 md:col-span-3 md:row-span-4",
-    },
-    {
       page: "/",
       element: "custom",
-      category: "",
+      category: { en: "", ar: "", fr: "" },
       type: "",
-      collections: "",
+      collections: { en: "", ar: "", fr: "" },
       link: "/",
       title: t("categories.customDesign.title"),
       subtitle: t("categories.customDesign.subtitle"),
       buttonText: t("categories.customDesign.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725380688/customDesign_li6lgx.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/customimg_eeejaq.avif",
       className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2",
     },
     {
       page: "/shop",
       element: "shop-display",
-      category: "cap",
+      category: { en: "t-shirt", ar: "أقمصة", fr: "t-shirt" },
+      type: "new",
+      collections: { en: "", ar: "", fr: "" },
+      title: t("categories.trendingTshirts.title"),
+      subtitle: t("categories.trendingTshirts.subtitle"),
+      buttonText: t("categories.trendingTshirts.buttonText"),
+      image:
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/t-shirtImg_bkbfys.avif",
+      className: "col-span-2 row-span-2 md:col-span-3 md:row-span-4",
+    },
+
+    {
+      page: "/shop",
+      element: "shop-display",
+      category: { en: "cars", ar: "سيارات", fr: "voitures" },
       type: "",
-      collections: "",
+      collections: { en: "", ar: "", fr: "" },
       title: t("categories.caps.title"),
       subtitle: t("categories.caps.subtitle"),
       buttonText: t("categories.caps.buttonText"),
@@ -63,9 +65,9 @@ const CategoryShowcase = () => {
     {
       page: "/shop",
       element: "shop-display",
-      category: "t-shirt",
+      category: { en: "", ar: "", fr: "" },
       type: "",
-      collections: "anime",
+      collections: { en: "", ar: "", fr: "" },
       title: t("categories.animeTshirts.title"),
       subtitle: t("categories.animeTshirts.subtitle"),
       buttonText: t("categories.animeTshirts.buttonText"),
@@ -82,9 +84,37 @@ const CategoryShowcase = () => {
     collections,
     type
   ) => {
-    dispatch(setCategory(category));
-    dispatch(setCollections(collections));
-    dispatch(setType(type));
+    if (type && type === "new") {
+      dispatch(setType({ en: type, ar: "جديد", fr: "Nouveau" }));
+    }
+    if (type && type === "trend") {
+      dispatch(setType({ en: type, ar: "رائج", fr: "Tendance" }));
+    }
+    if (type && type === "sale") {
+      dispatch(setType({ en: type, ar: "عروض", fr: "Promotion" }));
+    }
+    if (type && type === "discount") {
+      dispatch(setType({ en: type, ar: "خصم", fr: "Réduction" }));
+    }
+
+    if (category.en) {
+      dispatch(
+        setCategory({
+          ar: category.ar,
+          fr: category.fr,
+          en: category.en,
+        })
+      );
+    }
+    if (collections.en) {
+      dispatch(
+        setCollections({
+          ar: collections.ar,
+          fr: collections.fr,
+          en: collections.en,
+        })
+      );
+    }
 
     if (page === "/shop") {
       await handleScroll("/shop", "shop-display", () =>
@@ -92,7 +122,7 @@ const CategoryShowcase = () => {
       );
     }
 
-    scrollToSection(page, element);
+    scrollToSection(page,element)
   };
 
   return (
@@ -126,9 +156,10 @@ const CategoryShowcase = () => {
 
                 <p className="text-gray-300 text-sm md:text-sm lg:text-base mb-4 text-center">
                   {category.subtitle}
-                </p>
+                              
+                </p>
                 <button
-                   className="md:border md:border-[#a5a4a4] xs:text-[10px] bg-black sm:bg-transparent text-white sm:text-gray-300 py-1 px-3 md:py-2 md:px-4 rounded md:rounded-full text-sm md:text-base font-semibold transition-all duration-[0.9s] md:hover:bg-black md:hover:text-white"
+                  className="md:border md:border-[#a5a4a4] xs:text-[10px] bg-black sm:bg-transparent text-white sm:text-gray-300 py-1 px-3 md:py-2 md:px-4 rounded md:rounded-full text-sm md:text-base font-semibold transition-all duration-[0.9s] md:hover:bg-black md:hover:text-white"
                   aria-label={`${category.buttonText} - ${category.title}`}
                 >
                   {category.buttonText}

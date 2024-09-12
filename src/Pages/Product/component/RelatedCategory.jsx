@@ -6,7 +6,7 @@ import { useGetAllProductsQuery } from "../../../Admin/api/productsApiSlice";
 import ProductSkeleton from "../../GeneralComponents/skeleton/ProductSkeleton";
 
 const RelatedCategory = ({ category, id }) => {
-  const { t } = useTranslation();
+  const { i18n,t } = useTranslation();
   const { data, isLoading } = useGetAllProductsQuery({
     limit: 9,
     category: category,

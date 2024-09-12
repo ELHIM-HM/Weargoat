@@ -5,7 +5,7 @@ const useScrollToSection = () => {
   const navigate = useNavigate();
 
   const scrollToSection = (page, elementName) => {
-    navigate(page);
+     navigate(page);
     if (elementName) {
       setTimeout(() => {
         scroller.scrollTo(elementName, {

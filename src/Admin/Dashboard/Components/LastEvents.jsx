@@ -11,7 +11,7 @@ function LastEvents() {
   const events = [
     {
       title: "Pending Orders",
-      value: ordersData?.stateCounts.pending.count,
+      value: ordersData?.stateCounts?.pending?.count,
       link: "/admin/orders",
       description: "Last updated 1 hour ago",
     },

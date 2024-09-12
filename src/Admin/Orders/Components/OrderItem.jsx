@@ -4,12 +4,23 @@ import { Download } from "lucide-react";
 function OrderItem({ item }) {
   const [fullScreenImage, setFullScreenImage] = useState(null);
 
-  const downloadImage = (imageUrl, filename) => {
-    const link = document.createElement("a");
-    link.href = imageUrl;
-    link.download = filename;
-    link.click();
+  const downloadImage = async (imageUrl, filename) => {
+    try {
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading image:", error);
+    }
   };
+
   const formatDimension = (value) => value.toFixed(2);
   return (
     <div className=" mx-auto sm:flex-row items-center py-1 my-0">
@@ -38,7 +49,7 @@ function OrderItem({ item }) {
                   className="flex justify-center mt-2"
                   onClick={() =>
                     downloadImage(
-                      item.capturedImages.front.imageUrl,
+                      item.designs.front.imageUrl,
                       "front-design.png"
                     )
                   }
@@ -69,7 +80,7 @@ function OrderItem({ item }) {
                 <button
                   className="flex justify-center mt-2"
                   onClick={() =>
-                    downloadImage(item.capturedImages.back.imageUrl, "back-design.png")
+                    downloadImage(item.designs.back.imageUrl, "back-design.png")
                   }
                 >
                   <Download size={24} />
@@ -102,7 +113,7 @@ function OrderItem({ item }) {
                   className="flex justify-center mt-2 gap-2"
                   onClick={() =>
                     downloadImage(
-                      item.capturedImages.rightSleeve.imageUrl,
+                      item.designs.rightSleeve.imageUrl,
                       "rightSleeve-design.png"
                     )
                   }
@@ -137,7 +148,7 @@ function OrderItem({ item }) {
                   className="flex justify-center mt-2 gap-2"
                   onClick={() =>
                     downloadImage(
-                      item.capturedImages.leftSleeve.imageUrl,
+                      item.designs.leftSleeve.imageUrl,
                       "leftSleeve-design.png"
                     )
                   }

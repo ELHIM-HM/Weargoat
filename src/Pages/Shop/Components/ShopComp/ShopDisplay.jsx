@@ -38,9 +38,9 @@ export default function ShopDisplay() {
   const { data, isLoading } = useGetAllProductsQuery(
     {
       page: page,
-      type: type,
-      category: category,
-      collections: collections,
+      type: type.en,
+      category: category.en,
+      collections: collections.en,
     },
     {
       skip:
@@ -91,8 +91,21 @@ export default function ShopDisplay() {
   const handleTypeChange = (event) => {
     const selectedType = event.target.value;
 
-    dispatch(setType(selectedType));
+    if (selectedType === "new") {
+      dispatch(setType({ en: selectedType, ar: "جديد", fr: "Nouveau" }));
+    }
+    if (selectedType === "trend") {
+      dispatch(setType({ en: selectedType, ar: "رائج", fr: "Tendance" }));
+    }
+    if (selectedType === "sale") {
+      dispatch(setType({ en: selectedType, ar: "عروض", fr: "Promotion" }));
+    }
+    if (selectedType === "discount") {
+      dispatch(setType({ en: selectedType, ar: "خصم", fr: "Réduction" }));
+    }
   };
+
+
 
   return (
     <section
@@ -137,7 +150,7 @@ export default function ShopDisplay() {
                 className="block appearance-none w-full bg-white border border-gray-300 hover:border-gray-500 px-4 py-2 pr-8 rounded leading-tight focus:outline-none focus:shadow-outline transition-all duration-300"
               >
                 <option value="" className="bg-white text-gray-800">
-                  {t("shopPage.selectOption")}
+                  {type[i18n.language] || t("shopPage.selectOption")}
                 </option>
                 <option value="new" className="bg-white text-gray-800">
                   {t("shopPage.new")}
@@ -162,35 +175,35 @@ export default function ShopDisplay() {
         </div>
 
         <div className="mb-4 flex flex-row gap-x-4 ml-0 mt-4">
-          {type && (
+          {type.en && (
             <span
-              onClick={() => dispatch(setType(""))}
+              onClick={() => dispatch(setType({}))}
               className="capitalize  bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
-              {type}
+              {type[i18n.language]}
               <FontAwesomeIcon size="xs" icon={faRemove} />
             </span>
           )}
-          {category && (
+          {category.en && (
             <span
-              onClick={() => dispatch(setCategory(""))}
+              onClick={() => dispatch(setCategory({}))}
               className="capitalize  bg-gray-200 gap-1 font font-normal  cursor-pointer px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
-              {category}
+              {category[i18n.language]}
               <FontAwesomeIcon size="xs" icon={faRemove} />
             </span>
           )}
-          {collections && (
+          {collections.en && (
             <span
-              onClick={() => dispatch(setCollections(""))}
+              onClick={() => dispatch(setCollections({}))}
               className="capitalize  bg-gray-200 gap-1 font font-normal cursor-pointer  px-1.5 flex items-center  hover:bg-black hover:text-white transition-all duration-300 ease-in-out"
             >
-              {collections}
+              {collections[i18n.language]}
               <FontAwesomeIcon size="xs" icon={faRemove} />
             </span>
           )}
 
-          {(type || category || collections) && (
+          {(type.en || category.en || collections.en) && (
             <span
               onClick={() => dispatch(clearAll())}
               className="font font-medium text-sm underline underline-offset-4 cursor-pointer self-end pb-0.5"
@@ -224,7 +237,7 @@ export default function ShopDisplay() {
             {products?.length === 0 && totalProducts === 0 && !isLoading && (
               <div className="py-24 flex flex-col gap-8 md:gap-12 lg:md-16 w-fit mx-auto">
                 <h2 className="text-xl md:text-2xl  font font-medium  ">
-                  {t("shopPage.noProductsAvailable", { type })}
+                  {t("shopPage.noProductsAvailable")}
                 </h2>
               </div>
             )}

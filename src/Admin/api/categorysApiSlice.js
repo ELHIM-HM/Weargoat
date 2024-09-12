@@ -18,7 +18,7 @@ const categorysApiSlice = apiSlice.injectEndpoints({
     }),
     getAllCategorysNames: builder.query({
       query: () => "/categorys",
-      providesTags: { type: "Collections", id: "LIST" },
+      providesTags: { type: "Categorys", id: "LIST" },
     }),
     updateCategory: builder.mutation({
       query: ({ id, formData }) => ({

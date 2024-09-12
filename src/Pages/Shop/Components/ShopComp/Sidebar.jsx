@@ -21,13 +21,37 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
   const { category: cat, collections } = useSelector((state) => state.product);
 
   const handleClickCategory = (category) => {
-    dispatch(setCategory(category));
+    dispatch(
+      setCategory({
+        ar: category.categoryAr,
+        fr: category.categoryFr,
+        en: category.categoryEn,
+      })
+    );
     handleCloseSidebar();
   };
 
   const handleClickCollection = (collection) => {
-    dispatch(setCollections(collection));
+    dispatch(setCollections({
+      ar: collection.collectionAr,
+      fr: collection.collectionFr,
+      en: collection.collectionEn,
+    }));
     handleCloseSidebar();
+  };
+
+  const getItemLangue = (item, view) => {
+    if (!item) return ""; // handle case when item is undefined
+    if (i18n.language === "ar") {
+      return view === "category" ? item.categoryAr : item.collectionAr;
+    }
+    if (i18n.language === "fr") {
+      return view === "category" ? item.categoryFr : item.collectionFr;
+    }
+    if (i18n.language === "en") {
+      return view === "category" ? item.categoryEn : item.collectionEn;
+    }
+    return ""; // Default empty return if no match
   };
 
   return (
@@ -81,18 +105,18 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
               collection?.names?.map((collection, index) => (
                 <li
                   key={index}
-                  className={`opacity-80 text-md my-1 transition-all duration-300 ${
+                  className={`opacity-80 text-md my-1 capitalize transition-all duration-300 ${
                     collections === collection
                       ? "font-bold opacity-100"
                       : "hover:font-bold"
                   }`}
                 >
                   <button
-                    onClick={() => handleClickCollection(collection.name)}
+                    onClick={() => handleClickCollection(collection)}
                     aria-pressed={collections === collection}
+                    className="capitalize"
                   >
-                    {collection.name[0].toUpperCase() +
-                      collection.name.substring(1)}
+                    {getItemLangue(collection, "collection")}
                   </button>
                 </li>
               ))
@@ -123,11 +147,11 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
                   }`}
                 >
                   <button
-                    onClick={() => handleClickCategory(category.name)}
+                    onClick={() => handleClickCategory(category)}
                     aria-pressed={cat === category}
+                    className="capitalize"
                   >
-                    {category.name[0].toUpperCase() +
-                      category.name.substring(1)}
+                    {getItemLangue(category, "category")}
                   </button>
                 </li>
               ))

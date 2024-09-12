@@ -18,9 +18,9 @@ const ImageGallery = ({ images }) => {
     <div className="xs:grid xs:w-full w-2/3 flex gap-4 items-start md:grid-cols-4 lg:col-span-4">
       <div className="flex flex-col gap-2 xs:flex-row xs:gap-1 md:flex-col lg:gap-4 xl:items-center">
         {images.map((image, index) => (
-          <div key={index} className="w-1/3 md:w-full  lg:w-5/6 xl:w-[70%]">
+          <div key={index} className="w-1/3 md:h-[80%] md:w-[80%]  lg:w-[74%] lg:h-[74%] xl:w-[78%] xl:h-[78%]">
             <LazyLoadImage
-              className="w-28 h-36 cursor-pointer xs:w-full  xs:object-cover xs:h-full rounded-xl"
+              className="w-28 h-36 cursor-pointer xs:w-full  object-cover xs:h-full rounded-xl"
               src={image}
               alt={`Gallery image ${index + 1}`}
               width="auto"
@@ -37,7 +37,7 @@ const ImageGallery = ({ images }) => {
         <div className="relative group md:grid-cols-2">
           <div>
             <LazyLoadImage
-              className="md:h-[500px] xl:w-[693px] xl:h-[580px] object-cover xs:h-70% lg:w-[400px] rounded-xl"
+              className=" object-cover xs:h-70%  rounded-xl"
               src={images[selectedImageIndex]}
               alt={`Selected image ${selectedImageIndex + 1}`}
               role="img"

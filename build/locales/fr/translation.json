@@ -13,19 +13,19 @@
   },
   "headerHero": {
     "slide1": {
-      "title": "T-shirt Rouge/Bleu 2",
-      "promoText": "Offre spéciale : 79DH",
-      "buttonText": "Acheter Rouge/Bleu"
+      "title": "Mercedes G63 Noire",
+      "promoText": "Luxe et puissance réunis",
+      "buttonText": "Explorer la G63"
     },
     "slide2": {
-      "title": "T-shirt Noir/Blanc 1",
-      "promoText": "Ce mois à partir de 99DH",
-      "buttonText": "Acheter Noir/Blanc"
+      "title": "Fushiguro Personnage d'Anime",
+      "promoText": "Plongez dans le monde des ombres",
+      "buttonText": "Découvrir Fushiguro"
     },
     "slide3": {
-      "title": "T-shirt Vert/Jaune 3",
-      "promoText": "Édition limitée : 129DH",
-      "buttonText": "Acheter Vert/Jaune"
+      "title": "Snoop Dogg Légende de la Musique",
+      "promoText": "Le son du hip-hop vous attend",
+      "buttonText": "Écoutez Snoop Dogg"
     },
     "prevSlide": "Voir la diapositive précédente",
     "nextSlide": "Voir la diapositive suivante",
@@ -46,8 +46,8 @@
       "buttonText": "Achetez maintenant"
     },
     "customDesign": {
-      "title": "",
-      "subtitle": "",
+      "title": "Conception Personnalisée",
+      "subtitle": "Personnalisez Votre Design",
       "buttonText": "Achetez maintenant"
     },
     "caps": {
@@ -138,32 +138,30 @@
     "collections": "Collections",
     "resources": "Ressources",
     "allRightsReserved": "Tous droits réservés.",
-  "navigation": {
-    "tshirt": "T-shirts",
-    "hoodie": "Sweats à capuche",
-    "cap": "Casquettes",
-    "home": "Accueil",
-    "shop": "Boutique",
-    "aboutUs": "À propos de nous",
-    "wishlist": "Liste de souhaits",
-    "cart": "Panier",
-    "anime": "Anime",
-    "music": "Musique",
-    "quotes": "Citations",
-    "cars": "Voitures",
-    "women": "Femmes",
-    "shipping": "Expédition",
-    "qa": "FAQ",
-    "privacy": "Confidentialité"
-}
-
+    "navigation": {
+      "tshirt": "T-shirts",
+      "hoodie": "Sweats à capuche",
+      "cap": "Casquettes",
+      "home": "Accueil",
+      "shop": "Boutique",
+      "aboutUs": "À propos de nous",
+      "wishlist": "Liste de souhaits",
+      "cart": "Panier",
+      "anime": "Anime",
+      "music": "Musique",
+      "quotes": "Citations",
+      "cars": "Voitures",
+      "women": "Femmes",
+      "shipping": "Expédition",
+      "qa": "FAQ",
+      "privacy": "Confidentialité"
+    }
   },
   "meta": {
     "title": "Vêtements personnalisés à la demande | WearGoat",
     "description": "Explorez les vêtements personnalisés à la demande adaptés à votre style. Créez des t-shirts, des sweats à capuche uniques et plus encore avec la plateforme facile à utiliser de WearGoat au Maroc.",
 
     "keywords": "achat t shirt homme, acheter t shirt, acheter t shirt personnalisé, casablanca clothing, creation t shirt, créer son t shirt, custom print t shirt, custom printing shirt, custom t shirts, impression sur t shirt, impression sur tee shirt, impression t shirt, impression tee shirt, personalized, personnalisation t shirt, personnaliser t shirt, print on demand maroc, print on demand morocco, tee shirts custom, t shirt personnalisé, t shirt personnalisés, t shirt printing, t shirt publicitaire, t shirt sur mesure, impression t shirt personnalisé, print shop near me, printing near me, printing services, casquette avec logo, one way impression, fast printing, high quality custom t shirt",
-
 
     "ogTitle": "Vêtements personnalisés à la demande | WearGoat",
     "ogDescription": "Découvrez les vêtements personnalisés à la demande de WearGoat, adaptés à votre style au Maroc.",
@@ -274,6 +272,8 @@
     "product": "Produit",
     "size": "Taille",
     "color": "Couleur",
+    "black": "noir",
+    "white": "blanc",
     "price": "Prix",
     "quantity": "Quantité",
     "subtotal": "Sous-total",
@@ -304,7 +304,7 @@
       "address": "Adresse",
       "email": "Email",
       "emailPlaceholder": "Entrez votre adresse email",
-      "postalCode": "Code postal",      
+      "postalCode": "Code postal",
       "city": "La ville",
       "postalCodePlaceholder": "Entrez votre code postal",
       "gender": "Genre",
@@ -353,7 +353,7 @@
   },
   "productPage": {
     "productNotFound": "Produit non trouvé",
-    "premium":  "Premium",
+    "premium": "Premium",
     "productNotFoundDesc": "Le produit que vous recherchez n'existe pas ou a été supprimé.",
     "productTitleTemplate": "{{title}} {{category}} | WearGoat",
     "productSummary": "{{summary}}",

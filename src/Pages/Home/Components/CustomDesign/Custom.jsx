@@ -343,6 +343,7 @@ const Custom = () => {
   };
   const handleChangeView = (type) => {
     setView(type);
+    setError("");
   };
 
   const views = ["front", "back", "leftSleeve", "rightSleeve"];

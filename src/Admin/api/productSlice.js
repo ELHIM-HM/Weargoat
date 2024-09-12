@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  category: "",
-  collections: "",
-  type: "",
+  category: {ar:'',fr:'',en:''},
+  collections: {ar:'',fr:'',en:''},
+  type: {ar:'',fr:'',en:''},
   page: 1,
   products: [],
   totalProducts: 0,
@@ -43,9 +43,9 @@ const productSlice = createSlice({
     },
 
     clearAll: (state) => {
-      state.type = "";
-      state.category = "";
-      state.collections = "";
+      state.type = {ar:'',fr:'',en:''};
+      state.category = {ar:'',fr:'',en:''};
+      state.collections = {ar:'',fr:'',en:''};
       state.totalProducts = 0;
       state.products = [];
       state.page = 1;

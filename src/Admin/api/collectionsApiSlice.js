@@ -17,7 +17,7 @@ const collectionsApiSlice = apiSlice.injectEndpoints({
     }),
     getAllCollectionsNames : builder.query({
       query : ()=>'/collections',
-      providesTags : { type: "Categorys", id: "LIST" }
+      providesTags : { type: "Collections", id: "LIST" }
     }),
     updateCollection: builder.mutation({
       query: ({ id, formData }) => ({
@@ -34,7 +34,7 @@ const collectionsApiSlice = apiSlice.injectEndpoints({
         body: formData,
       }),
       invalidatesTags: (result, error, arg) => [
-        { type: "Collections", id: "LIST" },
+        { type: "Collections", id: "LIST" }
       ],
     }),
   }),

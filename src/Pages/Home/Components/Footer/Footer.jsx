@@ -8,31 +8,42 @@ import {
 import ListOfLink from "./ListOfLink";
 import { useTranslation } from "react-i18next";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import { useGetAllCategorysQuery } from "../../../../Admin/api/categorysApiSlice";
+import { useGetAllCollectionsQuery } from "../../../../Admin/api/collectionsApiSlice";
 
 const Footer = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentYear = new Date().getFullYear();
 
-  const list1 = [
-    {
-      name: t("footer.navigation.tshirt"),
-      element: "shop-display",
-      page: "/shop",
-      value: "t-shirt",
-    },
-    {
-      name: t("footer.navigation.hoodie"),
-      element: "shop-display",
-      page: "/shop",
-      value: "hoodie",
-    },
-    {
-      name: t("footer.navigation.cap"),
-      element: "shop-display",
-      page: "/shop",
-      value: "cap",
-    },
-  ];
+  const { data: categorys } = useGetAllCategorysQuery({ page: 1, limit: 5 });
+  const { data: collections } = useGetAllCollectionsQuery({
+    page: 1,
+    limit: 5,
+  });
+
+  const getItemLangue = (item, view) => {
+    if (!item) return ""; // handle case when item is undefined
+    if (i18n.language === "ar") {
+      return view === "category" ? item.categoryAr : item.collectionAr;
+    }
+    if (i18n.language === "fr") {
+      return view === "category" ? item.categoryFr : item.collectionFr;
+    }
+    if (i18n.language === "en") {
+      return view === "category" ? item.categoryEn : item.collectionEn;
+    }
+    return ""; // Default empty return if no match
+  };
+
+  const list1 = categorys?.categorys?.map(
+    (key) =>
+      key.status && {
+        name: getItemLangue(key, "category"),
+        element: "shop-display",
+        page: "/shop",
+        value: { en: key.categoryEn, ar: key.categoryAr, fr: key.categoryFr },
+      }
+  );
 
   const list2 = [
     { name: t("footer.navigation.home"), page: "/", element: "" },
@@ -42,38 +53,19 @@ const Footer = () => {
     { name: t("footer.navigation.cart"), page: "/cart", element: "" },
   ];
 
-  const list3 = [
-    {
-      name: t("footer.navigation.anime"),
-      element: "shop-display",
-      page: "/shop",
-      value: "anime",
-    },
-    {
-      name: t("footer.navigation.music"),
-      element: "shop-display",
-      page: "/shop",
-      value: "rap&music",
-    },
-    {
-      name: t("footer.navigation.quotes"),
-      element: "shop-display",
-      page: "/shop",
-      value: "quotes",
-    },
-    {
-      name: t("footer.navigation.cars"),
-      element: "shop-display",
-      page: "/shop",
-      value: "cars",
-    },
-    {
-      name: t("footer.navigation.women"),
-      element: "shop-display",
-      page: "/shop",
-      value: "women",
-    },
-  ];
+  const list3 = collections?.collections?.map(
+    (key) =>
+      key.status && {
+        name: getItemLangue(key, "collection"),
+        element: "shop-display",
+        page: "/shop",
+        value: {
+          en: key.collectionEn,
+          ar: key.collectionAr,
+          fr: key.collectionFr,
+        },
+      }
+  );
 
   const list4 = [
     { name: t("footer.navigation.shipping"), page: "/", element: "" },
