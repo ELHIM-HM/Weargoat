@@ -12,7 +12,5 @@ router.route("/categorys").get(getCategorsNames);
 
 router.route("/collections").get(getCollectionsNames);
 
-router.route('/categorys/full').get(getCategorys)
-router.route('/collections/full').get(getCollections)
 
 module.exports = router;

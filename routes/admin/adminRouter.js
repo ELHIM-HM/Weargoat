@@ -65,7 +65,7 @@ router.route("/orders/search").get(searchOrders);
 
 router
   .route("/categorys")
-  .get(verifyJWT, getCategorys)
+  .get(getCategorys)
   .post(verifyJWT, upload.single("image"), createCategory);
 router
   .route("/categorys/:id")
@@ -75,7 +75,7 @@ router
 
 router
   .route("/collections")
-  .get(verifyJWT, getCollections)
+  .get(getCollections)
   .post(verifyJWT, upload.single("image"), createCollection);
 router
   .route("/collections/:id")

@@ -88,24 +88,24 @@ const productSchema = new mongoose.Schema(
 
 productSchema.post("save", async function (doc) {
   await Category.findOneAndUpdate(
-    { name: doc.category }, // Find by category name
+    { categoryEn: doc.category }, // Find by category name
     { $inc: { totalProducts: 1 } } // Increment totalProducts
   );
 
   await Collection.findOneAndUpdate(
-    { name: doc.collections }, // Find by collection name
+    { collectionEn: doc.collections }, // Find by collection name
     { $inc: { totalProducts: 1 } } // Increment totalProducts
   );
 });
 
 productSchema.post("remove", async function (doc) {
   await Category.findOneAndUpdate(
-    { name: doc.category }, // Find by category name
+    { categoryEn: doc.category }, // Find by category name
     { $inc: { totalProducts: -1 } } // Decrement totalProducts
   );
 
   await Collection.findOneAndUpdate(
-    { name: doc.collections }, // Find by collection name
+    { collectionEn: doc.collections }, // Find by collection name
     { $inc: { totalProducts: -1 } } // Decrement totalProducts
   );
 });

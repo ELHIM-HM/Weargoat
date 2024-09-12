@@ -25,10 +25,12 @@ const uploadImage = (fileBuffer) => {
 };
 
 exports.createCategory = async (req, res) => {
-  const { name, status } = req.body;
+  const { categoryAr, categoryFr, categoryEn, status } = req.body;
 
-  if (!name) {
-    return res.status(404).json({ message: " category name is requred" });
+  if (!categoryAr || !categoryFr || !categoryEn) {
+    return res
+      .status(404)
+      .json({ message: " all cateogory translation name are  requred" });
   }
 
   if (!req.file) {
@@ -37,13 +39,15 @@ exports.createCategory = async (req, res) => {
 
   const imageUrl = await uploadImage(req.file.buffer);
 
-  const categoryExist = await Category.findOne({ name });
+  const categoryExist = await Category.findOne({ categoryEn });
 
   if (categoryExist)
     return res.status(404).json({ message: " category is already exist" });
 
   const newCategory = new Category({
-    name,
+    categoryAr,
+    categoryFr,
+    categoryEn,
     status,
     image: imageUrl,
   });
@@ -54,9 +58,9 @@ exports.createCategory = async (req, res) => {
 };
 
 exports.createCollection = async (req, res) => {
-  const { name, status } = req.body;
+  const { collectionAr, collectionFr, collectionEn, status } = req.body;
 
-  if (!name) {
+  if (!collectionEn) {
     return res.status(404).json({ message: " collection name is requred" });
   }
 
@@ -64,7 +68,7 @@ exports.createCollection = async (req, res) => {
     return res.status(404).json({ message: " collection image is requred" });
   }
 
-  const categoryExist = await Collection.findOne({ name });
+  const categoryExist = await Collection.findOne({ collectionEn });
 
   if (categoryExist)
     return res.status(404).json({ message: " collection is already exist" });
@@ -72,7 +76,9 @@ exports.createCollection = async (req, res) => {
   const imageUrl = await uploadImage(req.file.buffer);
 
   const newCollection = new Collection({
-    name,
+    collectionAr,
+    collectionFr,
+    collectionEn,
     status,
     image: imageUrl,
   });
@@ -108,15 +114,20 @@ exports.getCollections = async (req, res) => {
 };
 
 exports.getCollectionsNames = async (req, res) => {
-  const names = await Collection.find({ status: true }, { name: 1, _id: 0 });
-  res.status(200).json({names})
+  const names = await Collection.find(
+    { status: true },
+    { collectionAr: 1, collectionFr: 1, collectionEn: 1, _id: 0 }
+  );
+  res.status(200).json({ names });
 };
+
 exports.getCategorsNames = async (req, res) => {
-  const names = await Category.find({ status: true }, { name: 1, _id: 0 });
-  res.status(200).json({names})
+  const names = await Category.find(
+    { status: true },
+    { categoryAr: 1, categoryFr: 1, categoryEn: 1, _id: 0 }
+  );
+  res.status(200).json({ names });
 };
-
-
 
 exports.updateCategory = async (req, res) => {
   const { id } = req.params;

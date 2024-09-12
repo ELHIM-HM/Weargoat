@@ -2,7 +2,19 @@ const mongoose = require("mongoose");
 
 const collectionSchema = new mongoose.Schema(
   {
-    name: {
+    collectionAr: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    collectionFr: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    collectionEn: {
       type: String,
       required: true,
       unique: true,
@@ -24,7 +36,7 @@ const collectionSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-collectionSchema.index({ name: 1 });
+collectionSchema.index({ collectionEn: 1 });
 
 const Collection = mongoose.model("Collection", collectionSchema);
 

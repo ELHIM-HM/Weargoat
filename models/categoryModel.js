@@ -2,7 +2,19 @@ const mongoose = require("mongoose");
 
 const categorySchema = new mongoose.Schema(
   {
-    name: {
+    categoryAr: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    categoryFr: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    categoryEn: {
       type: String,
       required: true,
       unique: true,
@@ -24,7 +36,7 @@ const categorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-categorySchema.index({name : 1})
+categorySchema.index({categoryEn : 1})
 
 const Category = mongoose.model("Category", categorySchema);
 
