@@ -36,7 +36,7 @@ function LastEvents() {
   ];
 
   return (
-    <div className="flex flex-wrap justify-around gap-2 px-4 py-4  text-center">
+    <div className="flex flex-wrap justify-around gap-2 px-4 py-4 text-center" style={{ direction: "ltr" }}>
       {events.map(({ title, value, link, description }) => (
         <Link
           key={title}

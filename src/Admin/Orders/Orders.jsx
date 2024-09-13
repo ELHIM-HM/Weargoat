@@ -75,9 +75,9 @@ function Orders() {
         />
         <meta name="robots" content="noindex, nofollow" />        
       </Helmet>
-      <div>
+      <div style={{ direction: "ltr" }}>
         {<Alert />}
-        <h1 className="text-2xl font-bold py-6 px-auto md:pl-4 w-full bg-[#ffffffdb]">
+        <h1 className="text-2xl font-bold pl-8 py-6 px-auto md:pl-4 w-full bg-[#ffffffdb]">
           Orders
         </h1>
         <OrderStatus onStatusClick={handleStatusClick} />

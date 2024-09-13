@@ -40,7 +40,7 @@ function LastOrders() {
   if (isLoading) return <Spinner />;
 
   return (
-    <div className="px-4 md:px-8 my-6">
+    <div className="px-4 md:px-8 my-6 " style={{ direction: "ltr" }}>
       <h2 className="text-xl font-semibold mb-3">
         Last Orders: (<span>{orders?.orders.length}</span>)
       </h2>
