@@ -36,7 +36,7 @@
   "benefits": {
     "premiumQuality": "Premium Quality",
     "customDesigns": "Custom Designs",
-    "fastShipping": "Fast Shipping",
+    "fastShipping": "Fast Delivery",
     "satisfactionGuarantee": "Satisfaction Guarantee"
   },
   "categories": {
@@ -151,7 +151,7 @@
       "quotes": "Quotes",
       "cars": "Cars",
       "women": "Women",
-      "shipping": "Shipping",
+      "shipping": "Delivery",
       "qa": "Q&A",
       "privacy": "Privacy"
     }
@@ -264,7 +264,7 @@
     "meta_description": "View and manage items in your shopping cart at WearGoat. Update quantities, remove items, and proceed to checkout.",
     "empty": "Your cart is empty.",
     "back_to_shop": "Back to Shop",
-    "shipping": "Shipping",
+    "shipping": "Delivery",
     "emptyCart": "Empty the cart",
     "unit": "Dh",
     "total": "Total",
@@ -291,7 +291,7 @@
   },
   "shippingPage": {
     "shipping": {
-      "title": "Shipping Information",
+      "title": "Delivery Information",
       "userName": "Full Name",
       "userNamePlaceholder": "Enter your full name",
       "phoneNumber": "Phone Number",
@@ -320,10 +320,10 @@
       "addressRequired": "Address is required.",
       "selectGender": "Please select your gender."
     },
-    "shippingTitle": "Shipping Information - Cash on Delivery | WearGoat",
-    "shippingDescription": "Complete your purchase at WearGoat with fast delivery and pay securely using cash on delivery. Reliable shipping options in Morocco.",
-    "ogTitle": "Shipping Information - Cash on Delivery | WearGoat",
-    "ogDescription": "Order your favorite products from WearGoat and pay using cash on delivery. Fast and secure shipping available in Morocco."
+    "shippingTitle": "Delivery Information - Cash on Delivery | WearGoat",
+    "shippingDescription": "Complete your purchase at WearGoat with fast delivery and pay securely using cash on delivery. Reliable delivery options in Morocco.",
+    "ogTitle": "Delivery Information - Cash on Delivery | WearGoat",
+    "ogDescription": "Order your favorite products from WearGoat and pay using cash on delivery. Fast and secure delivery available in Morocco."
   },
   "billPage": {
     "title": "Order Bill | WearGoat - Custom Apparel & Print-on-Demand Services",
@@ -370,21 +370,21 @@
     "normalFit": "Normal",
     "oversizeFit": "Oversize",
     "productDescription": "Product Description",
-    "shippingInformation": "Shipping Information",
+    "shippingInformation": "Delivery Information",
     "productReviews": "Product Reviews",
     "elegantTrendy": "Elegant & Trendy",
-    "shippingPolicy": "Shipping Policy",
-    "shippingQuality": "Shipping Quality",
+    "shippingPolicy": "Delivery Policy",
+    "shippingQuality": "Delivery Quality",
     "soon": "Coming Soon...",
-    "madeFrom": "Made from soft yet durable 100% organic cotton twill",
-    "stormFlap": "Interior storm flap and zipper garage for comfort",
-    "colorVary": "Color may slightly vary depending on your screen brightness",
-    "harnessCoverage": "Increases coverage for harness and hipbelt compatibility",
-    "shoulderMotion": "Front & back yoke seams allow a full range of shoulder motion",
-    "shippingPolicyDetail1": "Our delivery service ensures that you receive your order within 24 hours of purchase. We prioritize quick and reliable shipping to ensure your satisfaction.",
+
+    "madeFrom": "Crafted from high-quality fabric for durability and comfort.",
+    "stormFlap": "Designs are printed on premium-quality fabric to ensure a stylish and durable finish.",
+    "harnessCoverage": "Designed for compatibility with harnesses and hipbelts.",
+    "shoulderMotion": "Front and back yoke seams allow for a full range of shoulder motion.",
+    "shippingPolicyDetail1": "Our delivery service ensures that you receive your order within 24 hours of purchase. We prioritize quick and reliable delivery to ensure your satisfaction.",
     "shippingPolicyDetail2": "We offer a cash on delivery option for your convenience. You can pay for your order when it arrives at your doorstep, ensuring a secure and hassle-free transaction.",
-    "shippingPolicyDetail3": "Returns are accepted within 7 days of receiving your order. Please ensure that the product is unused and in its original packaging. Contact our customer service for return instructions.",
-    "shippingQualityDetail": "Our commitment to quality extends to our shipping process. We carefully handle and package your order to ensure it arrives in perfect condition. If you have any concerns, our customer support team is available to assist you.",
+    "shippingQualityDetail": "We take care in handling and packaging your order to ensure it arrives in perfect condition. If you have any concerns, our customer support team is available to assist you.",
+
     "relatedCategory": "Related Category",
     "someDesignInDifferentCategories": "Some designs in different categories",
     "youMayAlsoLike": "You may also like",
@@ -392,7 +392,7 @@
   },
   "notFoundPage": {
     "title": "Page not found",
-    "message": "Sorry, we couldn’t find the page you’re looking for.",
+    "message": "Sorry, we couldn't find the page you're looking for.",
     "goHome": "Go back home"
   }
 }

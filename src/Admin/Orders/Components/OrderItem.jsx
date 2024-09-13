@@ -26,7 +26,6 @@ function OrderItem({ item }) {
     <div className=" mx-auto sm:flex-row items-center py-1 my-0">
       {item.title === "Custom" ? (
         <div className="flex  flex-col mx-auto sm:flex-row items-center py-1 my-0">
-          {console.log(item)}
           {/* Front Image Preview */}
           {item.capturedImages?.front && (
             <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">

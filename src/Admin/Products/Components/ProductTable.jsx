@@ -1,11 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faTrash,
-  faPenToSquare,
-  faArrowDown,
-  faArrowUp,
-} from "@fortawesome/free-solid-svg-icons";
+import { faTrash, faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import Highlighter from "react-highlight-words";
 
 const ProductTable = ({
@@ -15,32 +10,6 @@ const ProductTable = ({
   setIsConfirmModelOpen,
   searchQuery,
 }) => {
-  // const [sales, setSales] = useState(false);
-  // const [date, setDate] = useState(true);
-
-  // const handleSalesClick = () => {
-  //   setSales((prev) => !prev);
-  //   setProductsFilter((prev) => ({
-  //     ...prev,
-  //     productsSearch: {
-  //       ...prev.productsSearch,
-  //       sortType: "sales",
-  //       sortValue: !sales ? "desc" : "asc",
-  //     },
-  //   }));
-  // };
-  // const handleDateClick = () => {
-  //   setDate((prev) => !prev);
-  //   setProductsFilter((prev) => ({
-  //     ...prev,
-  //     productsSearch: {
-  //       ...prev.productsSearch,
-  //       sortType: "createdAt",
-  //       sortValue: !date ? "desc" : "asc",
-  //     },
-  //   }));
-  // };
-
   return (
     <table className="leading-normal overflow-auto w-full block">
       <thead>
@@ -58,24 +27,10 @@ const ProductTable = ({
             Price
           </th>
           <th className="px-2 md:pl-2   py-1 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-            <button
-              className="flex gap-1 items-center"
-              // onClick={handleSalesClick}
-            >
-              <span>Sales</span>
-              {/* <span>
-                {productsFilter.productsSearch.sortType === "sales" ? (
-                  productsFilter.productsSearch.sortValue === "desc" ? (
-                    <FontAwesomeIcon icon={faArrowUp} />
-                  ) : (
-                    <FontAwesomeIcon icon={faArrowDown} />
-                  )
-                ) : null}
-              </span> */}
-            </button>
+            Sales
           </th>
           <th className="px-2 md:px-4 py-1 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-            Categorie
+            Category
           </th>
           <th className="px-2 md:px-4  py-1 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
             Collection
@@ -87,21 +42,7 @@ const ProductTable = ({
             In Stock
           </th>
           <th className="px-2 md:px-4 py-1 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-            <button
-              // onClick={handleDateClick}
-              className="flex gap-1 items-center"
-            >
-              <span>Created At</span>{" "}
-              {/* <span>
-                {productsFilter.productsSearch.sortType === "createdAt" ? (
-                  productsFilter.productsSearch.sortValue === "desc" ? (
-                    <FontAwesomeIcon icon={faArrowUp} />
-                  ) : (
-                    <FontAwesomeIcon icon={faArrowDown} />
-                  )
-                ) : null}
-              </span> */}
-            </button>
+            Created At
           </th>
           <th className="px-2 md:px-4 py-1 border-b-2 border-gray-200 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
             Updated Date

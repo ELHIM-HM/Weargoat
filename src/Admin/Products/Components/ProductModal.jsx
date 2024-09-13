@@ -28,9 +28,6 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
   const [updateProduct, { isLoading: isLoadingUpdate }] =
     useUpdateProductMutation();
 
-  console.log("suggestedCategories  : ", suggestedCategories);
-  console.log("suggestedCollections  : ", suggestedCollections);
-
   const validateFields = () => {
     const newErrors = {};
 
