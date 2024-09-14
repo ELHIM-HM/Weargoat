@@ -11,27 +11,46 @@ const initialState = {
   createdOrderDate: "",
 };
 
+const calculateTotalPrice = (cartList, custom) => {
+  const cartTotal = cartList.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+
+  const customTotal = custom.reduce(
+    (total, item) => total + item.totalPrice * item.quantity,
+    0
+  );
+
+  return cartTotal + customTotal;
+};
+
 const cartSlice = createSlice({
   name: "cartList",
   initialState,
   reducers: {
     addCustom: (state, action) => {
       state.custom.push(action.payload);
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     updateCustomDesign: (state, action) => {
       const { index, updates } = action.payload;
       if (state.custom[index]) {
         state.custom[index] = { ...state.custom[index], ...updates };
       }
+
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     removeCustomDesign: (state, action) => {
       state.custom.splice(action.payload, 1);
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     updateCustomQuantity: (state, action) => {
       const { index, quantity } = action.payload;
       if (state.custom[index]) {
         state.custom[index].quantity = quantity;
       }
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     updateCustomSize: (state, action) => {
       const { index, size } = action.payload;
@@ -44,6 +63,7 @@ const cartSlice = createSlice({
     },
     setCart: (state, action) => {
       state.cartList.push(...action.payload);
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     setCartLength: (state, action) => {
       state.cartLength = action.payload;
@@ -69,6 +89,8 @@ const cartSlice = createSlice({
         state.cartList.push(action.payload);
         state.cartLength += 1;
       }
+
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     updateCart: (state, action) => {
       const { index, quantity, color, size, fit } = action.payload;
@@ -84,6 +106,8 @@ const cartSlice = createSlice({
       if (fit !== undefined) {
         state.cartList[index].fit = fit;
       }
+
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     removeFromCart: (state, action) => {
       // pass the product id you want to remove
@@ -91,6 +115,8 @@ const cartSlice = createSlice({
         (cart) => cart.product !== action.payload
       );
       state.cartLength -= 1;
+
+      state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     clearCart: (state) => {
       state.cartList = [];
@@ -100,9 +126,6 @@ const cartSlice = createSlice({
       state.orderId = 0;
       state.createdOrderDate = "";
       state.custom = [];
-    },
-    addToTotalPrice: (state, action) => {
-      state.totalOrderPrice = action.payload;
     },
     setUserData: (state, action) => {
       state.userData = action.payload;
@@ -127,7 +150,7 @@ export const {
   setUserId,
   updateCart,
   setCartLength,
-  addToTotalPrice,
+
   setUserData,
   setOrderId,
   setCreatedDate,

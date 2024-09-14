@@ -5,14 +5,12 @@ import useScrollToSection from "../../../Hooks/useScrollToSection";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import {
-  
   setCategory,
   setCollections,
   setType,
 } from "../../../Admin/api/productSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
-
 
 const CategoryShowcase = () => {
   const { scrollToSection } = useScrollToSection();
@@ -72,7 +70,7 @@ const CategoryShowcase = () => {
       subtitle: t("categories.animeTshirts.subtitle"),
       buttonText: t("categories.animeTshirts.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725380688/t-shirtCatImg_gsrnxx.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726327691/bella-canvas-tee-mockup-featuring-a-customizable-background-m30854_zucltw.avif",
       className: "col-span-1 row-span-1 md:col-span-2 md:row-span-2",
     },
   ];
@@ -122,7 +120,7 @@ const CategoryShowcase = () => {
       );
     }
 
-    scrollToSection(page,element)
+    scrollToSection(page, element);
   };
 
   return (

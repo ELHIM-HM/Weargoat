@@ -54,7 +54,7 @@ const HeaderHero = () => {
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
-      slug: "",
+      slug: "fushiguro-jujustsu-kaisen-anime",
     },
     // {
     //   title: t("headerHero.slide3.title"),
@@ -79,8 +79,6 @@ const HeaderHero = () => {
       </>
     );
   };
-
- 
 
   return (
     <section

@@ -103,7 +103,7 @@ const HeaderNav = () => {
   return (
     <header
       id="header"
-      className={`px-6 py-2 md:py-0 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
+      className={`px-6 py-2 md:py-0 md:px-8 lg:px-12 xl:px-14 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
         ${isActive ? "fixedHeader top-0" : ""}`}
       aria-label={t("mainNavigation")}
     >

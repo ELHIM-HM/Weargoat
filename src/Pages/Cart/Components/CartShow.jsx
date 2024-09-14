@@ -7,11 +7,11 @@ import {
   faArrowLeft,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
-import { Link, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  addToTotalPrice,
+
   clearCart,
   removeCustomDesign,
   removeFromCart,
@@ -29,8 +29,8 @@ const CartShow = () => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  let totalPrice = 0;
-  const { cartList, cartLength, userId, custom } = useSelector(
+ 
+  const { cartList, cartLength, userId, custom ,totalOrderPrice } = useSelector(
     (state) => state.cartList
   );
   const { preLoadedPages } = useSelector((state) => state.loading);
@@ -96,7 +96,8 @@ const CartShow = () => {
       NProgress.start();
       await import("../../Shipping/Shipping");
       dispatch(addLoadedPage("/shipping"));
-      dispatch(addToTotalPrice(totalPrice));
+     
+
       NProgress.done();
       navigate("/shipping");
     } catch (error) {
@@ -104,20 +105,7 @@ const CartShow = () => {
     }
   };
 
-  const handleTotalPrice = () => {
-    let total = 0;
-    for (let i = 0; i < cartLength; i++) {
-      total += calculateSubtotal(cartList[i]?.quantity, cartList[i]?.price);
-    }
-
-    for (let i = 0; i < custom.length; i++) {
-      total += calculateSubtotal(custom[i].quantity, custom[i].totalPrice);
-    }
-
-    totalPrice = total;
-  };
-
-  handleTotalPrice();
+  
 
   return (
     <main className="container w-3/4 mx-auto my-6 mt-[150px]">
@@ -198,7 +186,11 @@ const CartShow = () => {
                     </div>
                     <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0">
                       <p className="text-sm font-semibold">{product.title}</p>
-                      <p className="text-xs text-gray-500">{product.color === 'black' ? t('cartPage.black') : t('cartPage.white')}</p>
+                      <p className="text-xs text-gray-500">
+                        {product.color === "black"
+                          ? t("cartPage.black")
+                          : t("cartPage.white")}
+                      </p>
                     </div>
                   </div>
                   <label
@@ -393,8 +385,8 @@ const CartShow = () => {
                         <option value="XL">XL</option>
                         <option value="2XL">2XL</option>
                         <option value="3XL">3XL</option>
-                        <option value="3XL">4XL</option>
-                        <option value="3XL">5XL</option>
+                        <option value="4XL">4XL</option>
+                        <option value="5XL">5XL</option>
                       </select>
                       <div className="my-4 md:w-1/12 flex justify-center">
                         <div
@@ -504,10 +496,11 @@ const CartShow = () => {
                   i18n.language == "ar" ? "" : "ml-2"
                 } `}
               >
-                {totalPrice}
+                {totalOrderPrice}
                 <span className="text-xs"> {t("cartPage.unit")}</span>
               </span>
-            </div>
+                        
+            </div>
           </div>
         </section>
       )}

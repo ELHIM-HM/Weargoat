@@ -26,7 +26,7 @@ const RelatedProduct = ({ collection, id }) => {
       ) : (
         <CartSwiper
           products={products}
-          
+          reverse={true}
         />
       )}
     </section>
