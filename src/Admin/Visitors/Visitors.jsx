@@ -79,11 +79,11 @@ function Dashboard() {
       </Helmet>
       <div>
         {<Alert />}
-        <h1 className="text-2xl font-bold py-6 px-auto md:pl-4 w-full bg-[#F7F9F2]">
+        <h1 style={{ direction: "ltr" }} className="text-2xl font-bold pl-8 py-6 px-auto md:pl-4 w-full bg-[#F7F9F2]">
           Visitors
         </h1>
-        <VisitorStatus count={count} isLoading={isLoadingCount} />
-        <VisitorShow
+        <VisitorStatus count={count} isLoading={isLoadingCount} style={{ direction: "ltr" }} />
+        <VisitorShow style={{ direction: "ltr" }}
           visitors={visitors}
           customers={customers}
           isLoading={isLoadingCustomers || isLoadingVisitors}

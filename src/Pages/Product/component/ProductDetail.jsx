@@ -54,7 +54,6 @@ const ProductDetail = ({ description, image, title, category }) => {
       <ul className="text-base text-gray-600 list-disc px-4 flex flex-col gap-2 mb-8">
         <li>{t("productPage.shippingPolicyDetail1")}</li>
         <li>{t("productPage.shippingPolicyDetail2")}</li>
-        <li>{t("productPage.shippingPolicyDetail3")}</li>
       </ul>
       <h2 className="text-lg font-semibold mb-4">
         {t("productPage.shippingQuality")}

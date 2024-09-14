@@ -1,5 +1,5 @@
 {
-  "home": "Page d'accueil",
+  "home": "Accueil",
   "shop": "Magasin",
   "collections": "Collections",
   "aboutUs": "À propos de nous",
@@ -7,7 +7,8 @@
   "wishlist": "Liste de souhaits",
   "cart": "Panier",
   "topNotification": {
-    "support": "Soutien",
+    "support": "Soutien",    
+    "language": "Fr",
     "premiumQuality": "Impression de haute qualité",
     "selectLanguage": "Choisir la langue"
   },
@@ -152,7 +153,7 @@
       "quotes": "Citations",
       "cars": "Voitures",
       "women": "Femmes",
-      "shipping": "Expédition",
+      "shipping": "Livraison",
       "qa": "FAQ",
       "privacy": "Confidentialité"
     }
@@ -183,7 +184,7 @@
     "trends": "Tendances",
     "sales": "Promotions",
     "discount": "Réduction",
-    "noProductsAvailable": "Aucun produit {{type}} disponible...",
+    "noProductsAvailable": "Aucun produit disponible...",
     "clearAll": "Tout effacer",
     "Single column": "Colonne unique",
     "Two columns": "Deux colonnes",
@@ -336,6 +337,7 @@
     "keywords": "facture de commande, devis, vêtements personnalisés, impression à la demande, paiement à la livraison, WearGoat",
     "ogTitle": "Facture de commande | WearGoat - Vêtements personnalisés et services d'impression à la demande",
     "ogDescription": "Consultez votre facture de commande sur WearGoat. Trouvez les détails de votre commande, y compris les articles, le montant total et les informations de facturation.",
+    "marhba":"Marhba ",
     "orderNumber": "Numéro de commande :",
     "date": "Date :",
     "total": "Total :",
@@ -381,15 +383,15 @@
     "shippingPolicy": "Politique de livraison",
     "shippingQuality": "Qualité de la livraison",
     "soon": "Bientôt disponible...",
-    "madeFrom": "Fabriqué en coton organique 100% doux mais durable",
-    "stormFlap": "Patte de tempête intérieure et garage pour la fermeture éclair pour le confort",
-    "colorVary": "La couleur peut légèrement varier en fonction de la luminosité de votre écran",
-    "harnessCoverage": "Augmente la couverture pour la compatibilité avec les harnais et les ceintures",
-    "shoulderMotion": "Les coutures du dos et de l'avant permettent un plein mouvement des épaules",
-    "shippingPolicyDetail1": "Notre service de livraison garantit que vous recevez votre commande dans les 24 heures suivant l'achat. Nous privilégions une expédition rapide et fiable pour garantir votre satisfaction.",
-    "shippingPolicyDetail2": "Nous proposons une option de paiement à la livraison pour votre commodité. Vous pouvez payer votre commande à la livraison, assurant ainsi une transaction sécurisée et sans tracas.",
-    "shippingPolicyDetail3": "Les retours sont acceptés dans les 7 jours suivant la réception de votre commande. Veuillez vous assurer que le produit est inutilisé et dans son emballage d'origine. Contactez notre service client pour obtenir des instructions de retour.",
-    "shippingQualityDetail": "Notre engagement envers la qualité s'étend à notre processus de livraison. Nous manipulons et emballons soigneusement votre commande pour garantir qu'elle arrive en parfait état. Si vous avez des préoccupations, notre équipe de support client est disponible pour vous aider.",
+
+    "madeFrom": "Fabriqué à partir d'un tissu de haute qualité pour la durabilité et le confort.",
+    "stormFlap": "Les designs sont imprimés sur un tissu de première qualité pour garantir une finition élégante et durable.",
+    "harnessCoverage": "Conçu pour être compatible avec les harnais et les ceintures.",
+    "shoulderMotion": "Les coutures avant et arrière permettent une grande liberté de mouvement des épaules.",
+    "shippingPolicyDetail1": "Notre service de livraison garantit que vous recevrez votre commande dans les 24 heures suivant l'achat. Nous privilégions une livraison rapide et fiable pour assurer votre satisfaction.",
+    "shippingPolicyDetail2": "Nous proposons une option de paiement à la livraison pour plus de commodité. Vous pouvez payer votre commande à la réception, assurant ainsi une transaction sécurisée et sans tracas.",
+    "shippingQualityDetail": "Nous prenons soin de manipuler et d'emballer votre commande pour qu'elle arrive en parfait état. Si vous avez des préoccupations, notre équipe de support client est disponible pour vous aider.",
+
     "relatedCategory": "Catégorie Associée",
     "someDesignInDifferentCategories": "Certains designs dans différentes catégories",
     "youMayAlsoLike": "Vous pourriez aussi aimer",
@@ -397,7 +399,7 @@
   },
   "notFoundPage": {
     "title": "Page non trouvée",
-    "message": "Désolé, nous n’avons pas pu trouver la page que vous recherchez.",
+    "message": "Désolé, nous n'avons pas pu trouver la page que vous recherchez.",
     "goHome": "Retourner à l'accueil"
   }
 }

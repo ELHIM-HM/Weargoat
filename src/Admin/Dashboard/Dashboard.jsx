@@ -25,7 +25,7 @@ function Dashboard() {
 
       <Alert />
 
-      <h1 className="text-2xl font-bold py-6 pl-4 w-full bg-[#ffffffdb]">
+      <h1 style={{ direction: "ltr" }} className="text-2xl font-bold pl-8 py-6 md:pl-4 w-full bg-[#ffffffdb]">
         Dashboard
       </h1>
       <LastEvents />

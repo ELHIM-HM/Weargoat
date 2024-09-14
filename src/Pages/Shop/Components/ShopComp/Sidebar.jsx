@@ -56,10 +56,10 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
 
   return (
     <>
-      {sideBar && (
+      {sideBar && (        
         <div
           role="presentation"
-          className="fixed inset-0 bg-black bg-opacity-70 z-30"
+          className="fixed inset-0 bg-black opacity-80 w-full h-full z-40"
           onClick={handleCloseSidebar}
           aria-label={t("shopPage.closeSidebar")}
         ></div>

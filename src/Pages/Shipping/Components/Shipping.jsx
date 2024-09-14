@@ -95,9 +95,6 @@ const Shipping = () => {
           capturedImages: {},
         };
 
-        console.log("custom designs", data.designs);
-        console.log("custom cuptures", data.capturedImages);
-
         // Handle the designs
         for (const position in data.designs) {
           const base64Data = data.designs[position].image;

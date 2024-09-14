@@ -227,8 +227,7 @@ export function CategoryOrCollectionModal({
                 modelGoal === "update" && "cursor-not-allowed"
               } rounded ${errors.nameFr ? "border-red-500" : ""}`}
             />
-            {errors.nameFr && <ValidationError message={errors.nameFr} />}
-                      
+            {errors.nameFr && <ValidationError message={errors.nameFr} />} 
           </div>
           <ImageUploadCollection
             image={

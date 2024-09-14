@@ -41,7 +41,7 @@ function AdminLogin() {
         <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href="https://www.weargoat.store/admin/login" />
       </Helmet>
-      <div className="flex items-center justify-center h-screen bg-gray-100">
+      <div className="flex items-center justify-center h-screen bg-gray-100" style={{ direction: "ltr" }}>
         <div className="w-full max-w-xs md:max-w-md p-8 bg-white shadow-md rounded">
           <h2 className="text-2xl font-bold mb-6">Admin Login</h2>
           {error && <ShowAllert status="err" message={error} />}

@@ -1,25 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { LazyLoadImage } from "react-lazy-load-image-component";
-
 import { useDispatch } from "react-redux";
-
-import {
-  setCategory,
-  setCollections,
-  setType,
-} from "../../../Admin/api/productSlice";
+import { setCategory, setCollections, setType } from "../../../Admin/api/productSlice";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const HeaderHero = () => {
   const { t, i18n } = useTranslation();
-
   const [currentSlide, setCurrentSlide] = useState(0);
   const totalSlides = 2;
   const dispatch = useDispatch();
   const { handleScroll, handleNavigation } = usePageNavigation();
+  const slideInterval = useRef(null); // Use ref to store interval
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -29,13 +23,32 @@ const HeaderHero = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
 
+  const resetTimer = () => {
+    clearInterval(slideInterval.current);
+    slideInterval.current = setInterval(() => {
+      nextSlide();
+    }, 3000);
+  };
+
   useEffect(() => {
-    const timer = setInterval(() => {
+    // Start the slide timer
+    slideInterval.current = setInterval(() => {
       nextSlide();
     }, 3000);
 
-    return () => clearInterval(timer);
+    return () => clearInterval(slideInterval.current);
   }, []);
+
+  // When user clicks next or prev, reset the timer
+  const handleNextSlide = () => {
+    nextSlide();
+    resetTimer();
+  };
+
+  const handlePrevSlide = () => {
+    prevSlide();
+    resetTimer();
+  };
 
   const slides = [
     {
@@ -56,17 +69,6 @@ const HeaderHero = () => {
       buttonUrl: "/shop/black-white",
       slug: "fushiguro-jujustsu-kaisen-anime",
     },
-    // {
-    //   title: t("headerHero.slide3.title"),
-    //   image:
-    //     "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733164/WhatsApp_Image_2024-09-02_at_17.54.29_2ec33e90_uxocyx.avif",
-    //   promoText: t("headerHero.slide3.promoText"),
-    //   buttonText: t("headerHero.slide3.buttonText"),
-    //   buttonUrl: "/shop/green-yellow",
-    //   category: "t-shirt",
-    //   collections: "rap&music",
-    //   type: "",
-    // },
   ];
 
   const formatTitle = (title) => {
@@ -86,14 +88,14 @@ const HeaderHero = () => {
       aria-labelledby="hero-title"
     >
       <button
-        onClick={prevSlide}
+        onClick={handlePrevSlide} // Use the handler to reset timer
         aria-label={t("headerHero.prevSlide")}
         className="buttonSlide  xs:opacity-30 absolute top-1/2 left-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-2 sm:p-4 transition-all duration-[0.9s] md:hidden z-30"
       >
         <FontAwesomeIcon icon={faArrowLeft} size="xl" />
       </button>
       <button
-        onClick={nextSlide}
+        onClick={handleNextSlide} // Use the handler to reset timer
         aria-label={t("headerHero.nextSlide")}
         className="buttonSlide xs:opacity-30 absolute top-1/2 right-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-2 sm:p-4 transition-all duration-300 md:hidden z-30"
       >
@@ -127,7 +129,7 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <p className="text-sm   block  md:text-xl font-medium text-[#a5a4a4]">
+                <p className="text-sm block md:text-xl font-medium text-[#a5a4a4]">
                   {slide.promoText}
                 </p>
               </div>
@@ -138,12 +140,12 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <h2 className="text-3xl  block sm:text-5xl md:text-6xl text-wrap font-bold">
+                <h2 className="text-3xl block sm:text-5xl md:text-6xl text-wrap font-bold">
                   {formatTitle(slide.title)}
                 </h2>
               </div>
               <div
-                className={`overflow-hidden   mx-auto  transition-all duration-500 ease-in-out delay-200 ${
+                className={`overflow-hidden mx-auto transition-all duration-500 ease-in-out delay-200 ${
                   index === currentSlide
                     ? "translate-y-0 opacity-100 z-10"
                     : "translate-y-full opacity-100 z-0"
@@ -155,7 +157,7 @@ const HeaderHero = () => {
                       import("../../Product/Product")
                     )
                   }
-                  className={`px-6 cursor-pointer font-semibold sm:font-bold py-2 text-black bg-white md:hover:text-white md:hover:bg-black w-fit rounded   transition-all duration-[0.9s] ${
+                  className={`px-6 cursor-pointer font-semibold sm:font-bold py-2 text-black bg-white md:hover:text-white md:hover:bg-black w-fit rounded transition-all duration-[0.9s] ${
                     index === currentSlide ? "z-10" : "z-0"
                   }`}
                   aria-label={t("headerHero.shopNow", { title: slide.title })}

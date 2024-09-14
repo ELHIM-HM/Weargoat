@@ -158,6 +158,24 @@ const HeaderNav = () => {
         >
           <li
             className={`border-b-[1px] border-solid ml-1 w-fit border-[#d4d3d3bb] md:border-none  md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
+              activePath === "/"
+                ? "md:after:w-full text-green-800 "
+                : "after:w-0"
+            }`}
+            role="listitem"
+          >
+            <button
+              onClick={() =>
+                handleNavigation("/", () => import("../../../Home/Home"))
+              }
+              className="px-2 md:py-2"
+              aria-label={t("home")}
+            >
+              {t("home")}
+            </button>
+          </li>
+          <li
+            className={`border-b-[1px] border-solid ml-1 w-fit border-[#d4d3d3bb] md:border-none  md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
               activePath === "/shop"
                 ? "md:after:w-full text-green-800 "
                 : "after:w-0"

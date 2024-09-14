@@ -38,21 +38,27 @@ const TopNotification = () => {
       <div className="w-max" aria-label={t("topNotification.premiumQuality")}>
         {t("topNotification.premiumQuality")}
       </div>
-      <label htmlFor="language-selector" className="sr-only">
+      
+      <div>
+        <label htmlFor="language-selector" className="sr-only">
         {t("topNotification.selectLanguage")}
       </label>
-      <select
+      <span className="sm:hidden">
+        {t("topNotification.language")}
+      </span>
+        <select
         name="languages"
         id="language-selector"
         onChange={(e) => changeLanguage(e.target.value)}
         value={i18n.language ? i18n.language : "ar"}
-        className="w-[20px] sm:w-auto px-2 py-1 pr-0 bg-transparent cursor-pointer"
+        className="w-[20px] sm:w-auto  py-1 pr-0 bg-transparent cursor-pointer"
         aria-label={t("topNotification.selectLanguage")}
       >
         <option value="ar">العربية</option>
         <option value="en">English</option>
         <option value="fr">French</option>
       </select>
+      </div>
     </header>
   );
 };

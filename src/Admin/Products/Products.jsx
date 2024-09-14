@@ -80,9 +80,9 @@ function Products() {
         />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <div>
+      <div style={{ direction: "ltr" }}>
         {<Alert />}
-        <h1 className="text-2xl font-bold py-6 pl-4 w-full bg-[#F7F9F2]">
+        <h1 className="text-2xl font-bold pl-8 py-6 md:pl-4 w-full bg-[#F7F9F2]">
           Products
         </h1>
         <ProductShort

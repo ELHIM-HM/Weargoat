@@ -67,12 +67,6 @@ const Footer = () => {
       }
   );
 
-  const list4 = [
-    { name: t("footer.navigation.shipping"), page: "/", element: "" },
-    { name: t("footer.navigation.qa"), page: "/", element: "" },
-    { name: t("footer.navigation.privacy"), page: "/", element: "" },
-  ];
-
   return (
     <footer
       id="footer"
@@ -115,7 +109,7 @@ const Footer = () => {
           </p>
           <p className="text-lg">
             <strong>{t("footer.email")}</strong>{" "}
-            <a href="mailto:HishamFougoug@gmail.com">HishamFougoug@gmail.com</a>
+            <a href="mailto:Weargoat1@gmail.com">weargoat1@gmail.com</a>
           </p>
         </address>
         <div className="flex flex-row gap-6 w-fit mx-auto">
@@ -156,12 +150,6 @@ const Footer = () => {
           left={true}
         />
         <ListOfLink id="Pages" title={t("footer.pages")} links={list2} />
-        <ListOfLink
-          id="Resources"
-          title={t("footer.resources")}
-          links={list4}
-          left={true}
-        />
       </div>
 
       <hr className="border-gray-400 mt-6 lg:col-span-6" />

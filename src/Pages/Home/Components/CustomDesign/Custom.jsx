@@ -262,6 +262,7 @@ const Custom = () => {
     return (pixels / DPI) * 2.54;
   };
   const handleUploadDesign = (event) => {
+    setError("");
     const file = event.target.files[0];
     if (file) {
       const fileType = file.type.split("/")[1];
@@ -333,6 +334,7 @@ const Custom = () => {
         setError(t("customDesign.errorInvalidFileType"));
       }
     }
+    toggleSidebar();
   };
 
   const updateTotalPrice = (view, isAdding) => {
@@ -403,6 +405,7 @@ const Custom = () => {
       [view]: t("customDesign.errorNoFile"),
     }));
     updateTotalPrice(view, false); // Update total price when design is removed
+    toggleSidebar();
   };
 
   const areAllDesignsNull = () => {
@@ -639,8 +642,8 @@ const Custom = () => {
               </div>
 
               {designs[view].image && (
-                <>
-                  <div className="mt-4 flex flex-wrap sm:flex-nowrap gap-2">
+                <div className="hidden sm:block">
+                  <div className="flex mt-4 flex-wrap sm:flex-nowrap gap-2">
                     <button
                       onClick={() => moveDesign("up")}
                       className="px-3 py-2 bg-gray-300 rounded"
@@ -714,7 +717,7 @@ const Custom = () => {
                       className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
                     />
                   </div>
-                </>
+                </div>
               )}
             </div>
           </aside>
@@ -875,8 +878,93 @@ const Custom = () => {
                 );
               })}
             </div>
+            <div className="sm:hidden">
+              {designs[view].image && (
+                <>
+                  <div className=" mt-4 flex flex-wrap sm:flex-nowrap gap-2">
+                    <button
+                      onClick={() => moveDesign("up")}
+                      className="px-3 py-2 bg-gray-300 rounded"
+                      aria-label={t("customDesign.moveUp")}
+                    >
+                      {t("customDesign.moveUp")}
+                    </button>
+                    <button
+                      onClick={() => moveDesign("left")}
+                      className="px-3 py-2 bg-gray-300 rounded"
+                      aria-label={t("customDesign.moveLeft")}
+                    >
+                      {t("customDesign.moveLeft")}
+                    </button>
+                    <button
+                      onClick={() => moveDesign("down")}
+                      className="px-3 py-2 bg-gray-300 rounded"
+                      aria-label={t("customDesign.moveDown")}
+                    >
+                      {t("customDesign.moveDown")}
+                    </button>
+                    <button
+                      onClick={() => moveDesign("right")}
+                      className="px-3 py-2 bg-gray-300 rounded"
+                      aria-label={t("customDesign.moveRight")}
+                    >
+                      {t("customDesign.moveRight")}
+                    </button>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      {t("customDesign.scale")}
+                    </label>
+                    <input
+                      type="range"
+                      min="20"
+                      max="200"
+                      value={designs[view].scale}
+                      onChange={handleScaleChange}
+                      className="custom-range w-full"
+                      aria-label="Scale Design"
+                    />
+                    <input
+                      type="number"
+                      min="20"
+                      max="200"
+                      value={designs[view].scale}
+                      onChange={handleScaleChange}
+                      className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      {t("customDesign.rotation")}
+                    </label>
+                    <input
+                      type="range"
+                      min="-180"
+                      max="180"
+                      value={designs[view].rotation}
+                      onChange={handleRotationChange}
+                      className="custom-range w-full"
+                      aria-label="Rotate Design"
+                    />
+                    <input
+                      type="number"
+                      min="-180"
+                      max="180"
+                      value={designs[view].rotation}
+                      onChange={handleRotationChange}
+                      className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none"
+                    />
+                  </div>
+                </>
+              )}
+            </div>
+
             <div className="flex justify-center w-full mt-8">
-              <div className="text-sm font-semibold text-gray-700">
+              <div
+                className={`${
+                  totalPrice === baseCapital ? "hidden" : "block"
+                }  text-sm font-semibold text-gray-700`}
+              >
                 <p>
                   {t("customDesign.totalPrice")}:{" "}
                   <span className="text-black">
@@ -886,7 +974,6 @@ const Custom = () => {
                 </p>
               </div>
             </div>
-
             <div className="mt-0 text-center">
               <div
                 className={`flex items-center ${

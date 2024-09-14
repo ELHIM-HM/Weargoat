@@ -191,9 +191,9 @@ const App = () => {
         <Route
           path="/admin/*"
           element={
-            <ProtectedRoute>
-              <SideBar />
-            </ProtectedRoute>
+            // <ProtectedRoute>
+            <SideBar />
+            // </ProtectedRoute>
           }
         >
           <Route

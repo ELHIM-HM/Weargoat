@@ -108,13 +108,13 @@ const CartShow = () => {
   
 
   return (
-    <main className="container w-3/4 mx-auto my-6 mt-[150px]">
+    <main className="container w-3/4 mx-auto  px-4 py-8 mt-10">
       {cartLength === 0 && custom.length === 0 ? (
         <section
           aria-live="polite"
           className="flex justify-center items-center flex-col h-[70vh]"
         >
-          <p className="text-2xl opacity-[0.8]">{t("cartPage.empty")}</p>
+          <p className="text-2xl opacity-[0.8] text-center" >{t("cartPage.empty")}</p>
           <button
             onClick={onShopClick}
             aria-label={t("cartPage.back_to_shop")}
