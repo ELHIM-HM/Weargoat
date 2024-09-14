@@ -1,5 +1,5 @@
 {
-  "home": "Home Page",
+  "home": "Home",
   "shop": "Shop",
   "collections": "Collections",
   "aboutUs": "About Us",
@@ -7,7 +7,8 @@
   "wishlist": "Wishlist",
   "cart": "Cart",
   "topNotification": {
-    "support": "Support",
+    "support": "Support",    
+    "language": "En",
     "premiumQuality": "Premium Quality Printing",
     "selectLanguage": "Select Language"
   },
@@ -178,7 +179,7 @@
     "trends": "Trends",
     "sales": "Sales",
     "discount": "Discount",
-    "noProductsAvailable": "No {{type}} products available...",
+    "noProductsAvailable": "No products available...",
     "clearAll": "Clear all",
     "Single column": "Single colum",
     "Two columns": "Two columns",
@@ -331,6 +332,7 @@
     "keywords": "order bill, invoice, custom apparel, print-on-demand, cash on delivery, WearGoat",
     "ogTitle": "Order Bill | WearGoat - Custom Apparel & Print-on-Demand Services",
     "ogDescription": "View your order bill on WearGoat. Find details about your order, including items, total amount, and billing information.",
+    "marhba":"Marhba ",
     "orderNumber": "Order number:",
     "date": "Date:",
     "total": "Total:",

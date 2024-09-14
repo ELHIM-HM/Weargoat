@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next"; // Import useTranslation hook
 import { LazyLoadImage } from "react-lazy-load-image-component";
 
 const Thumbnails = () => {
-  const { t } = useTranslation(); // Initialize the useTranslation hook
+  const { t,i18n } = useTranslation(); // Initialize the useTranslation hook
 
   return (
     <section className="relative mt-[70px]">
@@ -27,7 +27,7 @@ const Thumbnails = () => {
           <FontAwesomeIcon
             icon={faAngleRight}
             size="xl"
-            className="mx-2 text-white mt-2"
+            className={`mx-2 text-white mt-2 ${i18n.language == "ar"? "rotate-180":""}`}
             aria-hidden="true"
           />
           <h2 className="text-xl sm:text-3xl font-extrabold text-white">{t("shop")}</h2>

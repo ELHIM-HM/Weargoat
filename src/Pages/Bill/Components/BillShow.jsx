@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 
 const BillShow = () => {
-  const { i18n, t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const {
     orderId,
@@ -38,7 +38,7 @@ const BillShow = () => {
     <main className="pt-6 container w-[95%] mx-auto mt-[100px] text-center">
       <section>
         <h2 className="text-4xl font-bold text-wrap break-all ">
-          Marhba <span>{order.userData.userName}</span>
+          {t("billPage.marhba")} <span>{order.userData.userName}</span>
         </h2>
         <FontAwesomeIcon icon={faHandshake} className="mr-2 text-5xl mt-4" />
         <p className="text-md font-medium">{t("billPage.contactSoon")}</p>

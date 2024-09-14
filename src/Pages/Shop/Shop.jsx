@@ -28,21 +28,23 @@ const Shop = ({onLoaded}) => {
     <>
       <Helmet>
         <title>{t("meta.shopPageTitle")}</title>
-        {/* <link rel="icon" href="/assets/brand.png" type="image/png" />
-        <link rel="preload" href="/assets/brand.png" as="image" />
-        <link rel="preload" href="/path/to/your/styles.css" as="style" /> */}
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
         <meta name="description" content={t("meta.shopPageDescription")} />
         <meta name="keywords" content={t("meta.shopPageKeywords")} />
         <meta property="og:title" content={t("meta.shopOgTitle")} />
         <meta property="og:description" content={t("meta.shopOgDescription")} />
         <meta property="og:url" content="https://www.weargoat.store/shop" />
         <meta property="og:type" content="website" />
-        {/* <meta
+         <meta
           property="og:image"
-          content="https://www.weargoat.store/assets/metaImage.png"
-        /> */}
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://www.weargoat.store/shop" />
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+        />
+        <link rel="canonical" href={import.meta.env.VITE_DOMAIN_NAME} />
+
       </Helmet>
       <TopNotification />
       <HeaderNav />

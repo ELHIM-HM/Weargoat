@@ -1,5 +1,5 @@
 {
-  "home": "Page d'accueil",
+  "home": "Accueil",
   "shop": "Magasin",
   "collections": "Collections",
   "aboutUs": "À propos de nous",
@@ -7,7 +7,8 @@
   "wishlist": "Liste de souhaits",
   "cart": "Panier",
   "topNotification": {
-    "support": "Soutien",
+    "support": "Soutien",    
+    "language": "Fr",
     "premiumQuality": "Impression de haute qualité",
     "selectLanguage": "Choisir la langue"
   },
@@ -183,7 +184,7 @@
     "trends": "Tendances",
     "sales": "Promotions",
     "discount": "Réduction",
-    "noProductsAvailable": "Aucun produit {{type}} disponible...",
+    "noProductsAvailable": "Aucun produit disponible...",
     "clearAll": "Tout effacer",
     "Single column": "Colonne unique",
     "Two columns": "Deux colonnes",
@@ -336,6 +337,7 @@
     "keywords": "facture de commande, devis, vêtements personnalisés, impression à la demande, paiement à la livraison, WearGoat",
     "ogTitle": "Facture de commande | WearGoat - Vêtements personnalisés et services d'impression à la demande",
     "ogDescription": "Consultez votre facture de commande sur WearGoat. Trouvez les détails de votre commande, y compris les articles, le montant total et les informations de facturation.",
+    "marhba":"Marhba ",
     "orderNumber": "Numéro de commande :",
     "date": "Date :",
     "total": "Total :",
