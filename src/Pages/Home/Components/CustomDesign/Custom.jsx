@@ -334,6 +334,7 @@ const Custom = () => {
         setError(t("customDesign.errorInvalidFileType"));
       }
     }
+    toggleSidebar();
   };
 
   const updateTotalPrice = (view, isAdding) => {
@@ -404,6 +405,7 @@ const Custom = () => {
       [view]: t("customDesign.errorNoFile"),
     }));
     updateTotalPrice(view, false); // Update total price when design is removed
+    toggleSidebar();
   };
 
   const areAllDesignsNull = () => {
@@ -958,7 +960,11 @@ const Custom = () => {
             </div>
 
             <div className="flex justify-center w-full mt-8">
-              <div className="text-sm font-semibold text-gray-700">
+              <div
+                className={`${
+                  totalPrice === baseCapital ? "hidden" : "block"
+                }  text-sm font-semibold text-gray-700`}
+              >
                 <p>
                   {t("customDesign.totalPrice")}:{" "}
                   <span className="text-black">
@@ -968,7 +974,6 @@ const Custom = () => {
                 </p>
               </div>
             </div>
-
             <div className="mt-0 text-center">
               <div
                 className={`flex items-center ${
