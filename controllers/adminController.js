@@ -96,16 +96,14 @@ exports.login = async (req, res) => {
   const accessToken = jwt.sign(
     payload,
     process.env.ACCESS_TOKEN_SECRET,
-    { expiresIn: 60 } // do 15 min for production
+    { expiresIn: 900 } // do 15 min for production
   );
   const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, {
-    expiresIn: "1h",
+    expiresIn: "24h",
   });
 
   admin.refreshToken = refreshToken;
   await admin.save();
-
-  
 
   res.cookie("jwt", refreshToken, {
     httpOnly: true,
@@ -182,7 +180,7 @@ exports.handleRefreshToken = async (req, res) => {
     const accessToken = jwt.sign(
       payload,
       process.env.ACCESS_TOKEN_SECRET,
-      { expiresIn: 60 } // do 15 min for production
+      { expiresIn: 900 } // do 15 min for production
     );
     res.status(200).json({
       message: "refresh Token successful",
