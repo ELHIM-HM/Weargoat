@@ -1,7 +1,7 @@
 const corsMidd = (req, res, next) => {
   const allowedOrigins = [
     "http://localhost:5173",
-    "https://weargoat-j2hj.onrender.com",
+    process.env.FRONTEND,
   ];
 
   const origin = req.headers.origin;
