@@ -33,9 +33,9 @@ const Products = React.lazy(() => import("./Admin/Products/Products"));
 const Visitors = React.lazy(() => import("./Admin/Visitors/Visitors"));
 const NotFoundPage = React.lazy(() => import("./Pages/NotFoundPage"));
 
-import ProtectedRoute from "./Admin/ProtectedRoute";
+
 import ScrollToTop from "./Hooks/useScrollToTop";
-import { setCart, setCartLength, setUserId } from "./Admin/api/cart/cartSlice";
+import { setCartLength, setUserId } from "./Admin/api/cart/cartSlice";
 import {
   useLazyCreateUserQuery,
   useLazyGetCartListCountQuery,

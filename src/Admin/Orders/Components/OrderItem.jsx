@@ -184,9 +184,11 @@ function OrderItem({ item }) {
             alt={item.title}
             className="w-[70px] block h-[80px] object-cover object-center rounded mr-2"
           />
-          <div className="sm:flex flex-row gap-2 items-center w-full">
+          <div className="sm:flex flex-row justify-between gap-2 items-center w-full">
             <p>{item.title}</p>
             <p>{item.size}</p>
+            <p>{item.fit}</p>
+
             <p>{item.color}</p>
             <p>x{item.quantity}</p>
             <p>{item.subTotalPrice}</p>
