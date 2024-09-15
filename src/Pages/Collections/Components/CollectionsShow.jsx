@@ -100,21 +100,7 @@ const CollectionsShow = () => {
           className="grid  grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
           role="list"
         >
-          {isLoadingCol ? (
-            <Spinner aria-label="Loading collections" />
-          ) : (
-            collections?.categorys?.map((collection, key) =>
-              collection.status ? (
-                <CollectionCard
-                  key={key}
-                  collection={collection}
-                  type="category"
-                  scroll={scrollToSection}
-                  dispatch={dispatch}
-                />
-              ) : null
-            )
-          )}
+          
           {isLoadingCat ? (
             <Spinner aria-label="Loading categories" />
           ) : (

@@ -139,9 +139,9 @@ const Product = () => {
               "url": "https://www.weargoat.store/",              
         "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             "sameAs": [
-              ${import.meta.env.VITE_FACEBOOK_LINK}
-              ${import.meta.env.VITE_INSTAGRAM_LINK}
-              ${import.meta.env.VITE_TIKTOK_LINK}
+              "${import.meta.env.VITE_FACEBOOK_LINK}"
+              "${import.meta.env.VITE_INSTAGRAM_LINK}"
+              "${import.meta.env.VITE_TIKTOK_LINK}"
             ],
             }
           `}

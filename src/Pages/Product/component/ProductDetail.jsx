@@ -26,7 +26,6 @@ const ProductDetail = ({ description, image, title, category }) => {
         <ul className="text-base text-gray-600 list-disc px-4 flex flex-col gap-2">
           <li>{t("productPage.madeFrom")}</li>
           <li>{t("productPage.stormFlap")}</li>
-          <li>{t("productPage.colorVary")}</li>
           <li>{t("productPage.harnessCoverage")}</li>
           <li>{t("productPage.shoulderMotion")}</li>
         </ul>

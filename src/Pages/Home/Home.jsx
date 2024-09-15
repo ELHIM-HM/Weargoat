@@ -71,9 +71,9 @@ const Home = () => {
             
         "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             "sameAs": [
-              ${import.meta.env.VITE_FACEBOOK_LINK}
-              ${import.meta.env.VITE_INSTAGRAM_LINK}
-              ${import.meta.env.VITE_TIKTOK_LINK}
+              "${import.meta.env.VITE_FACEBOOK_LINK}"
+              "${import.meta.env.VITE_INSTAGRAM_LINK}"
+              "${import.meta.env.VITE_TIKTOK_LINK}"
             ],
             "description": "${t("meta.description")}",
             "address": {
@@ -82,8 +82,8 @@ const Home = () => {
               "addressCountry": "MA"
             },
             "telephone": [
-              ${import.meta.env.VITE_SUPPORT_NUMBER_1},
-              ${import.meta.env.VITE_SUPPORT_NUMBER_2},
+              "${import.meta.env.VITE_SUPPORT_NUMBER_1}",
+              "${import.meta.env.VITE_SUPPORT_NUMBER_2}",
             ],
             "priceRange": "MAD"
           }
