@@ -13,11 +13,11 @@ const ProductDetail = ({ description, image, title, category }) => {
 
   const A = (
     <div
-      className={`md:flex flex-row gap-4 lg:mt-14 lg:gap-10 transition-opacity duration-500 ease-in-out ${
-        opneAccordion === "A" ? "opacity-100" : "opacity-0"
+      className={`md:flex flex-row justify-between gap-4 lg:mt-14 lg:gap-10 transition-opacity duration-500 ease-in-out ${
+        opneAccordion === "A" ? "opacity-100" : "opacity-0" 
       }`}
     >
-      <div className="mb-8">
+      <div className="mb-8 sm:w-[50%]">
         <h2 className="text-lg font-semibold mb-4 ">
           {t("productPage.elegantTrendy")} {`${title} ${category}`}
         </h2>
@@ -36,7 +36,7 @@ const ProductDetail = ({ description, image, title, category }) => {
         <LazyLoadImage
           src={image}
           alt={t("productPage.elegantTrendy")}
-          className="w-full object-cover rounded-3xl lg:w-[500px] lg:h-[350px]"
+          className="w-full object-cover rounded-3xl lg:w-[500px] "
         />
       </div>
     </div>

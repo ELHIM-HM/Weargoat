@@ -163,7 +163,7 @@ const Product = () => {
           title={product?.title}
           description={displayProductDescription}
           category={product?.category}
-          image={product?.images.black.front}
+          image="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726403661/WhatsApp_Image_2024-09-12_at_13.15.52_b64479e8-transformed_1_lukkpp.avif"
         />
       </LazyLoad>
       <LazyLoad height={300} offset={200} once>
