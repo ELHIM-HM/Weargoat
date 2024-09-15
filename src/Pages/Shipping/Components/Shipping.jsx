@@ -23,7 +23,7 @@ const Shipping = () => {
   const navigate = useNavigate();
 
   const dispatch = useDispatch();
-  const { cartList, totalOrderPrice, cartLength, userId, custom } = useSelector(
+  const { cartList, totalOrderPrice, userId, custom } = useSelector(
     (state) => state.cartList
   );
   const { preLoadedPages } = useSelector((state) => state.loading);
@@ -188,8 +188,8 @@ const Shipping = () => {
           <div>
             <div className="md:flex gap-x-5 items-center">
               <div className="w-full">
-                <label htmlFor="" className="block text-l font-medium">
-                  {t("shippingPage.shipping.userName")}:
+                <label htmlFor="" className="block text-l font-medium ">
+                  {t("shippingPage.shipping.userName")} <span className="text-red-500  font-bold">*</span>:
                 </label>
                 <input
                   type="text"
@@ -209,7 +209,7 @@ const Shipping = () => {
               </div>
               <div className="w-full">
                 <label htmlFor="" className="block text-l font-medium">
-                  {t("shippingPage.shipping.phoneNumber")}:
+                  {t("shippingPage.shipping.phoneNumber")} <span className="text-red-500  font-bold">*</span>:
                 </label>
                 <input
                   type="number"
@@ -266,7 +266,7 @@ const Shipping = () => {
             <div className="md:flex gap-x-5 items-center">
               <div className="w-full">
                 <label htmlFor="" className="w-full block text-lg font-medium ">
-                  {t("shippingPage.shipping.city")}:
+                  {t("shippingPage.shipping.city")} <span className="text-red-500  font-bold">*</span>:
                 </label>
                 <div className="w-full md:flex justify-between items-center">
                   <Selector setSelectedCityInfo={setSelectedCityInfo} />
@@ -275,7 +275,7 @@ const Shipping = () => {
               <div className="w-full">
                 <fieldset>
                   <legend className="block text-l font-medium mb-2">
-                    {t("shippingPage.shipping.gender")}:
+                    {t("shippingPage.shipping.gender")} <span className="text-red-500  font-bold">*</span>:
                   </legend>
                   <div className="flex items-center space-x-4">
                     <div className="flex items-center">
@@ -294,7 +294,7 @@ const Shipping = () => {
                         className={`accent-black mx-1 `}
                       />
                       <label htmlFor="male">
-                        {t("shippingPage.shipping.male")}
+                        {t("shippingPage.shipping.male")} 
                       </label>
                     </div>
                     <div className="flex items-center">
@@ -325,7 +325,7 @@ const Shipping = () => {
             </div>
             <div>
               <label htmlFor="" className="block text-xl font-medium mt-3">
-                {t("shippingPage.shipping.address")}:
+                {t("shippingPage.shipping.address")} <span className="text-red-500  font-bold">*</span>:
               </label>
               <textarea
                 name="address"
