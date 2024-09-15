@@ -211,17 +211,17 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           }`}
         >
           <p className="text-gray-700 font-semibold">
-            {product.price.toFixed(2)} {t("cartPage.unit")}
+            {product.sale.value ?  product.price-product.sale.value : product.price  } {t("cartPage.unit")}
           </p>
           {product.sale && (
             <del className="text-gray-600 font-semibold text-xs">
-              {(product.price - product.sale.value || 1).toFixed(2)}{" "}
+              {(product.price || 1)}{" "}
               {t("cartPage.unit")}
             </del>
           )}
           {product.discount && (
             <del className="text-gray-600 font-semibold text-xs">
-              {(product.price - product.discount.value || 1).toFixed(2)}{" "}
+              {(product.price - product.discount.value || 1)}{" "}
               {t("cartPage.unit")}
             </del>
           )}
