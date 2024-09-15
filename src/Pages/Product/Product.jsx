@@ -64,7 +64,6 @@ const Product = () => {
         </title>
         <meta name="description" content={desc} />
 
-
         {i18n.language == "ar" && (
           <meta name="keywords" content={product?.keywordsMetaAr} />
         )}
@@ -75,7 +74,6 @@ const Product = () => {
           <meta name="keywords" content={product?.keywordsMetaFr} />
         )}
 
-    
         <meta property="og:title" content={`${product?.title} | WearGoat`} />
         <meta property="og:description" content={desc} />
         <meta property="og:image" content={product?.images.black.front} />
@@ -102,49 +100,45 @@ const Product = () => {
 
         {/* Structured Data for a Product */}
         <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Product",
-              "name": "${product?.title}",
-              "description": "${desc}",
-              "image": "${product?.images.black.front}",
-              "brand": {
-                "@type": "Brand",
-                "name": "WearGoat"
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product?.title || "", // Fallback to an empty string if undefined
+            description: desc || "", // Fallback to an empty string if undefined
+            image: product?.images?.black?.front || "", // Safely access nested properties with fallback
+            brand: {
+              "@type": "Brand",
+              name: "WearGoat",
+            },
+            sku: product?.sku || "", // Fallback to an empty string if undefined
+            offers: {
+              "@type": "Offer",
+              url: `https://www.weargoat.store/product/${slug}`, // Use template literal for concatenation
+              priceCurrency: "MAD",
+              price: product?.price || "", // Fallback to an empty string if undefined
+              itemCondition: "https://schema.org/NewCondition",
+              availability: "https://schema.org/InStock",
+              seller: {
+                "@type": "Organization",
+                name: "WearGoat",
               },
-              "sku": "${product?.sku}",
-              "offers": {
-                "@type": "Offer",
-                "url": "https://www.weargoat.store/product/"+slug,
-                "priceCurrency": "MAD",
-                "price": "${product?.price}",
-                "itemCondition": "https://schema.org/NewCondition",
-                "availability": "https://schema.org/InStock",
-                "seller": {
-                  "@type": "Organization",
-                  "name": "WearGoat"
-                }
-              }
-            }
-          `}
+            },
+          })}
         </script>
         {/* Structured Data for Organization */}
         <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "WearGoat",
-              "url": "https://www.weargoat.store/",              
-        "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
-              "sameAs": [
-              "${import.meta.env.VITE_FACEBOOK_LINK}",
-              "${import.meta.env.VITE_INSTAGRAM_LINK}",
-              "${import.meta.env.VITE_TIKTOK_LINK}"
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "WearGoat",
+            url: "https://www.weargoat.store/",
+            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            sameAs: [
+              import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
+              import.meta.env.VITE_INSTAGRAM_LINK || "",
+              import.meta.env.VITE_TIKTOK_LINK || "",
             ],
-            }
-          `}
+          })}
         </script>
       </Helmet>
       <TopNotification />

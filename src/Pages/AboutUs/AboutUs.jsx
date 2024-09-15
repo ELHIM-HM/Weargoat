@@ -24,11 +24,7 @@ const AboutUs = () => {
 
         <meta name="keywords" content={t("aboutPage.keywords")} />
 
-        <link
-          rel="canonical"
-          href="https://www.weargoat.store/aboutUs"
-        />
-
+        <link rel="canonical" href="https://www.weargoat.store/aboutUs" />
 
         {/* Open Graph / Meta */}
         <meta property="og:title" content={t("aboutPage.ogTitle")} />
@@ -36,10 +32,7 @@ const AboutUs = () => {
           property="og:description"
           content={t("aboutPage.ogDescription")}
         />
-        <meta
-          property="og:url"
-          content="https://www.weargoat.store/aboutUs"
-        />
+        <meta property="og:url" content="https://www.weargoat.store/aboutUs" />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"
@@ -51,22 +44,19 @@ const AboutUs = () => {
         {/* Structured Data for a Clothing Store */}
 
         <script type="application/ld+json">
-          {`
-          {
+          {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ClothingStore",
-            "name": "WearGoat",
-            "url": "https://www.weargoat.store/",
-            
-            "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
-            "sameAs": [
-              "${import.meta.env.VITE_FACEBOOK_LINK}",
-              "${import.meta.env.VITE_INSTAGRAM_LINK}",
-              "${import.meta.env.VITE_TIKTOK_LINK}"
+            name: "WearGoat",
+            url: "https://www.weargoat.store/",
+            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            sameAs: [
+              import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
+              import.meta.env.VITE_INSTAGRAM_LINK || "",
+              import.meta.env.VITE_TIKTOK_LINK || "",
             ],
-            "description": "${t("aboutPage.description")}"
-          }
-        `}
+            description: t("aboutPage.description") || "", // Fallback to an empty string if undefined
+          })}
         </script>
       </Helmet>
       <TopNotification />

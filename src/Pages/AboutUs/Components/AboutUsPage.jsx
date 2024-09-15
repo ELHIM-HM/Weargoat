@@ -157,7 +157,7 @@ const AboutUsPage = () => {
             </button>
             <button
               className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-4 md:my-0"
-              onClick={() => scrollToSection("/", "CustomDesign")}
+              onClick={() => scrollToSection('/','custom')}
               aria-label={t("aboutPage.cta.createCustomDesign")}
             >
               {t("aboutPage.cta.createCustomDesign")}

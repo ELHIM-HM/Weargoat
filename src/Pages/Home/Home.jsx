@@ -62,32 +62,29 @@ const Home = () => {
         {/* Structured Data for Clothing Store */}
 
         <script type="application/ld+json">
-          {`
-          {
+          {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ClothingStore",
-            "name": "WearGoat",
-            "url": "https://www.weargoat.store/",
-            
-        "logo": "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
-              "sameAs": [
-              "${import.meta.env.VITE_FACEBOOK_LINK}",
-              "${import.meta.env.VITE_INSTAGRAM_LINK}",
-              "${import.meta.env.VITE_TIKTOK_LINK}"
+            name: "WearGoat",
+            url: "https://www.weargoat.store/",
+            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            sameAs: [
+              import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to empty string if undefined
+              import.meta.env.VITE_INSTAGRAM_LINK || "",
+              import.meta.env.VITE_TIKTOK_LINK || "",
             ],
-            "description": "${t("meta.description")}",
-            "address": {
+            description: t("meta.description") || "", // Assuming t is available in this scope
+            address: {
               "@type": "PostalAddress",
-              "addressLocality": "Casablanca",
-              "addressCountry": "MA"
+              addressLocality: "Casablanca",
+              addressCountry: "MA",
             },
-            "telephone": [
-              "${import.meta.env.VITE_SUPPORT_NUMBER_1}",
-              "${import.meta.env.VITE_SUPPORT_NUMBER_2}",
+            telephone: [
+              import.meta.env.VITE_SUPPORT_NUMBER_1 || "", // Fallback to empty string if undefined
+              import.meta.env.VITE_SUPPORT_NUMBER_2 || "",
             ],
-            "priceRange": "MAD"
-          }
-        `}
+            priceRange: "MAD",
+          })}
         </script>
       </Helmet>
       <TopNotification />
