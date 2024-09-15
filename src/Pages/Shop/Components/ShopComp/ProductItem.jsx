@@ -211,7 +211,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           }`}
         >
           <p className="text-gray-700 font-semibold">
-            {product.sale.value ?  product.price-product.sale.value : product.price  } {t("cartPage.unit")}
+            {product.sale.value ?  product.price-product.sale.value : product.price  }{t("cartPage.unit")}
           </p>
           {product.sale && (
             <del className="text-gray-600 font-semibold text-xs">
