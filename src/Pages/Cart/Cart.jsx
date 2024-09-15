@@ -23,7 +23,7 @@ const Cart = () => {
         <meta name="description" content={t("cartPage.meta_description")} />
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}cart`}
+          href="https://www.weargoat.store/cart"
         />
         <meta
           property="og:title"
@@ -39,7 +39,7 @@ const Cart = () => {
         />
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}cart`}
+          content="https://www.weargoat.store/cart"
         />
         <meta property="og:type" content="website" />
       </Helmet>

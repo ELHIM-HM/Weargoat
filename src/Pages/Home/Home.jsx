@@ -34,18 +34,18 @@ const Home = () => {
         {/* Hreflang for Multilingual SEO */}
         <link
           rel="alternate"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}ar`}
+          href="https://www.weargoat.store/er"
+          hreflang="en"
+        />
+        <link
+          rel="alternate"
+          href="https://www.weargoat.store/ar"
           hreflang="ar"
         />
         <link
           rel="alternate"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}fr`}
+          href="https://www.weargoat.store/fr"
           hreflang="fr"
-        />
-        <link
-          rel="alternate"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}er`}
-          hreflang="en"
         />
 
         {/* Open Graph / Facebook */}

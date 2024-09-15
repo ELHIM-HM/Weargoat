@@ -23,7 +23,7 @@ const Collections = () => {
         <meta name="keywords" content={t("collectionsPage.keywords")} />
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}collections`}
+          href="https://www.weargoat.store/collections"
         />
 
         <meta property="og:title" content={t("collectionsPage.ogTitle")} />
@@ -38,7 +38,7 @@ const Collections = () => {
 
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}collections`}
+          content="https://www.weargoat.store/collections"
         />
         <meta property="og:type" content="website" />
       </Helmet>

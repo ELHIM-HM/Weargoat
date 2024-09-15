@@ -21,7 +21,7 @@ const WishList = () => {
         <meta name="description" content={t("wishPage.metaDescription")} />
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}wish`}
+          href={`https://www.weargoat.store/wish`}
         />
         <meta property="og:title" content={t("wishPage.ogTitle")} />
         <meta property="og:description" content={t("wishPage.ogDescription")} />
@@ -31,7 +31,7 @@ const WishList = () => {
         />
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}wish`}
+          content={`https://www.weargoat.store/wish`}
         />
         <meta property="og:type" content="website" />
       </Helmet>

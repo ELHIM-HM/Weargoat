@@ -43,7 +43,7 @@ const Shop = ({onLoaded}) => {
           property="og:image"
           content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
-        <link rel="canonical" href={import.meta.env.VITE_DOMAIN_NAME} />
+        <link rel="canonical" href="https://www.weargoat.store/" />
 
       </Helmet>
       <TopNotification />

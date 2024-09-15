@@ -22,7 +22,7 @@ const Cart = () => {
           name="description"
           content={t("shippingPage.shippingDescription")}
         />
-        <link rel="canonical" href={`${import.meta.env.VITE_DOMAIN_NAME}shipping`}/>
+        <link rel="canonical" href={`https://www.weargoat.store/shipping`}/>
 
 
         <meta property="og:title" content={t("shippingPage.ogTitle")} />
@@ -34,7 +34,7 @@ const Cart = () => {
           property="og:image"
           content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
-        <meta property="og:url" content={`${import.meta.env.VITE_DOMAIN_NAME}shipping`}/>
+        <meta property="og:url" content={`https://www.weargoat.store/shipping`}/>
         <meta property="og:type" content="website" />
       </Helmet>
 

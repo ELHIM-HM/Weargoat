@@ -81,7 +81,7 @@ const Product = () => {
         <meta property="og:image" content={product?.images.black.front} />
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
+          content={`https://www.weargoat.store/product/${slug}`}
         />
         <meta property="og:type" content="product" />
 
@@ -93,7 +93,7 @@ const Product = () => {
 
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}product/${slug}`}
+          href={`https://www.weargoat.store/product/${slug}`}
         />
 
         {/* Facebook and Instagram Meta Tags */}
@@ -116,7 +116,7 @@ const Product = () => {
               "sku": "${product?.sku}",
               "offers": {
                 "@type": "Offer",
-                "url": ${import.meta.env.VITE_DOMAIN_NAME}product/${slug},
+                "url": "https://www.weargoat.store/product/"+slug,
                 "priceCurrency": "MAD",
                 "price": "${product?.price}",
                 "itemCondition": "https://schema.org/NewCondition",

@@ -26,7 +26,7 @@ const AboutUs = () => {
 
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}aboutUs`}
+          href="https://www.weargoat.store/aboutUs"
         />
 
 
@@ -38,7 +38,7 @@ const AboutUs = () => {
         />
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}aboutUs`}
+          content="https://www.weargoat.store/aboutUs"
         />
         <meta property="og:type" content="website" />
         <meta

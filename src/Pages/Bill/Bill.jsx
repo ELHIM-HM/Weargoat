@@ -22,13 +22,13 @@ const Bill = () => {
         <meta name="keywords" content={t("billPage.keywords")} />
         <link
           rel="canonical"
-          href={`${import.meta.env.VITE_DOMAIN_NAME}bill`}
+          href="https://www.weargoat.store/bill"
         />
         <meta property="og:title" content={t("billPage.ogTitle")} />
         <meta property="og:description" content={t("billPage.ogDescription")} />
         <meta
           property="og:url"
-          content={`${import.meta.env.VITE_DOMAIN_NAME}bill`}
+          content="https://www.weargoat.store/bill"
         />
         <meta property="og:type" content="page" />
         <meta
