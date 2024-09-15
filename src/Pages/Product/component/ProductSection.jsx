@@ -9,7 +9,7 @@ import { addToWish, removeFromWish } from "../../../Admin/api/wishs/wishSlice";
 import { addToCart } from "../../../Admin/api/cart/cartSlice";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
 
-const ProductSection = ({ product  , displayProductDescription}) => {
+const ProductSection = ({ product, displayProductDescription }) => {
   const { t, i18n } = useTranslation();
   const [selectedColor, setSelectedColor] = useState("Black");
   const [fit, setFit] = useState("normal");
@@ -73,8 +73,6 @@ const ProductSection = ({ product  , displayProductDescription}) => {
   const isInCart = (id) => {
     return cartList.some((item) => item.product === id);
   };
-
-  
 
   return (
     <>
@@ -145,11 +143,16 @@ const ProductSection = ({ product  , displayProductDescription}) => {
               aria-labelledby="product-price"
             >
               <span id="product-price" className="text-[28px]">
-                {product.price}
+                {product.sale.value
+                  ? product.price - product.sale.value
+                  : product.price}
               </span>
-              <span className="text-[18px] pt-2">
-                {t("productPage.currency")}
-              </span>
+              <span className="text-[18px] pt-2">{t("cartPage.unit")}</span>
+              {product.sale && (
+                <del className="text-gray-600 font-semibold text-xl mt-2 ml-2">
+                  {product.price || 1} {t("cartPage.unit")}
+                </del>
+              )}
               {/* <span className="text-[21px] text-[#808080]">200$ old</span> */}
             </div>
 
