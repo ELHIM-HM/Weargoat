@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.weargoat.store/</loc>
+    <lastmod>2024-09-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/" />
+  </url>
+  <url>
+    <loc>https://www.weargoat.store/shop</loc>
+    <lastmod>2024-09-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/shop" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/shop" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/shop" />
+  </url>
+  <url>
+    <loc>https://www.weargoat.store/collections</loc>
+    <lastmod>2024-09-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/collections" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/collections" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/collections" />
+  </url>
+  <url>
+    <loc>https://www.weargoat.store/product</loc>
+    <lastmod>2024-09-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/product" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/product" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/product" />
+  </url>
+  <url>
+    <loc>https://www.weargoat.store/aboutUs</loc>
+    <lastmod>2024-09-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/aboutUs" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/aboutUs" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/aboutUs" />
+  </url>
+</urlset>

@@ -1,0 +1,12 @@
+# Allow all robots full access
+User-agent: *
+Allow: /
+
+# Disallow access to specific directories
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /shipping/
+Disallow: /bill/
+
+# Sitemap location
+Sitemap: https://weargoat.store/sitemap.xml
