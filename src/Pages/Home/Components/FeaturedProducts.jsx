@@ -22,7 +22,7 @@ const FeaturedProducts = () => {
 
   const selection = JSON.stringify([
     { type: "trend", count: 3 },
-    { type: "sale", count: 2 },
+    { type: "sale", count: 4 },
     { type: "discount", count: 2 },
     { type: "new", count: 3 },
   ]);
