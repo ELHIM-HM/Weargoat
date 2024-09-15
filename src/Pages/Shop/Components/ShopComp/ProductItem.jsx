@@ -60,7 +60,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       };
 
       // Initialize countdown
-      setCountdown(calculateRemainingTime(40 * 60 * 60)); // 40 hours in seconds
+      setCountdown(calculateRemainingTime(74 * 60 * 60)); // 40 hours in seconds
 
       // Update countdown every second
       const timer = setInterval(updateCountdown, 1000);
