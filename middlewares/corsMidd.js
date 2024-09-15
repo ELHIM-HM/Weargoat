@@ -1,7 +1,7 @@
 const corsMidd = (req, res, next) => {
   const allowedOrigins = [
     "http://localhost:5173",
-    "https://www.weargoat.store/",
+    "https://www.weargoat.store",
   ];
 
   const origin = req.headers.origin;
@@ -16,6 +16,10 @@ const corsMidd = (req, res, next) => {
   // Check if the origin is allowed
   if (allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+  } else {
+    // If origin is not allowed, return an error
+    return res.status(403).json({ message: "CORS policy: This origin is not allowed." });
   }
 
   res.setHeader(
@@ -23,7 +27,6 @@ const corsMidd = (req, res, next) => {
     "GET, POST, PUT, PATCH , DELETE, OPTIONS"
   );
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  res.setHeader("Access-Control-Allow-Credentials", "true");
 
   // If it's a preflight request, respond with 200 and end the request
   if (req.method === "OPTIONS") {
