@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  useGetCategorys,
-  useGetCollections,
-} from "../../../api/products/useGetProducts";
+
 import { useTranslation } from "react-i18next";
 
 import Spinner from "../../GeneralComponents/Spinner";
@@ -15,7 +12,7 @@ import { useGetAllCategorysQuery } from "../../../Admin/api/categorysApiSlice";
 import { useGetAllCollectionsQuery } from "../../../Admin/api/collectionsApiSlice";
 
 const CollectionCard = ({ collection, type, dispatch }) => {
-  const { t ,i18n} = useTranslation();
+  const { t, i18n } = useTranslation();
   const { handleScroll } = usePageNavigation();
   const getItemLangue = (item, view) => {
     if (!item) return ""; // handle case when item is undefined
@@ -51,13 +48,19 @@ const CollectionCard = ({ collection, type, dispatch }) => {
                 const categoryName =
                   type === "category" ? collection.name : null;
                 const collectionName =
-                  type === "collection" ? collection.name : null;
+                  type === "collection" ? collection : null;
                 if (categoryName) {
                   dispatch(setCategory(categoryName));
                 }
 
                 if (collectionName) {
-                  dispatch(setCollections(collectionName));
+                  dispatch(
+                    setCollections({
+                      ar: collectionName.collectionAr,
+                      fr: collectionName.collectionFr,
+                      en: collectionName.collectionEn,
+                    })
+                  );
                 }
 
                 await handleScroll("/shop", "shop-display", () =>
@@ -88,8 +91,6 @@ const CollectionsShow = () => {
   const { data: categorys, isLoading: isLoadingCat } =
     useGetAllCollectionsQuery({ page: 1, limit: 20 });
 
-  
-
   return (
     <>
       <main className="text-center mt-[50px] py-6  sm:container w-[95%] mx-auto ">
@@ -100,7 +101,6 @@ const CollectionsShow = () => {
           className="grid  grid-cols-1 md:grid-cols-2 gap-y-16 lg:grid-cols-3 gap-6 text-white"
           role="list"
         >
-          
           {isLoadingCat ? (
             <Spinner aria-label="Loading categories" />
           ) : (

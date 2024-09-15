@@ -7,7 +7,7 @@
   "wishlist": "Liste de souhaits",
   "cart": "Panier",
   "topNotification": {
-    "support": "Soutien",    
+    "support": "Soutien",
     "language": "Fr",
     "premiumQuality": "Impression de haute qualité",
     "selectLanguage": "Choisir la langue"
@@ -52,12 +52,12 @@
       "buttonText": "Achetez maintenant"
     },
     "caps": {
-      "title": "Casquettes",
-      "subtitle": "Classique à contemporain",
+      "title": "Animes",
+      "subtitle": "",
       "buttonText": "Achetez maintenant"
     },
     "animeTshirts": {
-      "title": "T-shirts d'Anime",
+      "title": "T-shirts de Voitures",
       "subtitle": "Stylé et confortable",
       "buttonText": "Achetez maintenant"
     }
@@ -337,7 +337,7 @@
     "keywords": "facture de commande, devis, vêtements personnalisés, impression à la demande, paiement à la livraison, WearGoat",
     "ogTitle": "Facture de commande | WearGoat - Vêtements personnalisés et services d'impression à la demande",
     "ogDescription": "Consultez votre facture de commande sur WearGoat. Trouvez les détails de votre commande, y compris les articles, le montant total et les informations de facturation.",
-    "marhba":"Marhba ",
+    "marhba": "Marhba ",
     "orderNumber": "Numéro de commande :",
     "date": "Date :",
     "total": "Total :",

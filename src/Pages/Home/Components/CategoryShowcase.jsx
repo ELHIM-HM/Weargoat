@@ -57,7 +57,7 @@ const CategoryShowcase = () => {
       subtitle: t("categories.caps.subtitle"),
       buttonText: t("categories.caps.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725380688/capCategoryImg_khmfyn.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726418648/WhatsApp_Image_2024-09-15_at_17.34.55_814477b0_lwun5b.avif",
       className: "col-span-1 row-span-1 md:col-span-1 md:row-span-2",
     },
     {

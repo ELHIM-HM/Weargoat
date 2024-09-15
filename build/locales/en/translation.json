@@ -7,7 +7,7 @@
   "wishlist": "Wishlist",
   "cart": "Cart",
   "topNotification": {
-    "support": "Support",    
+    "support": "Support",
     "language": "En",
     "premiumQuality": "Premium Quality Printing",
     "selectLanguage": "Select Language"
@@ -52,12 +52,12 @@
       "buttonText": "Shop Now"
     },
     "caps": {
-      "title": "Caps",
-      "subtitle": "Classic to contemporary",
+      "title": "Animes",
+      "subtitle": "",
       "buttonText": "Shop Now"
     },
     "animeTshirts": {
-      "title": "Anime T-shirts",
+      "title": "Cars T-shirts",
       "subtitle": "Stylish and comfortable",
       "buttonText": "Shop Now"
     }
@@ -332,7 +332,7 @@
     "keywords": "order bill, invoice, custom apparel, print-on-demand, cash on delivery, WearGoat",
     "ogTitle": "Order Bill | WearGoat - Custom Apparel & Print-on-Demand Services",
     "ogDescription": "View your order bill on WearGoat. Find details about your order, including items, total amount, and billing information.",
-    "marhba":"Marhba ",
+    "marhba": "Marhba ",
     "orderNumber": "Order number:",
     "date": "Date:",
     "total": "Total:",
