@@ -14,10 +14,10 @@ const Collections = () => {
       <Helmet>
         <title>{t("collectionsPage.title")}</title>
         <link
-          rel="icon"
-          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726499999/logo_howwej.ico"
-          type="image/x-icon"
-        />
+  rel="icon"
+  href="%PUBLIC_URL%/logo.ico"
+  type="image/x-icon"
+/>
         <link
           rel="icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
