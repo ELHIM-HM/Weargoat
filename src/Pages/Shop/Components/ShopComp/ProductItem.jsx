@@ -63,7 +63,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       const now = new Date();
 
       // Total offer period in seconds (75 hours)
-      const totalOfferSeconds = 75 * 60 * 60;
+      const totalOfferSeconds = 91 * 60 * 60;
 
       // Calculate the time elapsed in milliseconds
       const elapsedMs = now - updatedDateObj;
