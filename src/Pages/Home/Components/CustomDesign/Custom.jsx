@@ -124,10 +124,10 @@ const Custom = () => {
 
   const baseCapital = 100;
   const [prices, setPrices] = useState({
-    front: 40, // Base price for front view
-    back: 40, // Base price for back view
-    leftSleeve: 30, // Base price for left sleeve
-    rightSleeve: 30, // Base price for right sleeve
+    front: 25, // Base price for front view
+    back: 25, // Base price for back view
+    leftSleeve: 10, // Base price for left sleeve
+    rightSleeve: 10, // Base price for right sleeve
   });
 
   const [totalPrice, setTotalPrice] = useState(baseCapital); // Total price state
