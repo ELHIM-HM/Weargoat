@@ -25,6 +25,7 @@ const AboutUs = () => {
         <meta name="keywords" content={t("aboutPage.keywords")} />
 
         <link rel="canonical" href="https://www.weargoat.store/aboutUs" />
+        <link rel="shortcut icon" href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif" type="image/avif" />
 
         {/* Open Graph / Meta */}
         <meta property="og:title" content={t("aboutPage.ogTitle")} />

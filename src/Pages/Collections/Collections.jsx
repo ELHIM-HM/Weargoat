@@ -19,6 +19,8 @@ const Collections = () => {
           type="image/avif"
         />
 
+<link rel="shortcut icon" href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif" type="image/avif" />
+
         <meta name="description" content={t("collectionsPage.description")} />
         <meta name="keywords" content={t("collectionsPage.keywords")} />
         <link
