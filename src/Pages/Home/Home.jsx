@@ -22,29 +22,29 @@ const Home = () => {
     <>
       <Helmet>
         <title>{t("meta.title")}</title>
-        <link
+        {/* <link
           rel="icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
           type="image/avif"
-        />
+        /> */}
 
         <link
           rel="icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
-          type="image/png"
+          type="image"
         />
 
-        <link
+        {/* <link
           rel="shortcut icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
           type="image/png"
-        />
+        /> */}
 
-        <link
+        {/* <link
           rel="shortcut icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
           type="image/avif"
-        />
+        /> */}
         <meta name="description" content={t("meta.description")} />
         <meta name="keywords" content={t("meta.keywords")} />
         <link rel="canonical" href={import.meta.env.VITE_DOMAIN_NAME} />
