@@ -25,7 +25,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       black: product.images.black.front,
       white: product.images.white.front,
       title: product.title,
-      price: product.price,
+      price: product.price - product.sale.value,
       color: "black",
       size: "L",
       fit: "normal",
@@ -211,18 +211,19 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           }`}
         >
           <p className="text-gray-700 font-semibold">
-            {product.sale.value ?  product.price-product.sale.value : product.price  }{t("cartPage.unit")}
+            {product.sale.value
+              ? product.price - product.sale.value
+              : product.price}
+            {t("cartPage.unit")}
           </p>
           {product.sale && (
             <del className="text-gray-600 font-semibold text-xs">
-              {(product.price || 1)}{" "}
-              {t("cartPage.unit")}
+              {product.price || 1} {t("cartPage.unit")}
             </del>
           )}
           {product.discount && (
             <del className="text-gray-600 font-semibold text-xs">
-              {(product.price - product.discount.value || 1)}{" "}
-              {t("cartPage.unit")}
+              {product.price - product.discount.value || 1} {t("cartPage.unit")}
             </del>
           )}
         </div>
