@@ -59,8 +59,24 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
         });
       };
 
-      // Initialize countdown
-      setCountdown(calculateRemainingTime(74 * 60 * 60)); // 40 hours in seconds
+      const updatedDateObj = new Date(product.updatedAt);
+      const now = new Date();
+
+      // Total offer period in seconds (75 hours)
+      const totalOfferSeconds = 75 * 60 * 60;
+
+      // Calculate the time elapsed in milliseconds
+      const elapsedMs = now - updatedDateObj;
+
+      // Convert elapsed time to seconds
+      const elapsedSeconds = Math.floor(elapsedMs / 1000);
+
+      // Calculate the remaining time in seconds
+      const remainingSeconds = Math.max(0, totalOfferSeconds - elapsedSeconds); // Ensuring it doesn't go negative
+
+      console.log(`Remaining time in seconds: ${remainingSeconds}`);
+
+      setCountdown(calculateRemainingTime(remainingSeconds)); // 40 hours in seconds
 
       // Update countdown every second
       const timer = setInterval(updateCountdown, 1000);
