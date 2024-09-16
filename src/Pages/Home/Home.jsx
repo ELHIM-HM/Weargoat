@@ -28,7 +28,11 @@ const Home = () => {
           type="image/avif"
         />
 
-<link rel="shortcut icon" href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif" type="image/avif" />
+        <link
+          rel="shortcut icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
         <meta name="description" content={t("meta.description")} />
         <meta name="keywords" content={t("meta.keywords")} />
         <link rel="canonical" href={import.meta.env.VITE_DOMAIN_NAME} />
@@ -109,9 +113,8 @@ const Home = () => {
       <LazyLoad height={300} offset={200} once>
         <OurService />
       </LazyLoad>
-     
-        <Footer />
-     
+
+      <Footer />
     </>
   );
 };
