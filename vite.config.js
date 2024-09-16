@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { createHtmlPlugin } from "vite-plugin-html";
 
 export default defineConfig({
-  publicDir: "build",
+  // publicDir: "public",
   plugins: [
     react(),
     createHtmlPlugin({

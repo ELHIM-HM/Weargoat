@@ -85,11 +85,19 @@ const Product = () => {
 
         <link
           rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726499999/logo_howwej.ico"
+          type="image/x-icon"
+        />
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
+          type="image/png"
+        />
+        <link
+          rel="icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
           type="image/avif"
         />
-
-<link rel="shortcut icon" href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif" type="image/avif" />
 
         <link
           rel="canonical"
@@ -168,9 +176,7 @@ const Product = () => {
         <RelatedCategory category={product?.category} id={product?._id} />
       </LazyLoad>
 
-      
-        <Footer />
-      
+      <Footer />
     </>
   );
 };
