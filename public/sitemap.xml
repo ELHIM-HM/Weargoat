@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+
+  <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
@@ -10,15 +11,19 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/" />
   </url>
+  <!-- Repeat for other pages, with dynamic content if necessary -->
   <url>
     <loc>https://www.weargoat.store/shop</loc>
     <lastmod>2024-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <priority>1</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/shop" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/shop" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/shop" />
   </url>
+  <!-- Add dynamically generated pages if applicable -->
+
+
   <url>
     <loc>https://www.weargoat.store/collections</loc>
     <lastmod>2024-09-15</lastmod>
@@ -32,7 +37,7 @@
     <loc>https://www.weargoat.store/product</loc>
     <lastmod>2024-09-15</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>1</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/product" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/product" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/product" />
