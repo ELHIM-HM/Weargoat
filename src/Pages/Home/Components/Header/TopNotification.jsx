@@ -1,34 +1,25 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
 const TopNotification = () => {
-  const { t, i18n } = useTranslation(); // Hook to get translation
+  const { t, i18n } = useTranslation();
+  const [showPromo, setShowPromo] = useState(false);
+
+  // Toggle between normal and promo text every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowPromo((prev) => !prev);
+    }, 3000); // Switch text every 5 seconds
+    return () => clearInterval(interval);
+  }, []);
 
   const changeLanguage = (lang) => {
-    i18n.changeLanguage(lang); // Change language dynamically
+    i18n.changeLanguage(lang);
     document.body.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   };
-
-  const scrollToFooter = () => {
-    const footerElement = document.getElementById("footer");
-    if (footerElement) {
-      footerElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  // Detect if the device is iPhone
-  let isIphone = /iPhone/i.test(navigator.userAgent);
-  useEffect(() => {
-    if (isIphone) {
-      const langElement = document.getElementById("lang");
-      if (langElement) {
-        langElement.style.display = "none"; // Hide the element on iPhone
-      }
-    }
-  }, [isIphone]);
 
   return (
     <header
@@ -41,13 +32,30 @@ const TopNotification = () => {
         className="flex cursor-pointer flex-row items-center gap-2"
         aria-label={t("topNotification.support")}
         title={t("topNotification.support")}
-        onClick={scrollToFooter}
+        onClick={() => {
+          document
+            .getElementById("footer")
+            .scrollIntoView({ behavior: "smooth" });
+        }}
       >
         <FontAwesomeIcon icon={faEnvelope} size="md" aria-hidden="true" />
         <p className="hidden sm:block">{t("topNotification.support")}</p>
       </Link>
-      <div className="w-max" aria-label={t("topNotification.premiumQuality")}>
-        {t("topNotification.premiumQuality")}
+
+      {/* Animating Text Section */}
+      <div
+        className={`w-max transition-all duration-700 ${
+          showPromo ? "text-red-500" : "text-black"
+        }`}
+        aria-label={
+          showPromo
+            ? t("topNotification.saleText")
+            : t("topNotification.premiumQuality")
+        }
+      >
+        {showPromo
+          ? t("topNotification.saleText")
+          : t("topNotification.premiumQuality")}
       </div>
 
       <div>
