@@ -99,12 +99,11 @@ const Footer = () => {
             <div>
               <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_1}`}>
                 {import.meta.env.VITE_SUPPORT_NUMBER_1}
-              </a>{" "}
-              /{" "}
+              </a>
+              /
               <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_2}`}>
                 {import.meta.env.VITE_SUPPORT_NUMBER_2}
-              </a>{" "}
-              /{" "}
+              </a>
             </div>
           </p>
           <p className="text-lg">
