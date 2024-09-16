@@ -51,8 +51,8 @@ const TopNotification = () => {
 
       {/* Animating Text Section */}
       <div
-        className={`w-max transition-all duration-300 ${
-          showPromo ? "text-red-500 font-semibold animate-zoomInOut" : "text-black"
+        className={`w-max transition-all duration-300  ${
+          showPromo ? `text-red-500 font-semibold animate-zoomInOut ${i18n.language === 'fr' ? 'text-[11px] sm:text-base' : 'text-[12px] sm:text-base'}` : "text-black"
         }`}
         aria-label={
           showPromo
