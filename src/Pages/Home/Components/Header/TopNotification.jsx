@@ -8,12 +8,19 @@ const TopNotification = () => {
   const { t, i18n } = useTranslation();
   const [showPromo, setShowPromo] = useState(false);
 
-  // Toggle between normal and promo text every 5 seconds
   useEffect(() => {
-    const interval = setInterval(() => {
-      setShowPromo((prev) => !prev);
-    }, 3000); // Switch text every 5 seconds
-    return () => clearInterval(interval);
+    const promoInterval = setInterval(() => {
+      setShowPromo(true); // Show promo text
+    }, 2000); // Show normal text for 2 seconds
+
+    const normalInterval = setInterval(() => {
+      setShowPromo(false); // Show normal text
+    }, 6000); // Total interval is 8 seconds (6 seconds promo + 2 seconds normal)
+
+    return () => {
+      clearInterval(promoInterval);
+      clearInterval(normalInterval);
+    };
   }, []);
 
   const changeLanguage = (lang) => {
@@ -45,7 +52,7 @@ const TopNotification = () => {
       {/* Animating Text Section */}
       <div
         className={`w-max transition-all duration-700 ${
-          showPromo ? "text-red-500" : "text-black"
+          showPromo ? "text-red-500 font-semibold animate-zoomInOut" : "text-black"
         }`}
         aria-label={
           showPromo

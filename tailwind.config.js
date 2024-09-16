@@ -17,6 +17,11 @@ export default {
         xs: "300px",
       },
       keyframes: {
+        zoomInOut: {
+          "0%": { transform: "scale(1)", opacity: "1" },
+          "50%": { transform: "scale(1.05)", opacity: "0.8" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
         spin: {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
@@ -53,6 +58,7 @@ export default {
       slide: "slide 5s infinite",
       "custom-spin": "spin 1s linear infinite",
       pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+      zoomInOut: "zoomInOut 1s ease-in-out infinite",
     },
   },
   plugins: [require("tailwind-scrollbar")({ nocompatible: true })],
