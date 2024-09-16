@@ -31,7 +31,7 @@ const TopNotification = () => {
   return (
     <header
       id="topNotification"
-      className="mx-5 py-2 md:py-0 flex items-center justify-between px-2"
+      className="mx-1 sm:mx-5 py-2 md:py-0 flex items-center justify-between px-2"
       aria-label={t("topNotification.support")}
     >
       <Link
@@ -51,8 +51,8 @@ const TopNotification = () => {
 
       {/* Animating Text Section */}
       <div
-        className={`w-max transition-all duration-700 ${
-          showPromo ? "text-red-500 font-semibold animate-zoomInOut" : "text-black"
+        className={`w-max transition-all duration-300 ${
+          showPromo ? "text-red-500 font-semibold animate-zoomInOut text-[11px] md:text-base" : "text-black"
         }`}
         aria-label={
           showPromo
