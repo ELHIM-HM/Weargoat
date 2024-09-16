@@ -109,7 +109,7 @@ const Footer = () => {
           </p>
           <p className="text-lg">
             <strong>{t("footer.email")}</strong>{" "}
-            <a href="mailto:Weargoat1@gmail.com">weargoat1@gmail.com</a>
+            <a href="mailto:support@weargoat.store">support@weargoat.store</a>
           </p>
         </address>
         <div className="flex flex-row gap-6 w-fit mx-auto">
