@@ -29,10 +29,10 @@ const SideBar = React.lazy(() => import("./Admin/SideBar"));
 const Dashboard = React.lazy(() => import("./Admin/Dashboard/Dashboard"));
 const Orders = React.lazy(() => import("./Admin/Orders/Orders"));
 const Products = React.lazy(() => import("./Admin/Products/Products"));
+import ProtectedRoute from "./Admin/ProtectedRoute";
 
 const Visitors = React.lazy(() => import("./Admin/Visitors/Visitors"));
 const NotFoundPage = React.lazy(() => import("./Pages/NotFoundPage"));
-
 
 import ScrollToTop from "./Hooks/useScrollToTop";
 import { setCartLength, setUserId } from "./Admin/api/cart/cartSlice";
@@ -191,9 +191,9 @@ const App = () => {
         <Route
           path="/admin/*"
           element={
-            // <ProtectedRoute>
-            <SideBar />
-            // </ProtectedRoute>
+            <ProtectedRoute>
+              <SideBar />
+            </ProtectedRoute>
           }
         >
           <Route
