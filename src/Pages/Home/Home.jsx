@@ -29,6 +29,18 @@ const Home = () => {
         />
 
         <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
+          type="image/png"
+        />
+
+        <link
+          rel="shortcut icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726489251/logo_af6qy0.png"
+          type="image/png"
+        />
+
+        <link
           rel="shortcut icon"
           href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
           type="image/avif"
