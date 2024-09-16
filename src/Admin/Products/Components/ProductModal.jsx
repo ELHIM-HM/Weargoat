@@ -108,6 +108,8 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
         formData.append(key, addedData[key]);
       }
 
+      console.log('update made to product : ',addedData)
+
       try {
         await updateProduct({ id: itemToEdit._id, formData }).unwrap();
       } catch (err) {

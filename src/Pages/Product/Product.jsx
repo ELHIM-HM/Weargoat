@@ -166,9 +166,9 @@ const Product = () => {
         <RelatedCategory category={product?.category} id={product?._id} />
       </LazyLoad>
 
-      <LazyLoad height={300} offset={200} once>
+      
         <Footer />
-      </LazyLoad>
+      
     </>
   );
 };

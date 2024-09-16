@@ -56,7 +56,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
       black: product.images.black.front,
       white: product.images.white.front,
       title: product.title,
-      price: product.price,
+      price: product.price - product.sale?.value,
       color: selectedColor.toLowerCase(),
       size: selectedSize,
       fit: fit.toLowerCase(),
@@ -143,8 +143,8 @@ const ProductSection = ({ product, displayProductDescription }) => {
               aria-labelledby="product-price"
             >
               <span id="product-price" className="text-[28px]">
-                {product.sale.value
-                  ? product.price - product.sale.value
+                {product.sale?.value
+                  ? product.price - product.sale?.value
                   : product.price}
               </span>
               <span className="text-[18px] pt-2">{t("cartPage.unit")}</span>

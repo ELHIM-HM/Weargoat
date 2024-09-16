@@ -129,9 +129,9 @@ const ProductTable = ({
                   />
                 }{" "}
                 {prd.type === "discount"
-                  ? ":" + prd.discount.value
+                  ? ":" + prd.discount?.value
                   : "" || prd.type === "sale"
-                  ? ":" + prd.sale.value
+                  ? ":" + prd.sale?.value
                   : "" || ""}
               </td>
               <td className="px-2 md:px-1 py-1 text-sm">

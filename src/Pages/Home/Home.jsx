@@ -107,9 +107,9 @@ const Home = () => {
       <LazyLoad height={300} offset={200} once>
         <OurService />
       </LazyLoad>
-      <LazyLoad height={300} offset={200} once>
+     
         <Footer />
-      </LazyLoad>
+     
     </>
   );
 };

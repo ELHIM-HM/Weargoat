@@ -54,14 +54,9 @@ const Shop = ({onLoaded}) => {
         <ShopDisplay />
       </Element>
 
-      <LazyLoad
-        height={200}
-        offset={100}
-        once
-        placeholder={<div style={{ height: 200 }}></div>}
-      >
+     
         <Footer />
-      </LazyLoad>
+      
     </>
   );
 };
