@@ -158,8 +158,8 @@ function Products() {
           viewData={pages}
         />
 
-        <div className="mt-16">
-          {/* fullName */}
+        {/* <div className="mt-16">
+        
           <div className="mb-4">
             <label className="block font-medium mb-2">fullName</label>
             <input
@@ -170,7 +170,7 @@ function Products() {
               className={`w-full p-2 border`}
             />
           </div>
-          {/* email */}
+        
           <div className="mb-4">
             <label className="block font-medium mb-2">Email</label>
             <input
@@ -181,7 +181,7 @@ function Products() {
               className={`w-full p-2 border`}
             />
           </div>
-          {/* password */}
+         
           <div className="mb-4">
             <label className="block font-medium mb-2">Password</label>
             <input
@@ -201,7 +201,9 @@ function Products() {
               Create
             </button>
           </div>
-        </div>
+        </div> */}
+
+
       </div>
     </>
   );
