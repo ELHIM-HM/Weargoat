@@ -9,8 +9,7 @@ import { useTranslation } from "react-i18next";
 import { Element } from "react-scroll";
 import LazyLoad from "react-lazyload";
 
-
-const Shop = ({onLoaded}) => {
+const Shop = ({ onLoaded }) => {
   const { t } = useTranslation();
 
   const handleRouteChange = () => {
@@ -20,7 +19,7 @@ const Shop = ({onLoaded}) => {
   useEffect(() => {
     // The component has finished rendering, so call the onLoaded function
     if (onLoaded) {
-      onLoaded();  // Unblock the navigation when loading is done
+      onLoaded(); // Unblock the navigation when loading is done
     }
   }, [onLoaded]);
 
@@ -28,25 +27,38 @@ const Shop = ({onLoaded}) => {
     <>
       <Helmet>
         <title>{t("meta.shopPageTitle")}</title>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-    <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#ffffff" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/apple-touch-icon.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/favicon-32x32.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="/favicon-16x16.png"
+        />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="theme-color" content="#ffffff" />
         <meta name="description" content={t("meta.shopPageDescription")} />
         <meta name="keywords" content={t("meta.shopPageKeywords")} />
         <meta property="og:title" content={t("meta.shopOgTitle")} />
         <meta property="og:description" content={t("meta.shopOgDescription")} />
         <meta property="og:url" content="https://www.weargoat.store/shop" />
         <meta property="og:type" content="website" />
-         <meta
+        <meta
           property="og:image"
           content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
-        <link rel="canonical" href="https://www.weargoat.store/" />
-
+        <link rel="canonical" href="https://www.weargoat.store/shop" />
       </Helmet>
       <TopNotification />
       <HeaderNav />
@@ -56,9 +68,7 @@ const Shop = ({onLoaded}) => {
         <ShopDisplay />
       </Element>
 
-     
-        <Footer />
-      
+      <Footer />
     </>
   );
 };
