@@ -41,19 +41,19 @@ exports.registration = async (req, res) => {
     return res.status(400).json({ errors: errors.array() });
   }
 
-  if (!req.file) {
-    return res.status(400).json({ errors: "admin image is required" });
-  }
+  // if (!req.file) {
+  //   return res.status(400).json({ errors: "admin image is required" });
+  // }
 
   const hashedPassword = await bcrypt.hash(password, 15);
 
-  const imageUrl = await uploadImage(req.file.buffer);
+  // const imageUrl = await uploadImage(req.file.buffer);
 
   const newAdmin = new Admin({
     fullName,
     email,
     password: hashedPassword,
-    image: imageUrl,
+    // image: imageUrl,
   });
 
   await newAdmin.save();
