@@ -35,8 +35,6 @@ const CartShow = () => {
   const { preLoadedPages } = useSelector((state) => state.loading);
   const { handleNavigation } = usePageNavigation();
 
-  
-
   const { data, isLoading } = useGetCartListQuery(userId, {
     skip: cartList.length === cartLength,
   });
@@ -365,6 +363,16 @@ const CartShow = () => {
                           ) : (
                             ""
                           )}
+
+                          {design.designs.front ? (
+                            <img
+                              src={design.designs.front.image}
+                              alt={`Custom design left sleeve preview`}
+                              className=" object-cover object-center rounded-md"
+                            />
+                          ) : (
+                            ""
+                          )}
                         </div>
                       </div>
                       <label htmlFor={`size-select-`} className="sr-only">
@@ -509,16 +517,3 @@ const CartShow = () => {
 };
 
 export default CartShow;
-
-
-// {design.designs.front ? (
-//   <img
-//     src={
-//       design.designs.front.image
-//     }
-//     alt={`Custom design left sleeve preview`}
-//     className="w-[200px] md:w-[80px] h-[60px] object-cover object-center rounded-md"
-//   />
-// ) : (
-//   ""
-// )}
