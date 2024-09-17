@@ -1,16 +1,31 @@
 import React from "react";
 
 const TypeSelector = ({ newProduct, setNewProduct, newErrors, itemToEdit }) => {
-
-  
   const handleTypeChange = (e) => {
     setNewProduct({ ...newProduct, type: e.target.value });
   };
   const handleSaleValue = (e) => {
-    setNewProduct({ ...newProduct, saleValue: e.target.value });
+    setNewProduct({
+      ...newProduct,
+      saleValue: e.target.value,
+      type: itemToEdit ? itemToEdit.type : "",
+      saleDay: itemToEdit ? itemToEdit.day : "",
+    });
+  };
+  const handleSaleDay = (e) => {
+    setNewProduct({
+      ...newProduct,
+      saleDay: e.target.value,
+      saleValue: itemToEdit ? itemToEdit.sale?.value : "",
+      type: itemToEdit ? itemToEdit.type : "",
+    });
   };
   const handleDiscountValue = (e) => {
-    setNewProduct({ ...newProduct, discountValue: e.target.value });
+    setNewProduct({
+      ...newProduct,
+      discountValue: e.target.value,
+      type: itemToEdit ? itemToEdit.type : "",
+    });
   };
 
   return (
@@ -64,7 +79,8 @@ const TypeSelector = ({ newProduct, setNewProduct, newErrors, itemToEdit }) => {
               newErrors.saleValue ? "border-red-500" : "border-gray-300"
             } outline-none`}
             value={
-              newProduct.saleValue || (itemToEdit ? itemToEdit?.sale?.value : "")
+              newProduct.saleValue ||
+              (itemToEdit ? itemToEdit?.sale?.value : "")
             }
             name="saleValue"
             onChange={handleSaleValue}
@@ -72,6 +88,24 @@ const TypeSelector = ({ newProduct, setNewProduct, newErrors, itemToEdit }) => {
           />
           {newErrors.saleValue && (
             <p className="text-red-500 text-sm mt-1">{newErrors.saleValue}</p>
+          )}
+          <label className="block text-sm font-medium mb-1">
+            Sale Houres Limit
+          </label>
+          <input
+            type="number"
+            className={`w-full border rounded-lg p-2 ${
+              newErrors.saleDay ? "border-red-500" : "border-gray-300"
+            } outline-none`}
+            value={
+              newProduct.saleDay || (itemToEdit ? itemToEdit?.sale?.day : "")
+            }
+            name="saleDay"
+            onChange={handleSaleDay}
+            placeholder="Enter value"
+          />
+          {newErrors.saleDay && (
+            <p className="text-red-500 text-sm mt-1">{newErrors.saleDay}</p>
           )}
         </div>
       )}

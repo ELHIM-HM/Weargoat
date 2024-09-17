@@ -63,7 +63,9 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       const now = new Date();
 
       // Total offer period in seconds (75 hours)
-      const totalOfferSeconds = 91 * 60 * 60;
+      const totalOfferSeconds = product.sale?.day
+        ? product.sale?.day * 60 * 60
+        : 91 * 60 * 60;
 
       // Calculate the time elapsed in milliseconds
       const elapsedMs = now - updatedDateObj;
@@ -74,7 +76,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       // Calculate the remaining time in seconds
       const remainingSeconds = Math.max(0, totalOfferSeconds - elapsedSeconds); // Ensuring it doesn't go negative
 
-      console.log(`Remaining time in seconds: ${remainingSeconds}`);
+    
 
       setCountdown(calculateRemainingTime(remainingSeconds)); // 40 hours in seconds
 

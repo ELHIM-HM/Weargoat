@@ -23,9 +23,10 @@ function OrderItem({ item }) {
 
   const formatDimension = (value) => value.toFixed(2);
   return (
-    <div className=" mx-auto sm:flex-row items-center py-1 my-0">
+    <div className=" mx-auto  sm:flex-row items-center py-1 my-0">
       {item.title === "Custom" ? (
-        <div className="flex  flex-col mx-auto sm:flex-row items-center py-1 my-0">
+        <div className="flex gap-16  flex-col mx-auto sm:flex-row items-center py-1 my-0">
+        <div className="flex w-full">
           {/* Front Image Preview */}
           {item.capturedImages?.front && (
             <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
@@ -37,7 +38,7 @@ function OrderItem({ item }) {
                   setFullScreenImage(item.capturedImages.front.imageUrl)
                 }
               />
-              <div className="w-full min-w-max">
+              <div className="w-fit min-w-max">
                 <p>
                   H: {formatDimension(item.capturedImages.front.cmHeight)} cm
                 </p>
@@ -176,6 +177,15 @@ function OrderItem({ item }) {
               </div>
             </div>
           )}
+
+          </div>
+
+          <div className="sm:flex flex-row justify-between gap-1 items-center w-full">
+            <p>{item.size}</p>
+            <p>{item.color}</p>
+            <p>x{item.quantity}</p>
+            <p>{item.totalPrice} DH</p>
+          </div>
         </div>
       ) : (
         <div className="flex  flex-col mx-auto sm:flex-row items-center py-1 my-0">
@@ -191,7 +201,7 @@ function OrderItem({ item }) {
 
             <p>{item.color}</p>
             <p>x{item.quantity}</p>
-            <p>{item.subTotalPrice}</p>
+            <p>{item.price} DH</p>
           </div>
         </div>
       )}

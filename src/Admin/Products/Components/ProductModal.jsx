@@ -66,6 +66,8 @@ const ProductModal = ({ isOpen, onClose, modelGoal, itemToEdit }) => {
       newErrors.discountValue = "discount value is requerd";
     if (addedData.type === "sale" && !addedData.saleValue)
       newErrors.saleValue = "sale value is requerd";
+    if (addedData.type === "sale" && !addedData.saleDay)
+      newErrors.saleDay = "sale houres Limit is requerd";
 
     setErrors(newErrors);
 

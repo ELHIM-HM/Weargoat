@@ -127,11 +127,11 @@ const ProductTable = ({
                     autoEscape={true}
                     textToHighlight={prd.type}
                   />
-                }{" "}
+                }
                 {prd.type === "discount"
                   ? ":" + prd.discount?.value
                   : "" || prd.type === "sale"
-                  ? ":" + prd.sale?.value
+                  ? ":" + "V:" + prd.sale?.value + "-T:" + prd.sale?.day
                   : "" || ""}
               </td>
               <td className="px-2 md:px-1 py-1 text-sm">
