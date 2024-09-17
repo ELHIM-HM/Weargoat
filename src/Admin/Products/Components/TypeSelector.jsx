@@ -8,23 +8,23 @@ const TypeSelector = ({ newProduct, setNewProduct, newErrors, itemToEdit }) => {
     setNewProduct({
       ...newProduct,
       saleValue: e.target.value,
-      type: itemToEdit ? itemToEdit.type : "",
-      saleDay: itemToEdit ? itemToEdit.day : "",
+      type: itemToEdit ? itemToEdit.type : newProduct.type,
+      saleDay: itemToEdit ? itemToEdit.day : newProduct.saleDay,
     });
   };
   const handleSaleDay = (e) => {
     setNewProduct({
       ...newProduct,
       saleDay: e.target.value,
-      saleValue: itemToEdit ? itemToEdit.sale?.value : "",
-      type: itemToEdit ? itemToEdit.type : "",
+      saleValue: itemToEdit ? itemToEdit.sale?.value : newProduct.saleValue,
+      type: itemToEdit ? itemToEdit.type : newProduct.type,
     });
   };
   const handleDiscountValue = (e) => {
     setNewProduct({
       ...newProduct,
       discountValue: e.target.value,
-      type: itemToEdit ? itemToEdit.type : "",
+      type: itemToEdit ? itemToEdit.type : newProduct.type,
     });
   };
 
