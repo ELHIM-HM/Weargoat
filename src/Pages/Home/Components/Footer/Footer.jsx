@@ -116,6 +116,8 @@ const Footer = () => {
             href={import.meta.env.VITE_FACEBOOK_LINK}
             aria-label={t("footer.facebook")}
             className="text-black hover:text-blue-600 transition-colors duration-300"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <FontAwesomeIcon icon={faFacebook} className="w-[25px] h-[25px]" />
           </a>
@@ -123,6 +125,8 @@ const Footer = () => {
             href={import.meta.env.VITE_INSTAGRAM_LINK}
             aria-label={t("footer.instagram")}
             className="text-black hover:text-pink-500 transition-colors duration-300"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <FontAwesomeIcon icon={faInstagram} className="w-[25px] h-[25px]" />
           </a>
@@ -130,6 +134,8 @@ const Footer = () => {
             href={import.meta.env.VITE_TIKTOK_LINK}
             aria-label={t("footer.tiktok")}
             className="text-black hover:text-black transition-colors duration-300"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <FontAwesomeIcon icon={faTiktok} className="w-[25px] h-[25px]" />
           </a>
