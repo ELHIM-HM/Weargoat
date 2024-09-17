@@ -8,6 +8,7 @@ import { useGetAllCategorysQuery } from "../api/categorysApiSlice";
 import { useGetAllCollectionsQuery } from "../api/collectionsApiSlice";
 import { useGetAllProductsQuery } from "../api/productsApiSlice";
 import Alert from "../Alert";
+import { useCreateAdminMutation } from "../api/auth/authApiSlice";
 
 function Products() {
   const [view, setView] = useState("categorys");
@@ -21,6 +22,7 @@ function Products() {
   });
   const [isSearchinProducts, setIsSearchingProducts] = useState(false);
   const [searchProTotalPages, setSearchProTotalPages] = useState(0);
+  const [createAdmin] = useCreateAdminMutation();
 
   const handleColCatPagination = (view, page) => {
     setPages((prev) => ({
@@ -58,6 +60,37 @@ function Products() {
   } else if (view === "collections") {
     totalPages = collections?.totalPages;
   }
+
+  // password admin
+
+  const [addedData, setAddedData] = useState({
+    email: "",
+    password: "",
+    fullName: "",
+  });
+  const [serverError, setServerError] = useState(null);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setAddedData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async () => {
+    try {
+      console.log("new admin data : ", addedData);
+      await createAdmin(addedData).unwrap();
+
+      console.log("admin created secceussfly");
+    } catch (err) {
+      console.error("error on creating :", err);
+      // if (!err?.data?.errors) setServerError("Server error , try again later");
+      // else setServerError(err?.data?.message);
+    }
+  };
+
   return (
     <>
       <Helmet>
@@ -74,10 +107,7 @@ function Products() {
           content="Browse and manage products, categories, and collections in the WearGoat store. Find the latest products and filter them by categories and collections."
         />
 
-        <link
-          rel="canonical"
-          href="https://www.weargoat.store/admin/order"
-        />
+        <link rel="canonical" href="https://www.weargoat.store/admin/order" />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div style={{ direction: "ltr" }}>
@@ -127,6 +157,51 @@ function Products() {
           viewTotalPages={totalPages}
           viewData={pages}
         />
+
+        <div className="mt-16">
+          {/* fullName */}
+          <div className="mb-4">
+            <label className="block font-medium mb-2">fullName</label>
+            <input
+              type="text"
+              name="fullName"
+              value={addedData.fullName}
+              onChange={handleInputChange}
+              className={`w-full p-2 border`}
+            />
+          </div>
+          {/* email */}
+          <div className="mb-4">
+            <label className="block font-medium mb-2">Email</label>
+            <input
+              type="text"
+              name="email"
+              value={addedData.email}
+              onChange={handleInputChange}
+              className={`w-full p-2 border`}
+            />
+          </div>
+          {/* password */}
+          <div className="mb-4">
+            <label className="block font-medium mb-2">Password</label>
+            <input
+              type="text"
+              name="password"
+              value={addedData.password}
+              onChange={handleInputChange}
+              className={`w-full p-2 border`}
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              onClick={handleSubmit}
+              className="bg-blue-500 text-white px-4 py-2 rounded mr-2"
+            >
+              Create
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );

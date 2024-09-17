@@ -7,11 +7,10 @@ import {
   faArrowLeft,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
-import {  useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
-
   clearCart,
   removeCustomDesign,
   removeFromCart,
@@ -29,12 +28,14 @@ const CartShow = () => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
- 
-  const { cartList, cartLength, userId, custom ,totalOrderPrice } = useSelector(
+
+  const { cartList, cartLength, userId, custom, totalOrderPrice } = useSelector(
     (state) => state.cartList
   );
   const { preLoadedPages } = useSelector((state) => state.loading);
   const { handleNavigation } = usePageNavigation();
+
+  
 
   const { data, isLoading } = useGetCartListQuery(userId, {
     skip: cartList.length === cartLength,
@@ -96,7 +97,6 @@ const CartShow = () => {
       NProgress.start();
       await import("../../Shipping/Shipping");
       dispatch(addLoadedPage("/shipping"));
-     
 
       NProgress.done();
       navigate("/shipping");
@@ -105,16 +105,16 @@ const CartShow = () => {
     }
   };
 
-  
-
   return (
-    <main className="container w-3/4 mx-auto  px-4 py-8 mt-10">
+    <main className="container w-3/4 mx-auto  px-4 py-8 mt-10 md:mt-16">
       {cartLength === 0 && custom.length === 0 ? (
         <section
           aria-live="polite"
           className="flex justify-center items-center flex-col h-[70vh]"
         >
-          <p className="text-2xl opacity-[0.8] text-center" >{t("cartPage.empty")}</p>
+          <p className="text-2xl opacity-[0.8] text-center">
+            {t("cartPage.empty")}
+          </p>
           <button
             onClick={onShopClick}
             aria-label={t("cartPage.back_to_shop")}
@@ -509,3 +509,16 @@ const CartShow = () => {
 };
 
 export default CartShow;
+
+
+// {design.designs.front ? (
+//   <img
+//     src={
+//       design.designs.front.image
+//     }
+//     alt={`Custom design left sleeve preview`}
+//     className="w-[200px] md:w-[80px] h-[60px] object-cover object-center rounded-md"
+//   />
+// ) : (
+//   ""
+// )}
