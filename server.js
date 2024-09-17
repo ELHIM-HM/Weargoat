@@ -41,6 +41,9 @@ const io = new Server(expressServer, {
       "http://127.0.0.1:5173",
       "http://localhost:5174",
       "http://127.0.0.1:5174",
+      "https://weargoat.store",
+      "https://www.weargoat.store"
+      
     ],
     methods: ["GET", "POST"],
   },

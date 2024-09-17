@@ -4,18 +4,18 @@ const corsMidd = (req, res, next) => {
     "https://www.weargoat.store",
   ];
 
-  const origin = req.headers.origin;
+  // const origin = req.headers.origin;
 
   // Block requests without an Origin header (likely non-browser requests)
-  if (!origin) {
-    return res
-      .status(403)
-      .json({ message: "Forbidden. Invalid request source." });
-  }
+  // if (!origin) {
+  //   return res
+  //     .status(403)
+  //     .json({ message: "Forbidden. Invalid request source." });
+  // }
 
   // Check if the origin is allowed
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
+  if (allowedOrigins.includes(allowedOrigins[0])) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigins[0]);
     res.setHeader("Access-Control-Allow-Credentials", "true");
   } else {
     // If origin is not allowed, return an error

@@ -32,6 +32,7 @@ exports.createProduct = async (req, res) => {
     category,
     inStock,
     saleValue,
+    saleDay,
     discountValue,
     descriptionMetaAr,
     descriptionMetaFr,
@@ -80,7 +81,7 @@ exports.createProduct = async (req, res) => {
     collections,
     inStock,
     category,
-    sale: type === "sale" ? { value: saleValue } : undefined,
+    sale: type === "sale" ? { value: saleValue, day: saleDay } : undefined,
     discount: type === "discount" ? { value: discountValue } : undefined,
     descriptionMetaAr,
     descriptionMetaFr,
@@ -104,6 +105,50 @@ exports.updateProduct = async (req, res) => {
   const product = await Product.findById(id);
   if (!product) {
     return res.status(404).json({ error: "Product not found" });
+  }
+
+  console.log("receved update : ", updates);
+
+  if (updates.type) {
+    if (
+      product.type === "new" ||
+      product.type === "trend" ||
+      product.type === "null"
+    ) {
+      if (updates.type === "sale") {
+        // From new to sale
+        updates.sale = { value: updates.saleValue || 0, day: updates.saleDay };
+      } else if (updates.type === "discount") {
+        // From new to discount
+        updates.discount = { value: updates.discountValue || 0 };
+      }
+    } else if (product.type === "sale" && updates.type === "discount") {
+      // From sale to discount
+      updates.discount = { value: updates.discountValue || 0 };
+      updates.$unset = { sale: "" }; // Remove sale object
+    } else if (product.type === "discount" && updates.type === "sale") {
+      // From discount to sale
+      updates.sale = { value: updates.saleValue || 0, day: saleDay };
+      updates.$unset = { discount: "" }; // Remove discount object
+    } else if (
+      (product.type === "sale" || product.type === "discount") &&
+      ["new", "trend", "null"].includes(updates.type)
+    ) {
+      // From sale/discount to new/trend/null
+      updates.$unset =
+        product.type === "sale" ? { sale: "" } : { discount: "" };
+    } else if (
+      ["new", "trend", "null"].includes(product.type) &&
+      ["new", "trend", "null"].includes(updates.type)
+    ) {
+      // From new/trend/null to new/trend/null - just update the type
+      // No sale or discount field is involved, just a type change
+      updates.$unset = { sale: "", discount: "" }; // Ensure no leftover sale/discount objects
+    } else if (updates.type === "sale") {
+      updates.sale = { value: updates.saleValue || 0, day: updates.saleDay };
+    } else if (updates.type === "discount") {
+      updates.discount = { value: updates.discountValue || 0 };
+    }
   }
 
   // Check and update images if provided
@@ -243,4 +288,37 @@ exports.searchProducts = async (req, res) => {
     totalProducts: totalProducts,
     products,
   });
+};
+
+exports.updatePrices = async (req, res) => {
+  const { price, category, collections } = req.body;
+
+  let filter = {};
+  if (category) {
+    filter.category = category;
+  }
+
+  if (collections) {
+    filter.collections = collections;
+  }
+
+  const result = await Product.updateMany(filter, { $set: { price: price } });
+
+  res.sendStatus(200);
+};
+
+exports.updateTypeToSale = async (req, res) => {
+  const result = await Product.updateMany(
+    {}, // Empty filter to match all documents
+    [
+      {
+        $set: {
+          type: "sale",
+          sale: { value: 51 }, // Copies the price to sale.value
+        },
+      },
+    ]
+  );
+
+  res.sendStatus(200);
 };

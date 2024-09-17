@@ -34,6 +34,8 @@ const {
   updateProduct,
   deleteProduct,
   searchProducts,
+  updatePrices,
+  updateTypeToSale,
 } = require("./../../controllers/productController.js");
 
 const {
@@ -82,16 +84,20 @@ router
   .patch(verifyJWT, upload.single("image"), updateCollection);
 
 // admin products router
-router.route("/products").post(
-  verifyJWT,
-  upload.fields([
-    { name: "whiteFront", maxCount: 1 },
-    { name: "whiteBack", maxCount: 1 },
-    { name: "blackFront", maxCount: 1 },
-    { name: "blackBack", maxCount: 1 },
-  ]),
-  createProduct
-);
+router
+  .route("/products")
+  .post(
+    verifyJWT,
+    upload.fields([
+      { name: "whiteFront", maxCount: 1 },
+      { name: "whiteBack", maxCount: 1 },
+      { name: "blackFront", maxCount: 1 },
+      { name: "blackBack", maxCount: 1 },
+    ]),
+    createProduct
+  )
+  .put(updatePrices)
+  .patch(updateTypeToSale);
 
 router
   .route("/products/:id")

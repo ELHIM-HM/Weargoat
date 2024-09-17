@@ -37,6 +37,7 @@ const productSchema = new mongoose.Schema(
     },
     sale: {
       value: { type: Number, min: 0 },
+      day: { type: Number, min: 0 },
     },
     sales: {
       type: Number,
