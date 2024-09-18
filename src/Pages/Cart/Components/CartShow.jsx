@@ -364,15 +364,7 @@ const CartShow = () => {
                             ""
                           )}
 
-                          {design.designs.front ? (
-                            <img
-                              src={design.designs.front.image}
-                              alt={`Custom design left sleeve preview`}
-                              className=" object-cover object-center rounded-md"
-                            />
-                          ) : (
-                            ""
-                          )}
+                          
                         </div>
                       </div>
                       <label htmlFor={`size-select-`} className="sr-only">
