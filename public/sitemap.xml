@@ -1,50 +1,187 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://www.weargoat.store/</loc>
-    <lastmod>2024-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/" />
-  </url>
-  <!-- Repeat for other pages, with dynamic content if necessary -->
-  <url>
-    <loc>https://www.weargoat.store/shop</loc>
-    <lastmod>2024-09-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/shop" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/shop" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/shop" />
-  </url>
-  <!-- Add dynamically generated pages if applicable -->
-  <url>
-    <loc>https://www.weargoat.store/collections</loc>
-    <lastmod>2024-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/collections" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/collections" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/collections" />
-  </url>
-  <url>
-    <loc>https://www.weargoat.store/product</loc>
-    <lastmod>2024-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/product" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/product" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/product" />
-  </url>
-  <url>
-    <loc>https://www.weargoat.store/aboutUs</loc>
-    <lastmod>2024-09-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/aboutUs" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/aboutUs" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/aboutUs" />
-  </url>
+<urlset
+	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+	xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://www.weargoat.store/</loc>
+		<lastmod>2024-09-15</lastmod>
+		<changefreq>daily</changefreq>
+		<priority>1.0</priority>
+		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/" />
+		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/" />
+	</url>
+	<!-- Repeat for other pages, with dynamic content if necessary -->
+	<url>
+		<loc>https://www.weargoat.store/shop</loc>
+		<lastmod>2024-09-15</lastmod>
+		<changefreq>weekly</changefreq>
+		<priority>1</priority>
+		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/shop" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/shop" />
+		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/shop" />
+	</url>
+	<!-- Add dynamically generated pages if applicable -->
+	<url>
+		<loc>https://www.weargoat.store/collections</loc>
+		<lastmod>2024-09-15</lastmod>
+		<changefreq>daily</changefreq>
+		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/collections" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/collections" />
+		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/collections" />
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/product</loc>
+		<lastmod>2024-09-15</lastmod>
+		<changefreq>daily</changefreq>
+		<priority>1</priority>
+		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/product" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/product" />
+		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/product" />
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/aboutUs</loc>
+		<lastmod>2024-09-15</lastmod>
+		<changefreq>yearly</changefreq>
+		<priority>0.6</priority>
+		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/aboutUs" />
+		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/aboutUs" />
+		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/aboutUs" />
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/mercedes-190e-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/mercedes-benz-amg-g63-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/audi-a6-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/mercedes-benz-gle-coupe-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-m5-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/honda-ek-9-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/ferrari-f40-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/porche-911-gt3-rs-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/mercedes-g63-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/ferrari-enzo-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/nissan-gtr-r34-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/porsche-911-gt3-rs-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-e34-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-m3-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-e30-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-m4-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-e30-m3-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/zoro-one-piece-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/portgas-d-shanks-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/monkey-d-luffy-wanted-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/fushiguro-jujustsu-kaisen-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/levi-attack-on-titan-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/eren-attack-on-titan-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/blue-lock-anime</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/pink-supra-toyota-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/bmw-e36-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://www.weargoat.store/products/lambo-countach-lpi-800-4-cars</loc>
+		<changefreq>weekly</changefreq>
+		<priority>1.0</priority>
+	</url>
 </urlset>
