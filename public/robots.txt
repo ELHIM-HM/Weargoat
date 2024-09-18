@@ -2,11 +2,15 @@
 User-agent: *
 Allow: /
 
-# Disallow access to specific directories
+# Allow Bingbot full access
+User-agent: bingbot
+Allow: /
+
+# Disallow access to specific directories for all bots
 Disallow: /admin/
 Disallow: /cart/
 Disallow: /shipping/
 Disallow: /bill/
 
 # Sitemap location
-Sitemap: https://weargoat.store/sitemap.xml
+Sitemap: https://www.weargoat.store/sitemap.xml
