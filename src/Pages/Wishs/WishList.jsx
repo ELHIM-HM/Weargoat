@@ -23,6 +23,7 @@ const WishList = () => {
           rel="canonical"
           href={`https://www.weargoat.store/wish`}
         />
+        <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={t("wishPage.ogTitle")} />
         <meta property="og:description" content={t("wishPage.ogDescription")} />
         <meta

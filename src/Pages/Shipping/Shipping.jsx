@@ -26,7 +26,7 @@ const Cart = () => {
         />
         <link rel="canonical" href={`https://www.weargoat.store/shipping`}/>
 
-
+        <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={t("shippingPage.ogTitle")} />
         <meta
           property="og:description"
