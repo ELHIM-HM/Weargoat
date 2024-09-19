@@ -14,7 +14,6 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const { t, i18n } = useTranslation();
   const [countdown, setCountdown] = useState(null);
-  const colors = ["black", "white"];
   const dispatch = useDispatch();
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
@@ -75,8 +74,6 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
 
       // Calculate the remaining time in seconds
       const remainingSeconds = Math.max(0, totalOfferSeconds - elapsedSeconds); // Ensuring it doesn't go negative
-
-    
 
       setCountdown(calculateRemainingTime(remainingSeconds)); // 40 hours in seconds
 
@@ -246,14 +243,16 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           )}
         </div>
         <div className="flex justify-center mt-2">
-          {colors.map((color) => (
-            <div
-              key={color}
-              className={`h-6 w-6 rounded-full bg-${color} mx-1 border-2 border-solid transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer`}
-              aria-label={`Color option: ${color}`}
-              onClick={() => handleColorChange(product._id, color)}
-            ></div>
-          ))}
+          <div
+            className={`h-6 w-6 rounded-full bg-white mx-1 border-2 border-solid transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer`}
+            aria-label={`Color option: white`}
+            onClick={() => handleColorChange(product._id, "white")}
+          ></div>
+          <div
+            className={`h-6 w-6 rounded-full bg-black mx-1 border-2 border-solid transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer`}
+            aria-label={`Color option: black`}
+            onClick={() => handleColorChange(product._id, "black")}
+          ></div>
         </div>
       </div>
     </div>

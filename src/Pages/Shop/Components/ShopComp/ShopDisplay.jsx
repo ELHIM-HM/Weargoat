@@ -105,8 +105,6 @@ export default function ShopDisplay() {
     }
   };
 
-
-
   return (
     <section
       ref={shopDisplayRef}
@@ -259,7 +257,13 @@ export default function ShopDisplay() {
                 <ProductItem
                   key={index}
                   product={product}
-                  selectedColor={selectedColor}
+                  selectedColor={
+                    selectedColor[product._id]
+                      ? selectedColor
+                      : {
+                          [product._id]: index % 2 === 0 ? "white" : "black",
+                        }
+                  }
                   handleColorChange={handleColorChange}
                 />
               ))}
