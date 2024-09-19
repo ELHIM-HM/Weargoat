@@ -1,6 +1,6 @@
 const express = require("express");
 const upload = require("./../../utils/fileUpload.js");
-const verifyJWT = require("./../../middlewares/verifyJWT.js");
+const verifyJWT = require("../../models/verifyJWT.js");
 const validateRegistration = require("./../../utils/adminValidation.js");
 const loginLimiter = require("./../../utils/rateLimit.js");
 
@@ -36,6 +36,8 @@ const {
   searchProducts,
   updatePrices,
   updateTypeToSale,
+  updateAllSaleDays,
+  updateSaleOrDiscountType
 } = require("./../../controllers/productController.js");
 
 const {
@@ -83,7 +85,7 @@ router
   .route("/collections/:id")
   .patch(verifyJWT, upload.single("image"), updateCollection);
 
-// admin products router
+// admin ======================================= products ==================================  router
 router
   .route("/products")
   .post(
@@ -98,6 +100,8 @@ router
   )
   .put(updatePrices)
   .patch(updateTypeToSale);
+
+router.route('/products/update').post(updateAllSaleDays).put(updateSaleOrDiscountType)
 
 router
   .route("/products/:id")
@@ -114,6 +118,8 @@ router
   .delete(verifyJWT, deleteProduct);
 
 router.route("/products/search").get(searchProducts);
+
+// ==========================================================================================================================
 
 // admin users router
 router.route("/users/count").get(verifyJWT, getCount);

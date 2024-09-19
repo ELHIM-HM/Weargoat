@@ -32,6 +32,52 @@ const expressServer = app.listen(PORT, () => {
   console.log(`server running on port ${PORT}`);
 });
 
+// ================= this code is used to create site map ======================================================
+// const fs = require("fs");
+// const { SitemapStream, streamToPromise } = require("sitemap");
+
+// // Function to generate dynamic sitemap with hreflang links
+// async function generateDynamicSitemap() {
+//   try {
+//     // Fetch product data from your database
+//     const products = await mongoose.model("Product").find().select("slug"); // Adjust as needed
+
+//     // Create a sitemap stream
+//     const sitemap = new SitemapStream({
+//       hostname: "https://www.weargoat.store",
+//     });
+
+//     // Add product pages for each language
+//     products.forEach((product) => {
+//       const slug = product.slug;
+//       sitemap.write({
+//         url: `/products/${slug}`,
+//         changefreq: "weekly",
+//         priority: 1.0,
+//         links: [
+//           { lang: "en", url: `https://www.weargoat.store/en/products/${slug}` },
+//           { lang: "ar", url: `https://www.weargoat.store/ar/products/${slug}` },
+//           { lang: "fr", url: `https://www.weargoat.store/fr/products/${slug}` },
+//         ],
+//       });
+//     });
+
+//     sitemap.end();
+
+//     // Convert the sitemap to XML and save it to a file
+//     const xml = await streamToPromise(sitemap).then((sm) => sm.toString());
+//     fs.writeFileSync("public/sitemap-products.xml", xml);
+//     console.log("Dynamic sitemap for products with hreflang generated.");
+//   } catch (err) {
+//     console.error("Error generating dynamic sitemap:", err);
+//   }
+// }
+
+// // Call the function to generate the sitemap
+// generateDynamicSitemap();
+
+// =================================== this code is used to create site map ======================================================
+
 // socket configuration :
 
 const io = new Server(expressServer, {
@@ -42,8 +88,7 @@ const io = new Server(expressServer, {
       "http://localhost:5174",
       "http://127.0.0.1:5174",
       "https://weargoat.store",
-      "https://www.weargoat.store"
-      
+      "https://www.weargoat.store",
     ],
     methods: ["GET", "POST"],
   },
@@ -69,7 +114,7 @@ io.on("connection", (socket) => {
 
   // listen for event to join admin room
 
-  socket.on("joinAdminRoom",  ({ token }) => {
+  socket.on("joinAdminRoom", ({ token }) => {
     console.log("admin trying to connect to admin room!");
 
     if (token) {
@@ -94,10 +139,6 @@ io.on("connection", (socket) => {
       }
     }
   });
-
-  
-
-
 
   socket.on("disconnect", async () => {
     if (socket.userId) {

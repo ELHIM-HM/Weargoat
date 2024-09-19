@@ -322,3 +322,58 @@ exports.updateTypeToSale = async (req, res) => {
 
   res.sendStatus(200);
 };
+
+exports.updateAllSaleDays = async (req, res) => {
+  const { dayValue } = req.body;
+
+  // Update all products by setting the sale.day to the received value
+  const result = await Product.updateMany(
+    { sale: { $exists: true } }, // Match products with sale field
+    { $set: { "sale.day": dayValue } }, // Set or update the sale.day field
+    { upsert: true } // If the field doesn't exist, create it
+  );
+
+  res.sendStatus(200);
+};
+
+exports.updateSaleOrDiscountType = async (req, res) => {
+  const { newType, updateType , collections } = req.body;
+
+  const validTypes = ["null", "trend", "new"];
+  if (!validTypes.includes(newType)) {
+    return res
+      .status(400)
+      .json({ error: "Invalid type. Must be 'null', 'trend', or 'new'." });
+  }
+
+  // Ensure updateType is either 'sale' or 'discount'
+  // if (!["sale", "discount"].includes(updateType)) {
+  //   return res
+  //     .status(400)
+  //     .json({ error: "Invalid update type. Must be 'sale' or 'discount'." });
+  // }
+
+  // Set the conditions based on the updateType ('sale' or 'discount')
+  const updateCondition = {
+    type : updateType
+  }
+
+  if(collections !== 'all'){
+    updateCondition.collections = collections;
+  }
+
+  const unsetField = updateType === "sale" ? { sale: "" } : { discount: "" };
+
+  const result = await Product.updateMany(
+    updateCondition, // Match products with either 'sale' or 'discount' type
+    {
+      $set: { type: newType }, // Set the new type (null, trend, or new)
+      $unset: unsetField, // Remove either the sale or discount field
+    }
+  );
+
+  res.status(200).json({
+    message: `Products with type '${updateType}' updated to '${newType}' successfully`,
+    modifiedCount: result.nModified,
+  });
+};
