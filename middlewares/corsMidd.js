@@ -7,6 +7,8 @@ const corsMidd = (req, res, next) => {
 
   const origin = req.headers.origin;
 
+  // lfsdjlk
+
   // Block requests without an Origin header (likely non-browser requests)
   if (!origin) {
     return res
