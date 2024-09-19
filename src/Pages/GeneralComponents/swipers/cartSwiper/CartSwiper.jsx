@@ -57,11 +57,17 @@ const CartSwiper = ({ products, reverse = false }) => {
       }}
     >
       <Swiper key={swiperKey} {...sliderSettings}>
-        {products.map((product, ind) => (
-          <SwiperSlide key={ind}>
+        {products.map((product, index) => (
+          <SwiperSlide key={index}>
             <ProductItem
               product={product}
-              selectedColor={selectedColor}
+              selectedColor={
+                selectedColor[product._id]
+                  ? selectedColor
+                  : {
+                      [product._id]: index % 2 === 0 ? "white" : "black",
+                    }
+              }
               handleColorChange={handleColorChange}
             />
           </SwiperSlide>
