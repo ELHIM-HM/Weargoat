@@ -212,17 +212,27 @@ exports.getAllProduct = async (req, res) => {
     const parsedSelection = JSON.parse(selection);
 
     for (const { type: typ, count } of parsedSelection) {
-      const selectedProducts = await Product.find({ ...query, type: typ })
-        .sort(sort)
-        .limit(parseInt(count)); // Only fetch the specified count of products
+      const selectedProducts = await Product.aggregate([
+        { $match: { ...query, type: typ } },
+        { $sample: { size: parseInt(count) } },
+      ]);
 
       products = [...products, ...selectedProducts];
     }
   } else {
-    products = await Product.find(query)
-      .sort(sort)
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+    if (!category && !collections && !type) {
+      products = await Product.aggregate([
+        { $match: query },
+        { $sample: { size: parseInt(limit) + (page - 1) * limit } },
+        { $skip: (page - 1) * limit },
+        { $limit: parseInt(limit) },
+      ]);
+    } else {
+      products = await Product.find(query)
+        .sort(sort)
+        .skip((page - 1) * limit)
+        .limit(parseInt(limit));
+    }
   }
 
   const totalProducts = await Product.countDocuments(query);
@@ -337,7 +347,7 @@ exports.updateAllSaleDays = async (req, res) => {
 };
 
 exports.updateSaleOrDiscountType = async (req, res) => {
-  const { newType, updateType , collections } = req.body;
+  const { newType, updateType, collections } = req.body;
 
   const validTypes = ["null", "trend", "new"];
   if (!validTypes.includes(newType)) {
@@ -355,10 +365,10 @@ exports.updateSaleOrDiscountType = async (req, res) => {
 
   // Set the conditions based on the updateType ('sale' or 'discount')
   const updateCondition = {
-    type : updateType
-  }
+    type: updateType,
+  };
 
-  if(collections !== 'all'){
+  if (collections !== "all") {
     updateCondition.collections = collections;
   }
 
