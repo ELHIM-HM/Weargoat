@@ -150,7 +150,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           />
 
           {product.sale && countdown && (
-            <div className="absolute bottom-9 md:bottom-0 left-0 w-full bg-white flex items-center justify-center text-center md:group-hover:top-full md:group-hover:hidden duration-300">
+            <div className="absolute bottom-9 mb-1 md:mb-0 md:bottom-0 left-0 w-full  bg-white flex items-center justify-center text-center md:group-hover:top-full md:group-hover:hidden duration-300">
               <span>
                 <p className="font-semibold">{countdown.days}</p>
                 <p className="opacity-60 font-semibold text-xs">{t("days")}</p>
@@ -190,9 +190,9 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
             ♡
           </button>
         </div>
-        <div className="absolute bottom-[-1px] md:bottom-0 w-full bg-opacity-75 md:opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="absolute bottom-[-1px]   md:bottom-0 w-full bg-opacity-75 md:opacity-0 group-hover:opacity-100 transition-opacity">
           <button
-            className="button bg-white md:bg-black w-full py-2 md:text-white text-center hover:bg-white hover:text-black transition-all duration-300 relative overflow-hidden"
+            className="button bg-black text-white  border-t-0 border font-semibold  md:bg-black w-full py-2 md:text-white text-center hover:bg-white hover:text-black transition-all duration-300 relative overflow-hidden"
             aria-label={t("addToCart")}
             onClick={() => {
               handleAddToCart(product);
