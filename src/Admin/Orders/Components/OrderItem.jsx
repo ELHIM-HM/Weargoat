@@ -185,6 +185,7 @@ function OrderItem({ item }) {
             <p>{item.color}</p>
             <p>x{item.quantity}</p>
             <p>{item.totalPrice} DH</p>
+            
           </div>
         </div>
       ) : (

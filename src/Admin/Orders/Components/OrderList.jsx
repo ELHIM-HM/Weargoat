@@ -50,7 +50,7 @@ function OrderList({
 
   return (
     <>
-      {orders.orders.map((order) => (
+      {orders?.orders?.map((order) => (
         <div
           key={order._id}
           className={`md:hover:bg-slate-50 transition-all duration-[0.9s] sm:border-b-[1px] border-solid z-10 py-1`}
@@ -91,6 +91,9 @@ function OrderList({
                 {new Date(order.createdAt).toLocaleDateString()}
               </p>
               <p className="py-0 sm:w-[30%] sm:mx-[20px] sm:py-2">
+                {order.city}
+              </p>
+              <p className="py-0 sm:w-[30%] sm:mx-[20px] sm:py-2">
                 {order.address}
               </p>
               <p className="py-0 sm:w-1/4 font-bold">{order.totalOrderPrice}</p>
@@ -107,6 +110,7 @@ function OrderList({
               setOpenStateOptions={setOpenStateOptions}
               setIsChanging={setIsChanging}
               isChanging={isChanging}
+             
             />
           </div>
           {!isChanging && <OrderDetails order={order} openDivs={openDivs} />}
