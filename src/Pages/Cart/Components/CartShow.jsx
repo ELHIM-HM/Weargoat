@@ -302,7 +302,7 @@ const CartShow = () => {
 
               {custom.length > 0 && (
                 <div>
-                  {custom.map((design, index) => (
+                  {custom?.map((design, index) => (
                     <div
                       key={index}
                       className="text-center md:text-left md:flex my-3 border-b pb-3 items-center justify-between"

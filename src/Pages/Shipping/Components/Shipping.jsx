@@ -124,7 +124,7 @@ const Shipping = () => {
       try {
         setIsLoadingOrder(true);
         const customs = await Promise.all(
-          custom.map(async (cust) => {
+          custom?.map(async (cust) => {
             return await processImagesAndUpload(cust);
           })
         );

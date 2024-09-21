@@ -51,7 +51,7 @@ const CategoriesShow = () => {
   return (
     <section className="px-4 py-8" aria-label="Product Categories">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {categories.map((category, index) => (
+        {categories?.map((category, index) => (
           <div
             key={index}
             className="category-card bg-white shadow-lg hover:shadow-2xl rounded-lg overflow-hidden relative transition-all duration-300"

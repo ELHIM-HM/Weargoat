@@ -57,7 +57,7 @@ const CartSwiper = ({ products, reverse = false }) => {
       }}
     >
       <Swiper key={swiperKey} {...sliderSettings}>
-        {products.map((product, index) => (
+        {products?.map((product, index) => (
           <SwiperSlide key={index}>
             <ProductItem
               product={product}

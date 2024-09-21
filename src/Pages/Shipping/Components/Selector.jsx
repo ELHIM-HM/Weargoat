@@ -43,7 +43,7 @@ const Selector = ({ setSelectedCityInfo }) => {
           <FontAwesomeIcon icon={faUpDown} className="h-5 w-5  text-gray-400" />
         </span>
         <ComboboxOptions className="absolute  z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-          {filteredPeople.map((person) => (
+          {filteredPeople?.map((person) => (
             <ComboboxOption
               key={person["name"] ? person["name"] : ""}
               value={person}

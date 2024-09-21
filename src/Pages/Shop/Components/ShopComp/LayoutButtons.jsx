@@ -16,7 +16,7 @@ const LayoutButtons = ({ layout, handleLayoutChange }) => {
       role="group"
       aria-label={t("shopPage.Layout options")}
     >
-      {layouts.map(({ id, name, visibleOn }) => (
+      {layouts?.map(({ id, name, visibleOn }) => (
         <button
           key={id}
           className={`h-8 px-2 rounded-md ${
