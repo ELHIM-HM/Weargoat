@@ -17,7 +17,7 @@ const ImageGallery = ({ images }) => {
   return (
     <div className="xs:grid xs:w-full w-2/3 flex gap-4 items-start md:grid-cols-4 lg:col-span-4">
       <div className="flex flex-col gap-2 xs:flex-row xs:gap-1 md:flex-col lg:gap-4 xl:items-center">
-        {images.map((image, index) => (
+        {images?.map((image, index) => (
           <div key={index} className="w-1/3 md:h-[80%] md:w-[80%]  lg:w-[74%] lg:h-[74%] xl:w-[78%] xl:h-[78%]">
             <LazyLoadImage
               className="w-28 h-36 cursor-pointer xs:w-full  object-cover xs:h-full rounded-xl"
