@@ -241,7 +241,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
               : product.discount?.value
               ? product.price - product?.discount?.value
               : product.price}
-            {t("cartPage.unit")}
+            {t("cartPage.unit")}  
           </p>
           {product.sale && (
             <del className="text-gray-600 font-semibold text-xs">
