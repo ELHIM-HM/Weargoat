@@ -51,12 +51,21 @@ const ProductSection = ({ product, displayProductDescription }) => {
   };
 
   const handleAddToCart = (product) => {
+    let productPrice = product.price;
+
+    if (product?.sale?.value) {
+      productPrice = product.price - product?.sale?.value;
+    }
+
+    if (product?.discount?.value) {
+      productPrice = product.price - product?.discount?.value;
+    }
     const obj = {
       product: product._id,
       black: product.images.black.front,
       white: product.images.white.front,
       title: product.title,
-      price: product.price - product.sale?.value,
+      price: productPrice,
       color: selectedColor.toLowerCase(),
       size: selectedSize,
       fit: fit.toLowerCase(),
@@ -143,8 +152,10 @@ const ProductSection = ({ product, displayProductDescription }) => {
               aria-labelledby="product-price"
             >
               <span id="product-price" className="text-[28px]">
-                {product.sale?.value
+                {product?.sale?.value
                   ? product.price - product.sale?.value
+                  : product?.discount?.value
+                  ? product.price - product.discount?.value
                   : product.price}
               </span>
               <span className="text-[18px] pt-2">{t("cartPage.unit")}</span>

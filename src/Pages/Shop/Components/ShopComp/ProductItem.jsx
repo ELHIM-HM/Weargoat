@@ -19,12 +19,23 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const { cartList } = useSelector((state) => state.cartList);
 
   const handleAddToCart = (product) => {
+
+    let productPrice = product.price
+
+    if(product?.sale?.value){
+      productPrice = product.price - product?.sale?.value
+    }
+
+    if(product?.discount?.value){
+      productPrice = product.price - product?.discount?.value
+    }
+
     const obj = {
       product: product._id,
       black: product.images.black.front,
       white: product.images.white.front,
       title: product.title,
-      price: product.price - product.sale.value,
+      price: productPrice,
       color: "black",
       size: "L",
       fit: "normal",
