@@ -368,6 +368,7 @@
     "currency": "Mad",
     "description": "Description",
     "color": "Couleur",
+    "inCart": "Dans le panier",
     "fit": "Coupe",
     "size": "Taille",
     "quantity": "Quantité",

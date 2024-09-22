@@ -360,6 +360,7 @@
     "inStock": "متوفر",
     "outStock": "غير متوفر",
     "price": "السعر",
+    "inCart": " في السلة",
     "currency": "دم",
     "description": "الوصف",
     "color": "اللون",

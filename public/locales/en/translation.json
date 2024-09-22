@@ -365,6 +365,7 @@
     "color": "Color",
     "fit": "Fit",
     "size": "Size",
+    "inCart": "In cart",
     "quantity": "Quantity",
     "addToCart": "Add to cart",
     "addToWishlist": "Add to wishlist",
