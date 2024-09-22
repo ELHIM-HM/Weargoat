@@ -19,15 +19,14 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const { cartList } = useSelector((state) => state.cartList);
 
   const handleAddToCart = (product) => {
+    let productPrice = product.price;
 
-    let productPrice = product.price
-
-    if(product?.sale?.value){
-      productPrice = product.price - product?.sale?.value
+    if (product?.sale?.value) {
+      productPrice = product.price - product?.sale?.value;
     }
 
-    if(product?.discount?.value){
-      productPrice = product.price - product?.discount?.value
+    if (product?.discount?.value) {
+      productPrice = product.price - product?.discount?.value;
     }
 
     const obj = {
@@ -239,6 +238,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <p className="text-gray-700 font-semibold">
             {product?.sale?.value
               ? product.price - product?.sale?.value
+              : product.discount?.value
+              ? product.price - product?.discount?.value
               : product.price}
             {t("cartPage.unit")}
           </p>
@@ -249,7 +250,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           )}
           {product.discount && (
             <del className="text-gray-600 font-semibold text-xs">
-              {product.price - product.discount.value || 1} {t("cartPage.unit")}
+              {product.price || 1} {t("cartPage.unit")}
             </del>
           )}
         </div>
