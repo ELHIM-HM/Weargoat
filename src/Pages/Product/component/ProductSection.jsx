@@ -159,7 +159,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                   : product.price}
               </span>
               <span className="text-[18px] pt-2">{t("cartPage.unit")}</span>
-              {product.sale && (
+              {product.sale || product.discount && (
                 <del className="text-gray-600 font-semibold text-xl mt-2 ml-2">
                   {product.price || 1} {t("cartPage.unit")}
                 </del>
