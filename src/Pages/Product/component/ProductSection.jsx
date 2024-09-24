@@ -19,7 +19,6 @@ const ProductSection = ({ product, displayProductDescription }) => {
   const { handleNavigation } = usePageNavigation();
 
   const [quantity, setQuantity] = useState(1);
-  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const isExistInWishList = (id) => {
@@ -47,7 +46,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
 
   const handleBuyNowClick = async (product) => {
     handleAddToCart(product);
-    await handleNavigation("/cart", () => import("../../Cart/Cart"));
+    await handleNavigation("cart", () => import("../../Cart/Cart"));
   };
 
   const handleAddToCart = (product) => {

@@ -248,7 +248,7 @@ const Custom = () => {
     setView("front"); // Go back to front view
     setTotalPrice(baseCapital); // Reset price to base capital
 
-    handleNavigation("/cart", () => import("../../../Cart/Cart"));
+    handleNavigation("cart", () => import("../../../Cart/Cart"));
   };
 
   // Convert percentage to pixels based on container size

@@ -6,18 +6,20 @@ import {
   faTruck,
   faHandshake,
 } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import useScrollToSection from "../../../Hooks/useScrollToSection";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
+
 
 const AboutUsPage = () => {
   const { t } = useTranslation();
   const { scrollToSection } = useScrollToSection();
   const { handleNavigation } = usePageNavigation();
+  const {lng} = useParams()
 
   const onShopClick = async () => {
-    await handleNavigation("/shop", () => import("../../Shop/Shop"));
+    await handleNavigation('shop', () => import("../../Shop/Shop"));
   };
 
   return (
@@ -157,7 +159,7 @@ const AboutUsPage = () => {
             </button>
             <button
               className="bg-white text-black px-8 py-3 mx-1 rounded-full font-semibold hover:bg-[#d4d3d3bb] hover:text-white transition duration-300 my-4 md:my-0"
-              onClick={() => scrollToSection('/','custom')}
+              onClick={() => scrollToSection('home','custom',0,0)}
               aria-label={t("aboutPage.cta.createCustomDesign")}
             >
               {t("aboutPage.cta.createCustomDesign")}

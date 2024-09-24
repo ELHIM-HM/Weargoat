@@ -6,15 +6,21 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 const ProductDetail = ({ description, image, title, category }) => {
   const [opneAccordion, setOpneAccordion] = useState("A");
   const { t } = useTranslation();
+  const [mobileOpen , setMobileOpen] = useState({
+    A : false,
+    B : false,
+  })
 
   const handleToggle = (accordoinTitle) => {
     setOpneAccordion((prev) => (prev === accordoinTitle ? "" : accordoinTitle));
   };
 
+  console.log('mobileOpen : ',mobileOpen)
+
   const A = (
     <div
-      className={`md:flex flex-row justify-between gap-4 lg:mt-14 lg:gap-10 transition-opacity duration-500 ease-in-out ${
-        opneAccordion === "A" ? "opacity-100" : "opacity-0" 
+      className={`md:flex flex-row justify-between gap-4 lg:mt-14 lg:gap-10 transition-opacity duration-500 ease-in-out   ${
+        opneAccordion === "A" || mobileOpen.A ? "opacity-100" : "opacity-0" 
       }`}
     >
       <div className="mb-8 sm:w-[50%]">
@@ -33,7 +39,7 @@ const ProductDetail = ({ description, image, title, category }) => {
 
       <div className="relative inline-block ">
         <LazyLoadImage
-          src={image}
+          src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725403244/qualityClothes_chjm79.avif"
           alt={t("productPage.elegantTrendy")}
           className="w-full object-cover rounded-3xl lg:w-[500px] "
         />
@@ -43,8 +49,8 @@ const ProductDetail = ({ description, image, title, category }) => {
 
   const B = (
     <div
-      className={`transition-opacity duration-500 ease-in-out ${
-        opneAccordion === "B" ? "opacity-100" : "opacity-0"
+      className={`transition-opacity duration-500 ease-in-out  ${
+        opneAccordion === "B" || mobileOpen.B ? "opacity-100" : "opacity-0"
       }`}
     >
       <h2 className="text-lg font-semibold mb-4">
@@ -76,15 +82,19 @@ const ProductDetail = ({ description, image, title, category }) => {
       <div className="block md:hidden transition-opacity duration-500 ease-in-out">
         <Accordion
           title={t("productPage.productDescription")}
-          isOpen={opneAccordion === "A"}
+          isOpen={mobileOpen.A}
           onToggle={() => handleToggle("A")}
+          setMobileOpen = {setMobileOpen}
+          id="A"
         >
           {A}
         </Accordion>
         <Accordion
           title={t("productPage.shippingInformation")}
-          isOpen={opneAccordion === "B"}
+          isOpen={mobileOpen.B}
           onToggle={() => handleToggle("B")}
+          setMobileOpen = {setMobileOpen}
+          id="B"
         >
           {B}
         </Accordion>

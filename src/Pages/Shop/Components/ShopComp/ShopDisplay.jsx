@@ -21,6 +21,7 @@ import {
 } from "../../../../Admin/api/productSlice";
 import { useGetAllProductsQuery } from "../../../../Admin/api/productsApiSlice";
 import ProductSkeleton from "../../../GeneralComponents/skeleton/ProductSkeleton";
+import { useSearchParams } from "react-router-dom";
 
 export default function ShopDisplay() {
   const { t, i18n } = useTranslation();
@@ -29,9 +30,14 @@ export default function ShopDisplay() {
   const [sideBar, setSideBar] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const shopDisplayRef = useRef(null);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const { category, collections, type, page, products, totalProducts } =
     useSelector((state) => state.product);
+
+  const paramType = searchParams.get("type");
+  const paramCategory = searchParams.get("category");
+  const paramCollection = searchParams.get("collection");
 
   const dispatch = useDispatch();
 
@@ -65,6 +71,25 @@ export default function ShopDisplay() {
       dispatch(setTotalProducts(data.totalProducts));
     }
   }, [data]);
+
+  useEffect(() => {
+
+    if(paramType){
+      dispatch(setType({ar : paramType , fr: paramType , en : paramType}))
+    }
+
+    if(paramCategory){
+      dispatch(setCategory({ar : paramCategory , fr: paramCategory , en : paramCategory}))
+    }
+
+
+    if(paramCollection){
+      dispatch(setCollections({ar : paramCollection , fr: paramCollection , en : paramCollection}))
+    }
+
+    setSearchParams({})
+
+  }, [paramType, paramCategory, paramCollection]);
 
   const handleColorChange = (productId, color) => {
     setSelectedColor((prevState) => ({
@@ -139,7 +164,7 @@ export default function ShopDisplay() {
             handleLayoutChange={handleLayoutChange}
           />
           <div className="flex items-center">
-            <p className="mr-2 hidden md:block">{t("shopPage.sortBy")}</p>
+            {/* <p className="mr-2 hidden md:block">{t("shopPage.sortBy")}</p>
             <div className="relative ml-1 max-w-48">
               <select
                 id="sort"
@@ -168,7 +193,7 @@ export default function ShopDisplay() {
                   <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
                 </svg>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
 

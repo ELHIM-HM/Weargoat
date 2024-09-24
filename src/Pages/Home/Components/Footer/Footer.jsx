@@ -40,17 +40,17 @@ const Footer = () => {
       key.status && {
         name: getItemLangue(key, "category"),
         element: "shop-display",
-        page: "/shop",
+        page: "shop",
         value: { en: key.categoryEn, ar: key.categoryAr, fr: key.categoryFr },
       }
   );
 
   const list2 = [
-    { name: t("footer.navigation.home"), page: "/", element: "" },
-    { name: t("footer.navigation.shop"), page: "/shop", element: "" },
-    { name: t("footer.navigation.aboutUs"), page: "/aboutUs", element: "" },
-    { name: t("footer.navigation.wishlist"), page: "/wishs", element: "" },
-    { name: t("footer.navigation.cart"), page: "/cart", element: "" },
+    { name: t("footer.navigation.home"), page: "home", element: "" },
+    { name: t("footer.navigation.shop"), page: "shop", element: "" },
+    { name: t("footer.navigation.aboutUs"), page: "aboutUs", element: "" },
+    { name: t("footer.navigation.wishlist"), page: "wishs", element: "" },
+    { name: t("footer.navigation.cart"), page: "cart", element: "" },
   ];
 
   const list3 = collections?.collections?.map(
@@ -58,7 +58,7 @@ const Footer = () => {
       key.status && {
         name: getItemLangue(key, "collection"),
         element: "shop-display",
-        page: "/shop",
+        page: "shop",
         value: {
           en: key.collectionEn,
           ar: key.collectionAr,
@@ -94,7 +94,7 @@ const Footer = () => {
           {t("footer.contactUs")}
         </h2>
         <address className="flex flex-col items-center gap-2 w-fit mx-auto">
-          <p className="text-lg">
+          <div className="text-lg">
             <strong>{t("footer.phone")}</strong>{" "}
             <div>
               <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_1}`}>
@@ -105,7 +105,7 @@ const Footer = () => {
                 {import.meta.env.VITE_SUPPORT_NUMBER_2}
               </a>
             </div>
-          </p>
+          </div>
           <p className="text-lg">
             <strong>{t("footer.email")}</strong>{" "}
             <a href="mailto:support@weargoat.store">support@weargoat.store</a>

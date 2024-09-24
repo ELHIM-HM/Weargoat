@@ -26,14 +26,28 @@ export default {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
         },
-        slideInRight: {
-          "0%": { transform: "translateX(100%)", opacity: "0" },
-          "100%": { transform: "translateX(0)", opacity: "1" },
-        },
+
         slideInLeft: {
-          "0%": { transform: "translateX(-100%)", opacity: "0" },
-          "100%": { transform: "translateX(0)", opacity: "1" },
+          "0%": {
+            transform: "translateX(-100%)",
+            opacity: 0,
+          },
+          "100%": {
+            transform: "translateX(0)",
+            opacity: 1,
+          },
         },
+        slideInRight: {
+          "0%": {
+            transform: "translateX(100%)",
+            opacity: 0,
+          },
+          "100%": {
+            transform: "translateX(0)",
+            opacity: 1,
+          },
+        },
+
         leftToRight: {
           to: { width: "100%" },
         },
@@ -52,8 +66,8 @@ export default {
       },
     },
     animation: {
-      "slide-in-right": "slideInRight 1s ease-in-out forwards",
-      "slide-in-left": "slideInLeft 1s ease-in-out forwards",
+      "slide-in-right": "slideInRight 0.5s ease-in-out forwards",
+      "slide-in-left": "slideInLeft 0.5s ease-in-out forwards",
       borderHover: "leftToRight 1s linear forwards",
       slide: "slide 5s infinite",
       "custom-spin": "spin 1s linear infinite",

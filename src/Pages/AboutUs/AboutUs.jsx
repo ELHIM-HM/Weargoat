@@ -6,9 +6,17 @@ import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
 import Footer from "../Home/Components/Footer/Footer";
 import AboutUsPage from "./Components/AboutUsPage";
+import {  useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const AboutUs = () => {
-  const { t } = useTranslation();
+  const { t ,i18n } = useTranslation();
+  const location = useLocation()
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
 
   return (
     <>
@@ -43,7 +51,7 @@ const AboutUs = () => {
 
         <meta name="keywords" content={t("aboutPage.keywords")} />
 
-        <link rel="canonical" href="https://www.weargoat.store/aboutUs" />
+        <link rel="canonical" href={fullUrl} />
 
         {/* Open Graph / Meta */}
         <meta property="og:title" content={t("aboutPage.ogTitle")} />
@@ -51,7 +59,7 @@ const AboutUs = () => {
           property="og:description"
           content={t("aboutPage.ogDescription")}
         />
-        <meta property="og:url" content="https://www.weargoat.store/aboutUs" />
+        <meta property="og:url" content={fullUrl} />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"
@@ -67,7 +75,7 @@ const AboutUs = () => {
             "@context": "https://schema.org",
             "@type": "ClothingStore",
             name: "WearGoat",
-            url: "https://www.weargoat.store/",
+            url: baseUrl,
             logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             sameAs: [
               import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
@@ -81,7 +89,9 @@ const AboutUs = () => {
       <TopNotification />
       <HeaderNav />
       <AboutUsPage />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

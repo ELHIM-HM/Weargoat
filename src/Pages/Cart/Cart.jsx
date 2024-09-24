@@ -5,9 +5,16 @@ import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
 import CartShow from "./Components/CartShow";
 import Footer from "../Home/Components/Footer/Footer";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const Cart = () => {
   const { t, i18n } = useTranslation(); // Destructure i18n and translation functions
+  const location = useLocation()
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
 
   return (
     <>
@@ -25,7 +32,7 @@ const Cart = () => {
         <meta name="description" content={t("cartPage.meta_description")} />
         <link
           rel="canonical"
-          href="https://www.weargoat.store/cart"
+          href={fullUrl}
         />
         <meta
           property="og:title"
@@ -41,14 +48,16 @@ const Cart = () => {
         />
         <meta
           property="og:url"
-          content="https://www.weargoat.store/cart"
+          content={fullUrl}
         />
         <meta property="og:type" content="website" />
       </Helmet>
       <TopNotification />
       <HeaderNav />
       <CartShow />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

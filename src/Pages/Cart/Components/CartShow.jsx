@@ -7,7 +7,7 @@ import {
   faArrowLeft,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -28,6 +28,7 @@ const CartShow = () => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const {lng} = useParams()
 
   const { cartList, cartLength, userId, custom, totalOrderPrice } = useSelector(
     (state) => state.cartList
@@ -61,7 +62,7 @@ const CartShow = () => {
   };
 
   const onShopClick = async () => {
-    await handleNavigation("/shop", () => import("../../Shop/Shop"));
+    await handleNavigation(`shop`, () => import("../../Shop/Shop"));
   };
 
   const handleDecrementCustom = (index) => {
@@ -87,7 +88,7 @@ const CartShow = () => {
 
   const handleShippingClick = async () => {
     if (preLoadedPages["/shipping"]) {
-      navigate("/shipping");
+      navigate(`/${lng}/shipping`);
       return;
     }
 
@@ -97,7 +98,7 @@ const CartShow = () => {
       dispatch(addLoadedPage("/shipping"));
 
       NProgress.done();
-      navigate("/shipping");
+      navigate(`/${lng}/shipping`);
     } catch (error) {
       console.error(`Error loading  shipping}`, error);
     }

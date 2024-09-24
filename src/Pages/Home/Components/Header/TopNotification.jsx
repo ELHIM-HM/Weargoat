@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import useScrollToSection from "../../../../Hooks/useScrollToSection";
 
 const TopNotification = () => {
   const { t, i18n } = useTranslation();
   const [showPromo, setShowPromo] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { scrollToSection } = useScrollToSection();
 
   useEffect(() => {
     const promoInterval = setInterval(() => {
@@ -26,7 +30,19 @@ const TopNotification = () => {
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
     document.body.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+    // Extract the current path without the language part
+    const pathWithoutLanguage = location.pathname.split("/").slice(2).join("/");
+
+    // Update the URL with the selected language
+    navigate(`/${lang}/${pathWithoutLanguage || "home"}`);
   };
+
+  const pathWithoutLanguage = location.pathname.split("/").slice(2).join("/");
+
+ 
+
+  const duration = pathWithoutLanguage === 'home' ? 0  : 800
 
   return (
     <header
@@ -34,25 +50,26 @@ const TopNotification = () => {
       className="mx-1 sm:mx-5 py-2 md:py-0 flex items-center justify-between px-2"
       aria-label={t("topNotification.support")}
     >
-      <Link
-        to="#"
+      <button
         className="flex cursor-pointer flex-row items-center gap-2"
         aria-label={t("topNotification.support")}
         title={t("topNotification.support")}
-        onClick={() => {
-          document
-            .getElementById("footer")
-            .scrollIntoView({ behavior: "smooth" });
-        }}
+        onClick={() => scrollToSection(pathWithoutLanguage, "footer",duration,0)}
       >
-        <FontAwesomeIcon icon={faEnvelope} size="md" aria-hidden="true" />
+        <FontAwesomeIcon icon={faEnvelope} size="lg" aria-hidden="true" />
         <p className="hidden sm:block">{t("topNotification.support")}</p>
-      </Link>
+      </button>
 
       {/* Animating Text Section */}
       <div
-        className={`w-fit transition-all duration-300  ${
-          showPromo ? `text-red-500 font-semibold animate-zoomInOut ${i18n.language === 'fr' ? 'text-[11px] sm:text-base' : 'text-[12px] sm:text-base'}` : "text-black"
+        className={`w-fit transition-all duration-300   ${
+          showPromo
+            ? `text-red-500 font-semibold animate-zoomInOut ${
+                i18n.language === "fr"
+                  ? "text-[11px] sm:text-base"
+                  : "text-[12px] sm:text-base"
+              }`
+            : "text-black"
         }`}
         aria-label={
           showPromo
@@ -76,13 +93,13 @@ const TopNotification = () => {
           name="languages"
           id="language-selector"
           onChange={(e) => changeLanguage(e.target.value)}
-          value={i18n.language ? i18n.language : "ar"}
+          value={i18n.language ? i18n.language : "en"}
           className="w-[20px] sm:w-auto py-1 pr-0 bg-transparent cursor-pointer"
           aria-label={t("topNotification.selectLanguage")}
         >
           <option value="ar">العربية</option>
-          <option value="en">English</option>
           <option value="fr">French</option>
+          <option value="en">English</option>
         </select>
       </div>
     </header>

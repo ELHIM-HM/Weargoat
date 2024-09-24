@@ -5,9 +5,17 @@ import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
 import Shipping from "./Components/Shipping";
 import Footer from "../Home/Components/Footer/Footer";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const Cart = () => {
-  const { t } = useTranslation();
+  const { t , i18n } = useTranslation();
+  const location = useLocation()
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
   return (
     <>
       <Helmet>
@@ -24,7 +32,7 @@ const Cart = () => {
           name="description"
           content={t("shippingPage.shippingDescription")}
         />
-        <link rel="canonical" href={`https://www.weargoat.store/shipping`}/>
+        <link rel="canonical" href={fullUrl}/>
 
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={t("shippingPage.ogTitle")} />
@@ -36,14 +44,16 @@ const Cart = () => {
           property="og:image"
           content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
-        <meta property="og:url" content={`https://www.weargoat.store/shipping`}/>
+        <meta property="og:url" content={fullUrl}/>
         <meta property="og:type" content="website" />
       </Helmet>
 
       <TopNotification />
       <HeaderNav />
       <Shipping />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

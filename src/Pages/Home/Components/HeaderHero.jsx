@@ -153,7 +153,7 @@ const HeaderHero = () => {
               >
                 <button
                   onClick={() =>
-                    handleNavigation(`/product/${slide.slug}`, () =>
+                    handleNavigation(`product/${slide.slug}`, () =>
                       import("../../Product/Product")
                     )
                   }

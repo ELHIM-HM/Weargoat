@@ -1,6 +1,6 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   clearAll,
   setCategory,
@@ -31,6 +31,7 @@ const ListOfLink = ({ title, links, left = false, id }) => {
   const dispatch = useDispatch();
   const { handleNavigation, handleScroll } = usePageNavigation();
   const navigate = useNavigate();
+  const {lng} = useParams()
 
   const handleLinkClick = (page, element, value) => {
     if (id === "Categories") {
@@ -42,18 +43,18 @@ const ListOfLink = ({ title, links, left = false, id }) => {
       dispatch(setCollections(value));
       handleScroll(page, element, () => import("../../../Shop/Shop"));
     } else if (id === "Pages") {
-      if (page === "/") {
-        navigate("/");
-      } else if (page === "/shop") {
+      if (page === "home") {
+        navigate(`/${lng}/home`);
+      } else if (page === "shop") {
         handleNavigation(page, () => import("../../../Shop/Shop"));
-      } else if (page === "/aboutUs") {
+      } else if (page === "aboutUs") {
         handleNavigation(page, () => import("../../../AboutUs/AboutUs"));
-      } else if (page === "/wishs") {
+      } else if (page === "wishs") {
         handleNavigation(page, () => import("../../../Wishs/WishList"));
-      } else if (page === "/cart") {
+      } else if (page === "cart") {
         handleNavigation(page, () => import("../../../Cart/Cart"));
       }
-    } else if (id === "Resources") navigate("/");
+    } else if (id === "Resources") navigate(`/${lng}/home`);
   };
 
   return (

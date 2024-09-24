@@ -2,15 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faPaperPlane } from "@fortawesome/free-solid-svg-icons";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Selector from "./Selector";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  
-  clearCart,
- 
-  
-} from "../../../Admin/api/cart/cartSlice";
+import { clearCart } from "../../../Admin/api/cart/cartSlice";
 
 import { useCreateOrderMutation } from "../../../Admin/api/orders/ordersApiSlice";
 import Spinner from "../../GeneralComponents/Spinner";
@@ -21,6 +16,7 @@ import { addLoadedPage } from "../../../Admin/api/loadingSlice";
 const Shipping = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const { lng } = useParams();
 
   const dispatch = useDispatch();
   const { cartList, totalOrderPrice, userId, custom } = useSelector(
@@ -29,8 +25,6 @@ const Shipping = () => {
   const { preLoadedPages } = useSelector((state) => state.loading);
   const [errors, setErrors] = useState({});
   const [selectedCityInfo, setSelectedCityInfo] = useState(null);
-
- 
 
   const [formData, setFormData] = useState({
     userName: "",
@@ -42,13 +36,9 @@ const Shipping = () => {
     gender: "",
   });
 
-  
   const [createOrder] = useCreateOrderMutation();
 
   const [isLoadingOrder, setIsLoadingOrder] = useState(false);
-
-  
-  
 
   const handleChange = (e) => {
     setFormData({
@@ -81,7 +71,6 @@ const Shipping = () => {
       setErrors(validationErrors);
     } else {
       const userData = { ...formData, city: selectedCityInfo.name };
-      
 
       const processImagesAndUpload = async (data) => {
         const uploadedData = {
@@ -140,7 +129,7 @@ const Shipping = () => {
         }).unwrap();
 
         if (preLoadedPages["/bill"]) {
-          navigate("/bill");
+          navigate(`/${lng}/bill`);
           return;
         }
 
@@ -149,7 +138,7 @@ const Shipping = () => {
         dispatch(addLoadedPage("/bill"));
         NProgress.done();
 
-        navigate("/bill", {
+        navigate(`/${lng}/bill`, {
           state: {
             orderId: data.id,
             orderDate: data.date,
@@ -174,10 +163,6 @@ const Shipping = () => {
     return subTotal;
   };
 
-  
-
-  
-
   return (
     <main className="mt-[100px]">
       <h1 className="text-center font-bold text-3xl mb-10">
@@ -189,7 +174,8 @@ const Shipping = () => {
             <div className="md:flex gap-x-5 items-center">
               <div className="w-full">
                 <label htmlFor="" className="block text-l font-medium ">
-                  {t("shippingPage.shipping.userName")} <span className="text-red-500  font-bold">*</span>:
+                  {t("shippingPage.shipping.userName")} :
+                  <span className="text-red-500  font-bold mt-0.5">*</span>
                 </label>
                 <input
                   type="text"
@@ -209,7 +195,8 @@ const Shipping = () => {
               </div>
               <div className="w-full">
                 <label htmlFor="" className="block text-l font-medium">
-                  {t("shippingPage.shipping.phoneNumber")} <span className="text-red-500  font-bold">*</span>:
+                  {t("shippingPage.shipping.phoneNumber")} :
+                  <span className="text-red-500  font-bold ">*</span>
                 </label>
                 <input
                   type="number"
@@ -231,9 +218,9 @@ const Shipping = () => {
               </div>
             </div>
 
-            <div className="md:flex gap-x-5 items-center">
-              <div className="w-full ">
-                <label htmlFor="" className="block text-md font-medium ">
+            <div className="md:flex gap-x-5 items-center items-center">
+              <div className="w-full">
+                <label htmlFor="" className="block text-lg font-medium mt-3">
                   {t("shippingPage.shipping.email")}:
                 </label>
                 <input
@@ -242,40 +229,52 @@ const Shipping = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={t("shippingPage.shipping.emailPlaceholder")}
-                  className="py-1 h-9 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
+                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
                 />
-                <div className="h-4"></div>
+                {errors.address && formData.address.length === 0 && (
+                  <p className="text-red-500 text-sm mb-1.5 opacity-0">
+                    {errors.address}
+                  </p>
+                )}
               </div>
               <div className="w-full">
-                <label htmlFor="" className="block text-l font-medium w-full">
-                  {t("shippingPage.shipping.postalCode")}:
+                <label htmlFor="" className="block text-lg font-medium mt-3">
+                  {t("shippingPage.shipping.address")}:
+                  <span className="text-red-500 font-bold mt-0.5">*</span>
                 </label>
-                <input
-                  type="number"
-                  name="postalCode"
-                  value={formData.postalCode}
+                <textarea
+                  name="address"
+                  value={formData.address}
                   onChange={handleChange}
-                  placeholder={t("shippingPage.shipping.postalCodePlaceholder")}
-                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
-                />
-                <div className="h-4"></div>
+                  rows="2"
+                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
+                ></textarea>
+                {errors.address && formData.address.length === 0 && (
+                  <p className="text-red-500 text-sm mb-1.5">
+                    {errors.address}
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Gender Selection */}
-            <div className="md:flex gap-x-5 items-center">
+            <div className="md:flex gap-x-5 items-center mb-8">
               <div className="w-full">
                 <label htmlFor="" className="w-full block text-lg font-medium ">
-                  {t("shippingPage.shipping.city")} <span className="text-red-500  font-bold">*</span>:
+                  {t("shippingPage.shipping.city")} :
+                  <span className="text-red-500  font-bold mt-0.5">*</span>
                 </label>
                 <div className="w-full md:flex justify-between items-center">
                   <Selector setSelectedCityInfo={setSelectedCityInfo} />
                 </div>
+                {errors.gender && (
+                  <p className="text-red-500 text-sm mt-1 opacity-0">{errors.gender}</p>
+                )}
               </div>
               <div className="w-full">
                 <fieldset>
                   <legend className="block text-l font-medium mb-2">
-                    {t("shippingPage.shipping.gender")} <span className="text-red-500  font-bold">*</span>:
+                    {t("shippingPage.shipping.gender")} :
+                    <span className="text-red-500  font-bold mt-0.5">*</span>
                   </legend>
                   <div className="flex items-center space-x-4">
                     <div className="flex items-center">
@@ -294,7 +293,7 @@ const Shipping = () => {
                         className={`accent-black mx-1 `}
                       />
                       <label htmlFor="male">
-                        {t("shippingPage.shipping.male")} 
+                        {t("shippingPage.shipping.male")}
                       </label>
                     </div>
                     <div className="flex items-center">
@@ -322,23 +321,56 @@ const Shipping = () => {
                   <p className="text-red-500 text-sm mt-1">{errors.gender}</p>
                 )}
               </div>
+              {/* <div className="w-full">
+                <label htmlFor="" className="block text-l font-medium w-full">
+                  {t("shippingPage.shipping.postalCode")}:
+                </label>
+                <input
+                  type="number"
+                  name="postalCode"
+                  value={formData.postalCode}
+                  onChange={handleChange}
+                  placeholder={t("shippingPage.shipping.postalCodePlaceholder")}
+                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
+                />
+                <div className="h-4"></div>
+              </div> */}
             </div>
-            <div>
+
+            {/* Gender Selection */}
+            {/* <div className="md:flex gap-x-5 items-center">
+            <div className="w-full">
+                <label htmlFor="" className="block text-xl font-medium mt-3 ">
+                  {t("shippingPage.shipping.email")}:
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder={t("shippingPage.shipping.emailPlaceholder")}
+                  className="py-1 h-9 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
+                />
+               
+              </div>
+              <div className="w-full">
               <label htmlFor="" className="block text-xl font-medium mt-3">
-                {t("shippingPage.shipping.address")} <span className="text-red-500  font-bold">*</span>:
+                {t("shippingPage.shipping.address")} :<span className="text-red-500  font-bold mt-0.5">*</span>
               </label>
               <textarea
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
                 id=""
-                rows="5"
+                rows="2"
                 className="py-1 px-2 border rounded-sm border-black mt-2  placeholder:text-md placeholder:text-slate-500 w-full "
               ></textarea>
               {errors.address && formData.address.length === 0 && (
                 <p className="text-red-500 text-sm mb-1.5">{errors.address}</p>
               )}
             </div>
+            </div> */}
+            
           </div>
           <div
             className={`md:flex justify-between items-center border-t-[1px] pt-4 border-black w-full ${
@@ -346,7 +378,7 @@ const Shipping = () => {
             }`}
           >
             <Link
-              to="/cart"
+              to={`/${lng}/cart`}
               className={`block w-full text-center md:w-max bg-white my-2 text-black px-4 py-2 rounded-md border border-black hover:bg-black hover:text-white transition-all duration-300 ${
                 i18n.language == "ar" ? " md:ml-3" : " md:mr-3"
               }`}
@@ -494,7 +526,6 @@ const Shipping = () => {
         </div>
       </section>
     </main>
-    
   );
 };
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShoppingCart } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../../../Admin/api/cart/cartSlice";
@@ -17,6 +17,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const dispatch = useDispatch();
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
+  const {lng} = useParams()
 
   const handleAddToCart = (product) => {
     let productPrice = product.price;
@@ -133,7 +134,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           onClick={() => {
             window.scrollTo(0, 0);
           }}
-          to={`/product/${product.slug}`}
+          to={`/${lng}/product/${product.slug}`}
+
           state={{ product }}
         >
           <LazyLoadImage
@@ -224,7 +226,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           onClick={() => {
             window.scrollTo(0, 0);
           }}
-          to={`/product/${product.slug}`}
+          to={`/${lng}/product/${product.slug}`}
           className="block"
           state={{ product }}
         >
@@ -241,7 +243,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
               : product.discount?.value
               ? product.price - product?.discount?.value
               : product.price}
-            {t("cartPage.unit")}  
+            {t("cartPage.unit")}
           </p>
           {product.sale && (
             <del className="text-gray-600 font-semibold text-xs">

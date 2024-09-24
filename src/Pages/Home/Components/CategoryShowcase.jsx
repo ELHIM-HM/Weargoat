@@ -20,7 +20,7 @@ const CategoryShowcase = () => {
 
   const categories = [
     {
-      page: "/",
+      page: "home",
       element: "custom",
       category: { en: "", ar: "", fr: "" },
       type: "",
@@ -34,10 +34,10 @@ const CategoryShowcase = () => {
       className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2",
     },
     {
-      page: "/shop",
+      page: "shop",
       element: "shop-display",
       category: { en: "t-shirt", ar: "أقمصة", fr: "t-shirt" },
-      type: "new",
+      type: "",
       collections: { en: "", ar: "", fr: "" },
       title: t("categories.trendingTshirts.title"),
       subtitle: t("categories.trendingTshirts.subtitle"),
@@ -48,7 +48,7 @@ const CategoryShowcase = () => {
     },
 
     {
-      page: "/shop",
+      page: "shop",
       element: "shop-display",
       category: { en: "", ar: "", fr: "" },
       type: "",
@@ -61,7 +61,7 @@ const CategoryShowcase = () => {
       className: "col-span-1 row-span-1 md:col-span-1 md:row-span-2",
     },
     {
-      page: "/shop",
+      page: "shop",
       element: "shop-display",
       category: { en: "", ar: "", fr: "" },
       type: "",
@@ -114,13 +114,13 @@ const CategoryShowcase = () => {
       );
     }
 
-    if (page === "/shop") {
-      await handleScroll("/shop", "shop-display", () =>
+    if (page === "shop") {
+      await handleScroll("shop", "shop-display", () =>
         import("../../Shop/Shop")
       );
     }
 
-    scrollToSection(page, element);
+    scrollToSection(page, element,800,0);
   };
 
   return (

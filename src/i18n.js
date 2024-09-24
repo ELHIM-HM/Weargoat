@@ -9,7 +9,7 @@ i18n
   .use(initReactI18next) // Passes i18n down to react-i18next
   .init({
     supportedLngs: ["ar", "en", "fr"], // Specify the languages your app supports
-    fallbackLng: "ar", // Default language
+    fallbackLng: "en", // Default language
     detection: {
       order: [
         "querystring",

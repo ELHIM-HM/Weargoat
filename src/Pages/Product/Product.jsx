@@ -13,6 +13,7 @@ import RelatedCategory from "./component/RelatedCategory";
 import { useGetProductBySlugQuery } from "../../Admin/api/productsApiSlice";
 import LazyLoad from "react-lazyload";
 import ProductSectionSkeleton from "../GeneralComponents/skeleton/ProductSectionSkeleton";
+import { Element } from "react-scroll";
 
 const Product = () => {
   const location = useLocation();
@@ -53,6 +54,13 @@ const Product = () => {
   } else if (i18n.language === "en") {
     displayProductDescription = product?.descriptionEn;
   }
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
+
+
   return (
     <>
       <Helmet>
@@ -79,7 +87,7 @@ const Product = () => {
         <meta property="og:image" content={product?.images.black.front} />
         <meta
           property="og:url"
-          content={`https://www.weargoat.store/product/${slug}`}
+          content={fullUrl}
         />
         <meta property="og:type" content="product" />
 
@@ -107,7 +115,7 @@ const Product = () => {
 
         <link
           rel="canonical"
-          href={`https://www.weargoat.store/product/${slug}`}
+          href={fullUrl}
         />
 
         <meta name="robots" content="index, follow" />
@@ -130,7 +138,7 @@ const Product = () => {
             sku: product?.sku || "", // Fallback to an empty string if undefined
             offers: {
               "@type": "Offer",
-              url: `https://www.weargoat.store/product/${slug}`, // Use template literal for concatenation
+              url: fullUrl, // Use template literal for concatenation
               priceCurrency: "MAD",
               price: product?.price || "", // Fallback to an empty string if undefined
               itemCondition: "https://schema.org/NewCondition",
@@ -148,7 +156,7 @@ const Product = () => {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "WearGoat",
-            url: "https://www.weargoat.store/",
+            url: baseUrl,
             logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             sameAs: [
               import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
@@ -183,7 +191,9 @@ const Product = () => {
         <RelatedCategory category={product?.category} id={product?._id} />
       </LazyLoad>
 
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

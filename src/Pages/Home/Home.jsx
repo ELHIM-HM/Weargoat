@@ -14,15 +14,22 @@ import Footer from "./Components/Footer/Footer";
 
 import { Element } from "react-scroll";
 import LazyLoad from "react-lazyload";
+import { useLocation } from "react-router-dom";
 
 const Home = () => {
-  const { t } = useTranslation(); // i18next hook to access translations
+  const { t, i18n } = useTranslation(); // i18next hook to access translations
+  const location = useLocation();
+
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname;
+
+  const fullUrl = `${baseUrl}${currentPath}`;
 
   return (
     <>
       <Helmet>
         <title>{t("meta.title")}</title>
-        <link rel="canonical" href="https://www.weargoat.store/" />
+        <link rel="canonical" href={fullUrl} />
 
         <link
           rel="apple-touch-icon"
@@ -52,26 +59,14 @@ const Home = () => {
         <meta name="keywords" content={t("meta.keywords")} />
 
         {/* Hreflang for Multilingual SEO */}
-        <link
-          rel="alternate"
-          href="https://www.weargoat.store/er"
-          hreflang="en"
-        />
-        <link
-          rel="alternate"
-          href="https://www.weargoat.store/ar"
-          hreflang="ar"
-        />
-        <link
-          rel="alternate"
-          href="https://www.weargoat.store/fr"
-          hreflang="fr"
-        />
+        <link rel="alternate" href={`${baseUrl}/en`} hreflang="en" />
+        <link rel="alternate" href={`${baseUrl}/ar`} hreflang="ar" />
+        <link rel="alternate" href={`${baseUrl}/fr`} hreflang="fr" />
 
         {/* Open Graph / Facebook */}
         <meta property="og:title" content={t("meta.ogTitle")} />
         <meta property="og:description" content={t("meta.ogDescription")} />
-        <meta property="og:url" content={import.meta.env.VITE_DOMAIN_NAME} />
+        <meta property="og:url" content={fullUrl} />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"
@@ -86,7 +81,7 @@ const Home = () => {
             "@context": "https://schema.org",
             "@type": "ClothingStore",
             name: "WearGoat",
-            url: "https://www.weargoat.store/",
+            url: baseUrl,
             logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             sameAs: [
               import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to empty string if undefined
@@ -116,19 +111,18 @@ const Home = () => {
       <LazyLoad height={200} offset={100} once>
         <CategoryShowcase />
       </LazyLoad>
-      <LazyLoad height={300} offset={200} once>
-        <FeaturedProducts />
-      </LazyLoad>
+
+      <FeaturedProducts />
 
       <Element name="custom">
         <Custom />
       </Element>
 
-      <LazyLoad height={300} offset={200} once>
-        <OurService />
-      </LazyLoad>
+      <OurService />
 
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import NProgress from "nprogress";
 import { addLoadedPage } from "../Admin/api/loadingSlice";
 import useScrollToSection from "./useScrollToSection";
@@ -9,10 +9,11 @@ const usePageNavigation = () => {
   const navigate = useNavigate();
   const { preLoadedPages } = useSelector((state) => state.loading);
   const { scrollToSection } = useScrollToSection();
+  const {lng} = useParams()
 
   const handleNavigation = async (page, componentLoader, product = null) => {
     if (preLoadedPages[page]) {
-      navigate(page);
+      navigate(`/${lng}/${page}`);
       return;
     }
 
@@ -22,9 +23,9 @@ const usePageNavigation = () => {
       dispatch(addLoadedPage(page));
       NProgress.done();
       if (product) {
-        navigate(page, { state: { product } });
+        navigate(`/${lng}/${page}`, { state: { product } });
       } else {
-        navigate(page);
+        navigate(`/${lng}/${page}`);
       }
     } catch (error) {
       NProgress.done(); // Make sure NProgress stops on error

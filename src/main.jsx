@@ -1,12 +1,19 @@
 import React, { useEffect, Suspense, useRef } from "react";
 import ReactDOM from "react-dom/client";
 import "./i18n"; // Import the i18n configuration
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  useParams,
+} from "react-router-dom";
 import queryClient from "./api/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import "tailwindcss/tailwind.css";
 import useSocketUserInfo from "./Admin/api/sockets/useSocketUserInfo";
 import Cookies from "js-cookie";
+import { useTranslation } from "react-i18next";
+import { Navigate } from "react-router-dom";
 
 import "./index.css";
 import { store } from "./Admin/api/store";
@@ -49,6 +56,8 @@ const App = () => {
   const dispatch = useDispatch();
   const { userId, cartList } = useSelector((state) => state.cartList);
   const { wishList } = useSelector((state) => state.wishList);
+  const { i18n } = useTranslation();
+  const { lng } = useParams();
 
   const [createUser] = useLazyCreateUserQuery();
   const [getCartListCount] = useLazyGetCartListCountQuery();
@@ -112,24 +121,43 @@ const App = () => {
     };
   }, [cartList, wishList, userId]);
 
+  useEffect(() => {
+    const currentLanguage = window.location.pathname.split("/")[1];
+    if (["en", "fr", "ar"].includes(currentLanguage)) {
+      i18n.changeLanguage(currentLanguage);
+      document.body.setAttribute(
+        "dir",
+        currentLanguage === "ar" ? "rtl" : "ltr"
+      );
+    } else {
+      // Redirect to default language (English) if the language is invalid
+      window.location.href = `/en/home`;
+    }
+  }, [i18n]);
+
   return (
     <>
       <ScrollToTop />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={<Navigate to={`/${i18n.language}/home`} replace />}
+        />
+
+        <Route path="/:lng/home" element={<Home />} />
 
         <Route
-          path="/shop"
+          path="/:lng/shop"
           element={
             <Suspense fallback={<Spinner />}>
               <Shop />
             </Suspense>
           }
         />
-        <Route path={`/product/:slug`} element={<Product />} />
+        <Route path={`/:lng/product/:slug`} element={<Product />} />
         <Route
-          path="/wishs"
+          path="/:lng/wishs"
           element={
             <Suspense fallback={<Spinner />}>
               {" "}
@@ -138,7 +166,7 @@ const App = () => {
           }
         />
         <Route
-          path="/shipping"
+          path="/:lng/shipping"
           element={
             <Suspense fallback={<Spinner />}>
               {" "}
@@ -147,7 +175,7 @@ const App = () => {
           }
         />
         <Route
-          path="/cart"
+          path="/:lng/cart"
           element={
             <Suspense fallback={<Spinner />}>
               <Cart />{" "}
@@ -155,7 +183,7 @@ const App = () => {
           }
         />
         <Route
-          path="/collections"
+          path="/:lng/collections"
           element={
             <Suspense fallback={<Spinner />}>
               {" "}
@@ -164,7 +192,7 @@ const App = () => {
           }
         />
         <Route
-          path="/aboutUs"
+          path="/:lng/aboutUs"
           element={
             <Suspense fallback={<Spinner />}>
               {" "}
@@ -173,7 +201,7 @@ const App = () => {
           }
         />
         <Route
-          path="/bill"
+          path="/:lng/bill"
           element={
             <Suspense fallback={<Spinner />}>
               <Bill />{" "}

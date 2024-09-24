@@ -5,9 +5,19 @@ import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
 import CollectionsShow from "./Components/CollectionsShow";
 import Footer from "../Home/Components/Footer/Footer";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const Collections = () => {
-  const { t } = useTranslation();
+  const { t , i18n } = useTranslation();
+  const location = useLocation()
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location?.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
+
+  console.log('location : ',location?.pathname)
 
   return (
     <>
@@ -24,7 +34,7 @@ const Collections = () => {
 
         <meta name="description" content={t("collectionsPage.description")} />
         <meta name="keywords" content={t("collectionsPage.keywords")} />
-        <link rel="canonical" href="https://www.weargoat.store/collections" />
+        <link rel="canonical" href={fullUrl} />
 
         <meta property="og:title" content={t("collectionsPage.ogTitle")} />
         <meta
@@ -38,14 +48,16 @@ const Collections = () => {
 
         <meta
           property="og:url"
-          content="https://www.weargoat.store/collections"
+          content={fullUrl}
         />
         <meta property="og:type" content="website" />
       </Helmet>
       <TopNotification />
       <HeaderNav />
       <CollectionsShow />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

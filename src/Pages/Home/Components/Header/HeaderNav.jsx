@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   faHeart,
   faCartShopping,
@@ -12,17 +12,12 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import { addLoadedPage } from "../../../../Admin/api/loadingSlice";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
+import useScrollToSection from "../../../../Hooks/useScrollToSection";
 
 NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.3 });
 
 const HeaderNav = () => {
   const { t, i18n } = useTranslation();
-  const scrollToFooter = () => {
-    const footerElement = document.getElementById("footer");
-    if (footerElement) {
-      footerElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   const { wishLength } = useSelector((state) => state.wishList);
   const { cartLength: cartListLength, custom } = useSelector(
@@ -37,10 +32,15 @@ const HeaderNav = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { preLoadedPages } = useSelector((state) => state.loading);
+  const { lng } = useParams();
+  const { scrollToSection } = useScrollToSection();
+  const pathWithoutLanguage = location.pathname.split("/").slice(2).join("/");
+
+  const duration = pathWithoutLanguage === "home" ? 0 : 800;
 
   const handleNavigation = async (page, componentLoader) => {
     if (preLoadedPages[page]) {
-      navigate(page);
+      navigate(`/${lng}/${page}`);
       return;
     }
 
@@ -49,7 +49,7 @@ const HeaderNav = () => {
       await componentLoader();
       dispatch(addLoadedPage(page));
       NProgress.done();
-      navigate(page);
+      navigate(`/${lng}/${page}`);
     } catch (error) {
       console.error(`Error loading page: ${page}`, error);
     }
@@ -121,7 +121,7 @@ const HeaderNav = () => {
         onClick={() => {
           window.scrollTo(0, 0);
         }}
-        to="/"
+        to={`/${lng}/home`}
         className="flex items-center"
         aria-label={t("home")}
       >
@@ -158,7 +158,7 @@ const HeaderNav = () => {
         >
           <li
             className={`border-b-[1px] border-solid ml-1 w-fit border-[#d4d3d3bb] md:border-none  md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
-              activePath === "/"
+              activePath === `/${lng}/home`
                 ? "md:after:w-full text-green-800 "
                 : "after:w-0"
             }`}
@@ -166,7 +166,7 @@ const HeaderNav = () => {
           >
             <button
               onClick={() =>
-                handleNavigation("/", () => import("../../../Home/Home"))
+                handleNavigation("home", () => import("../../../Home/Home"))
               }
               className="px-2 md:py-2"
               aria-label={t("home")}
@@ -176,7 +176,7 @@ const HeaderNav = () => {
           </li>
           <li
             className={`border-b-[1px] border-solid ml-1 w-fit border-[#d4d3d3bb] md:border-none  md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder ${
-              activePath === "/shop"
+              activePath === `/${lng}/shop`
                 ? "md:after:w-full text-green-800 "
                 : "after:w-0"
             }`}
@@ -184,7 +184,7 @@ const HeaderNav = () => {
           >
             <button
               onClick={() =>
-                handleNavigation("/shop", () => import("../../../Shop/Shop"))
+                handleNavigation(`shop`, () => import("../../../Shop/Shop"))
               }
               className="px-2 md:py-2"
               aria-label={t("shop")}
@@ -195,7 +195,7 @@ const HeaderNav = () => {
           <li
             className={`border-b-[1px]  w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
           ${
-            activePath === "/collections"
+            activePath === `/${lng}/collections`
               ? "md:after:w-full text-green-800"
               : "after:w-0"
           }
@@ -206,7 +206,7 @@ const HeaderNav = () => {
               className=" px-2 md:py-2"
               aria-label={t("collections")}
               onClick={() =>
-                handleNavigation("/collections", () =>
+                handleNavigation(`collections`, () =>
                   import("../../../Collections/Collections")
                 )
               }
@@ -217,7 +217,7 @@ const HeaderNav = () => {
           <li
             className={` border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
           ${
-            activePath === "/aboutUs"
+            activePath === `/${lng}/aboutUs`
               ? "md:after:w-full text-green-800"
               : "after:w-0"
           }
@@ -228,7 +228,7 @@ const HeaderNav = () => {
               className="px-2 md:py-2"
               aria-label={t("aboutUs")}
               onClick={() =>
-                handleNavigation("/aboutUs", () =>
+                handleNavigation(`aboutUs`, () =>
                   import("../../../AboutUs/AboutUs")
                 )
               }
@@ -267,28 +267,27 @@ const HeaderNav = () => {
         dir={i18n.language === "ar" ? "ltr" : "ltr"}
       >
         <li role="listitem">
-          <Link
-            to="#"
+          <button
             className="cursor-pointer liHoverColor text-xl relative"
             aria-label={t("contactUs")}
             title={t("contactUs")}
-            onClick={scrollToFooter}
+            onClick={() =>
+              scrollToSection(pathWithoutLanguage, "footer", duration, 0)
+            }
           >
-            <FontAwesomeIcon icon={faAddressCard} size="l" />
-          </Link>
+            <FontAwesomeIcon icon={faAddressCard} size="lg" />
+          </button>
         </li>
         <li role="listitem">
           <button
             onClick={() =>
-              handleNavigation("/wishs", () =>
-                import("../../../Wishs/WishList")
-              )
+              handleNavigation(`wishs`, () => import("../../../Wishs/WishList"))
             }
             className="cursor-pointer liHoverColor text-xl relative"
             aria-label={t("wishlist")}
             title={t("wishlist")}
           >
-            <FontAwesomeIcon icon={faHeart} size="l" />
+            <FontAwesomeIcon icon={faHeart} size="lg" />
             {wishLength > 0 && (
               <span className="absolute bottom-0 right-[-5px] bg-black ml-4 z-20 text-white rounded-full text-xs px-1 flex items-center justify-center">
                 {wishLength > 9 ? `+${wishLength}` : wishLength}
@@ -299,13 +298,13 @@ const HeaderNav = () => {
         <li role="listitem">
           <button
             onClick={() =>
-              handleNavigation("/cart", () => import("../../../Cart/Cart"))
+              handleNavigation(`cart`, () => import("../../../Cart/Cart"))
             }
             className="cursor-pointer liHoverColor text-xl relative"
             aria-label={t("cart")}
             title={t("cart")}
           >
-            <FontAwesomeIcon icon={faCartShopping} size="l" />
+            <FontAwesomeIcon icon={faCartShopping} size="lg" />
             {cartListLength + custom.length > 0 && (
               <span className="absolute bottom-0 right-[-5px] bg-black ml-4 z-20 text-white rounded-full text-xs px-1 flex items-center justify-center">
                 {cartListLength + custom.length > 9

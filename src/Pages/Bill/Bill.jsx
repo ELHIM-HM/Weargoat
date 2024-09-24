@@ -5,9 +5,17 @@ import TopNotification from "../Home/Components/Header/TopNotification";
 import HeaderNav from "../Home/Components/Header/HeaderNav";
 import BillShow from "./Components/BillShow";
 import Footer from "../Home/Components/Footer/Footer";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const Bill = () => {
-  const { t } = useTranslation("billPage");
+  const { t ,i18n} = useTranslation("billPage");
+  const location = useLocation()
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
 
   return (
     <>
@@ -25,13 +33,13 @@ const Bill = () => {
         <meta name="keywords" content={t("billPage.keywords")} />
         <link
           rel="canonical"
-          href="https://www.weargoat.store/bill"
+          href={fullUrl}
         />
         <meta property="og:title" content={t("billPage.ogTitle")} />
         <meta property="og:description" content={t("billPage.ogDescription")} />
         <meta
           property="og:url"
-          content="https://www.weargoat.store/bill"
+          content={fullUrl}
         />
         <meta property="og:type" content="page" />
         <meta
@@ -43,7 +51,9 @@ const Bill = () => {
       <TopNotification />
       <HeaderNav />
       <BillShow />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

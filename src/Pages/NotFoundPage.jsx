@@ -1,10 +1,11 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const {lng} = useParams()
 
   return (
     <>
@@ -26,7 +27,7 @@ export default function NotFoundPage() {
           </p>
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <button
-              onClick={() => navigate('/')}
+              onClick={() => navigate(`/`)}
               className="rounded-md bg-[#166534] px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#45845d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               aria-label={t('notFoundPage.goHome')}
             >

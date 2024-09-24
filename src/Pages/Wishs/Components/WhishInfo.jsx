@@ -36,7 +36,7 @@ const whishInfo = () => {
   }, [data]);
 
   const onShopClick = async () => {
-    await handleNavigation('/shop',()=>import('../../Shop/Shop'));
+    await handleNavigation('shop',()=>import('../../Shop/Shop'));
   };
 
   const handleRomoveFromWishs = (id) => {

@@ -5,9 +5,18 @@ import Footer from "../Home/Components/Footer/Footer";
 import TopNotification from "../Home/Components/Header/TopNotification";
 import WhishInfo from "./Components/WhishInfo";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
 
 const WishList = () => {
-  const { t } = useTranslation();
+  const { t , i18n } = useTranslation();
+  const location = useLocation()
+
+ 
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
 
   return (
     <>
@@ -21,7 +30,7 @@ const WishList = () => {
         <meta name="description" content={t("wishPage.metaDescription")} />
         <link
           rel="canonical"
-          href={`https://www.weargoat.store/wish`}
+          href={fullUrl}
         />
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={t("wishPage.ogTitle")} />
@@ -32,7 +41,7 @@ const WishList = () => {
         />
         <meta
           property="og:url"
-          content={`https://www.weargoat.store/wish`}
+          content={fullUrl}
         />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -40,7 +49,9 @@ const WishList = () => {
       <TopNotification />
       <HeaderNav />
       <WhishInfo />
-      <Footer />
+      <Element name="footer">
+        <Footer />
+      </Element>
     </>
   );
 };

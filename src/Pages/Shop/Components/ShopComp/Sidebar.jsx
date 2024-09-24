@@ -10,6 +10,7 @@ import {
 } from "../../../../Admin/api/productSlice";
 import { useTranslation } from "react-i18next";
 import Skeleton from "../../../GeneralComponents/skeleton/Skeleton";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 const Sidebar = ({ sideBar, handleCloseSidebar }) => {
   const { t, i18n } = useTranslation(); // Initialize translation function
   const { data: categories, isLoading: isLoadingCat } =
@@ -18,9 +19,18 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
     useGetAllCollectionsNamesQuery();
 
   const dispatch = useDispatch();
-  const { category: cat, collections } = useSelector((state) => state.product);
+  const {
+    category: cat,
+    collections,
+    type,
+  } = useSelector((state) => state.product);
+  const navigate = useNavigate();
+
+  const { lng } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const handleClickCategory = (category) => {
+   if(category.categoryEn !== cat.en){
     dispatch(
       setCategory({
         ar: category.categoryAr,
@@ -28,15 +38,61 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
         en: category.categoryEn,
       })
     );
+   }
+    let catt = "";
+    if (i18n.language === "ar") {
+      catt = category.categoryAr;
+    }
+    if (i18n.language === "fr") {
+      catt = category.categoryFr;
+    }
+    if (i18n.language === "en") {
+      catt = category.categoryEn;
+    }
+
+    // let searchObj = {
+    //   category: catt,
+    // };
+
+    // if (collections.ar) {
+    //   searchObj.collection = collections[i18n.language];
+    // }
+
+    // setSearchParams(searchObj);
     handleCloseSidebar();
   };
 
   const handleClickCollection = (collection) => {
-    dispatch(setCollections({
-      ar: collection.collectionAr,
-      fr: collection.collectionFr,
-      en: collection.collectionEn,
-    }));
+    if (collection.collectionEn !== collections.en) {
+      dispatch(
+        setCollections({
+          ar: collection.collectionAr,
+          fr: collection.collectionFr,
+          en: collection.collectionEn,
+        })
+      );
+    }
+    let col = "";
+    if (i18n.language === "ar") {
+      col = collection.collectionAr;
+    }
+    if (i18n.language === "fr") {
+      col = collection.collectionFr;
+    }
+    if (i18n.language === "en") {
+      col = collection.collectionEn;
+    }
+
+    // let searchObj = {
+    //   collection: col,
+    // };
+
+    // if (cat.ar) {
+    //   searchObj.category = cat[i18n.language];
+    // }
+
+    // setSearchParams(searchObj);
+
     handleCloseSidebar();
   };
 
@@ -56,7 +112,7 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
 
   return (
     <>
-      {sideBar && (        
+      {sideBar && (
         <div
           role="presentation"
           className="fixed inset-0 bg-black opacity-80 w-full h-full z-40"
@@ -106,7 +162,7 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
                 <li
                   key={index}
                   className={`opacity-80 text-md my-1 capitalize transition-all duration-300 ${
-                    collections === collection
+                    collections.en === collection.collectionEn
                       ? "font-bold opacity-100"
                       : "hover:font-bold"
                   }`}
@@ -141,7 +197,7 @@ const Sidebar = ({ sideBar, handleCloseSidebar }) => {
                 <li
                   key={index}
                   className={`opacity-80 text-md my-1 transition-all duration-300 ${
-                    cat === category
+                    cat.en === category.categoryEn
                       ? "font-bold opacity-100"
                       : "hover:font-bold"
                   }`}

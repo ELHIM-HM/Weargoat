@@ -10,6 +10,7 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
 import { useGetAllCategorysQuery } from "../../../Admin/api/categorysApiSlice";
 import { useGetAllCollectionsQuery } from "../../../Admin/api/collectionsApiSlice";
+import { useParams } from "react-router-dom";
 
 const CollectionCard = ({ collection, type, dispatch }) => {
   const { t, i18n } = useTranslation();
@@ -27,6 +28,7 @@ const CollectionCard = ({ collection, type, dispatch }) => {
     }
     return ""; // Default empty return if no match
   };
+  const {lng} = useParams()
 
   return (
     collection.status && (
@@ -63,7 +65,7 @@ const CollectionCard = ({ collection, type, dispatch }) => {
                   );
                 }
 
-                await handleScroll("/shop", "shop-display", () =>
+                await handleScroll(`shop`, "shop-display", () =>
                   import("../../Shop/Shop")
                 );
               }}
