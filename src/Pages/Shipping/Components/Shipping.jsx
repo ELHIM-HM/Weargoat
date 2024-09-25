@@ -218,7 +218,7 @@ const Shipping = () => {
               </div>
             </div>
 
-            <div className="md:flex gap-x-5 items-center items-center">
+            <div className="md:flex gap-x-5 items-center ">
               <div className="w-full">
                 <label htmlFor="" className="block text-lg font-medium mt-3">
                   {t("shippingPage.shipping.email")}:

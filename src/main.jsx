@@ -142,6 +142,7 @@ const App = () => {
       <Routes>
         <Route
           path="/"
+          exact
           element={<Navigate to={`/${i18n.language}/home`} replace />}
         />
 
@@ -209,7 +210,7 @@ const App = () => {
           }
         />
         <Route
-          path="/admin/login"
+          path="/:lng/admin/login"
           element={
             <Suspense fallback={<Spinner />}>
               <AdminLogin />{" "}
@@ -257,7 +258,7 @@ const App = () => {
             }
           />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="/:lng/*" element={<NotFoundPage />} />
       </Routes>
     </>
   );
