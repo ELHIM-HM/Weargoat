@@ -20,7 +20,7 @@ const Home = () => {
   const { t, i18n } = useTranslation(); // i18next hook to access translations
   const location = useLocation();
 
-  const baseUrl = "https://www.weargoat.store";
+  const baseUrl = "https://www.weargoat.store/en";
   const currentPath = location.pathname;
 
   const fullUrl = `${baseUrl}${currentPath}`;
