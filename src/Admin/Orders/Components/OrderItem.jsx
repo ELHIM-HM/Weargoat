@@ -26,158 +26,165 @@ function OrderItem({ item }) {
     <div className=" mx-auto  sm:flex-row items-center py-1 my-0">
       {item.title === "Custom" ? (
         <div className="flex gap-16  flex-col mx-auto sm:flex-row items-center py-1 my-0">
-        <div className="flex w-full">
-          {/* Front Image Preview */}
-          {item.capturedImages?.front && (
-            <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
-              <img
-                src={item.capturedImages.front.imageUrl}
-                alt="Front Design"
-                className="w-24 h-24 cursor-pointer"
-                onClick={() =>
-                  setFullScreenImage(item.capturedImages.front.imageUrl)
-                }
-              />
-              <div className="w-fit min-w-max">
-                <p>
-                  H: {formatDimension(item.capturedImages.front.cmHeight)} cm
-                </p>
-                <p>
-                  W: {formatDimension(item.capturedImages.front.cmWidth)} cm
-                </p>
-                <button
-                  className="flex justify-center mt-2"
-                  onClick={() =>
-                    downloadImage(
-                      item.designs.front.imageUrl,
-                      "front-design.png"
-                    )
-                  }
-                >
-                  <Download size={24} />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Back Image Preview */}
-          {item.capturedImages?.back && (
-            <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
-              <img
-                src={item.capturedImages.back.imageUrl}
-                alt="Back Design"
-                className="w-24 h-24 cursor-pointer"
-                onClick={() =>
-                  setFullScreenImage(item.capturedImages.back.imageUrl)
-                }
-              />
-
-              <div className="w-full min-w-max">
-                <p>
-                  H: {formatDimension(item.capturedImages.back.cmHeight)} cm
-                </p>
-                <p>W: {formatDimension(item.capturedImages.back.cmWidth)} cm</p>
-                <button
-                  className="flex justify-center mt-2"
-                  onClick={() =>
-                    downloadImage(item.designs.back.imageUrl, "back-design.png")
-                  }
-                >
-                  <Download size={24} />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Right Sleeve Image Preview */}
-          {item.capturedImages?.rightSleeve && (
-            <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
-              <img
-                src={item.capturedImages.rightSleeve.imageUrl}
-                alt="Right Sleeve Design"
-                className="w-24 h-14 cursor-pointer"
-                onClick={() =>
-                  setFullScreenImage(item.capturedImages.rightSleeve.imageUrl)
-                }
-              />
-              <div className="w-full min-w-max">
-                <p>
-                  H: {formatDimension(item.capturedImages.rightSleeve.cmHeight)}{" "}
-                  cm
-                </p>
-                <p>
-                  W: {formatDimension(item.capturedImages.rightSleeve.cmWidth)}{" "}
-                  cm
-                </p>
-                <button
-                  className="flex justify-center mt-2 gap-2"
-                  onClick={() =>
-                    downloadImage(
-                      item.designs.rightSleeve.imageUrl,
-                      "rightSleeve-design.png"
-                    )
-                  }
-                >
-                  <Download size={24} /> Right
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Left Sleeve Image Preview */}
-          {item.capturedImages?.leftSleeve && (
-            <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
-              <img
-                src={item.capturedImages.leftSleeve.imageUrl}
-                alt="Left Sleeve Design"
-                className="w-24 h-14 cursor-pointer"
-                onClick={() =>
-                  setFullScreenImage(item.capturedImages.leftSleeve.imageUrl)
-                }
-              />
-              <div className="w-full min-w-max">
-                <p>
-                  H: {formatDimension(item.capturedImages.leftSleeve.cmHeight)}{" "}
-                  cm
-                </p>
-                <p>
-                  W: {formatDimension(item.capturedImages.leftSleeve.cmWidth)}{" "}
-                  cm
-                </p>
-                <button
-                  className="flex justify-center mt-2 gap-2"
-                  onClick={() =>
-                    downloadImage(
-                      item.designs.leftSleeve.imageUrl,
-                      "leftSleeve-design.png"
-                    )
-                  }
-                >
-                  <Download size={24} /> Left
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Full-screen Image Popup */}
-          {fullScreenImage && (
-            <div className="fixed z-50 top-0 left-0 w-full h-full bg-black bg-opacity-80 flex justify-center items-center">
-              <div className="relative">
+          <div className="flex w-full">
+            {/* Front Image Preview */}
+            {item.capturedImages?.front && (
+              <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
                 <img
-                  src={fullScreenImage}
-                  alt="Full Screen Design max-w-full min-h-max"
-                  className="object-contain"
+                  src={item.capturedImages.front.imageUrl}
+                  alt="Front Design"
+                  className="w-24 h-24 cursor-pointer"
+                  onClick={() =>
+                    setFullScreenImage(item.capturedImages.front.imageUrl)
+                  }
                 />
-                <button
-                  className="absolute top-4 right-4 text-black text-4xl bg-white rounded-full px-2 py-0 cursor-pointer"
-                  onClick={() => setFullScreenImage(null)}
-                >
-                  &times;
-                </button>
+                <div className="w-fit min-w-max">
+                  <p>
+                    H: {formatDimension(item.capturedImages.front.cmHeight)} cm
+                  </p>
+                  <p>
+                    W: {formatDimension(item.capturedImages.front.cmWidth)} cm
+                  </p>
+                  <button
+                    className="flex justify-center mt-2"
+                    onClick={() =>
+                      downloadImage(
+                        item.designs.front.imageUrl,
+                        "front-design.png"
+                      )
+                    }
+                  >
+                    <Download size={24} />
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
+            {/* Back Image Preview */}
+            {item.capturedImages?.back && (
+              <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
+                <img
+                  src={item.capturedImages.back.imageUrl}
+                  alt="Back Design"
+                  className="w-24 h-24 cursor-pointer"
+                  onClick={() =>
+                    setFullScreenImage(item.capturedImages.back.imageUrl)
+                  }
+                />
+
+                <div className="w-full min-w-max">
+                  <p>
+                    H: {formatDimension(item.capturedImages.back.cmHeight)} cm
+                  </p>
+                  <p>
+                    W: {formatDimension(item.capturedImages.back.cmWidth)} cm
+                  </p>
+                  <button
+                    className="flex justify-center mt-2"
+                    onClick={() =>
+                      downloadImage(
+                        item.designs.back.imageUrl,
+                        "back-design.png"
+                      )
+                    }
+                  >
+                    <Download size={24} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Right Sleeve Image Preview */}
+            {item.capturedImages?.rightSleeve && (
+              <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
+                <img
+                  src={item.capturedImages.rightSleeve.imageUrl}
+                  alt="Right Sleeve Design"
+                  className="w-24 h-14 cursor-pointer"
+                  onClick={() =>
+                    setFullScreenImage(item.capturedImages.rightSleeve.imageUrl)
+                  }
+                />
+                <div className="w-full min-w-max">
+                  <p>
+                    H:{" "}
+                    {formatDimension(item.capturedImages.rightSleeve.cmHeight)}{" "}
+                    cm
+                  </p>
+                  <p>
+                    W:{" "}
+                    {formatDimension(item.capturedImages.rightSleeve.cmWidth)}{" "}
+                    cm
+                  </p>
+                  <button
+                    className="flex justify-center mt-2 gap-2"
+                    onClick={() =>
+                      downloadImage(
+                        item.designs.rightSleeve.imageUrl,
+                        "rightSleeve-design.png"
+                      )
+                    }
+                  >
+                    <Download size={24} /> Right
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Left Sleeve Image Preview */}
+            {item.capturedImages?.leftSleeve && (
+              <div className="bg-gray-200 p-2 rounded flex mx-2 items-center gap-2">
+                <img
+                  src={item.capturedImages.leftSleeve.imageUrl}
+                  alt="Left Sleeve Design"
+                  className="w-24 h-14 cursor-pointer"
+                  onClick={() =>
+                    setFullScreenImage(item.capturedImages.leftSleeve.imageUrl)
+                  }
+                />
+                <div className="w-full min-w-max">
+                  <p>
+                    H:{" "}
+                    {formatDimension(item.capturedImages.leftSleeve.cmHeight)}{" "}
+                    cm
+                  </p>
+                  <p>
+                    W: {formatDimension(item.capturedImages.leftSleeve.cmWidth)}{" "}
+                    cm
+                  </p>
+                  <button
+                    className="flex justify-center mt-2 gap-2"
+                    onClick={() =>
+                      downloadImage(
+                        item.designs.leftSleeve.imageUrl,
+                        "leftSleeve-design.png"
+                      )
+                    }
+                  >
+                    <Download size={24} /> Left
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Full-screen Image Popup */}
+            {fullScreenImage && (
+              <div className="fixed z-50 top-0 left-0 w-full h-full bg-black bg-opacity-80 flex justify-center items-center">
+                <div className="relative">
+                  <img
+                    src={fullScreenImage}
+                    alt="Full Screen Design max-w-full min-h-max"
+                    className="object-contain"
+                  />
+                  <button
+                    className="absolute top-4 right-4 text-black text-4xl bg-white rounded-full px-2 py-0 cursor-pointer"
+                    onClick={() => setFullScreenImage(null)}
+                  >
+                    &times;
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="sm:flex flex-row justify-between gap-1 items-center w-full">
@@ -185,7 +192,6 @@ function OrderItem({ item }) {
             <p>{item.color}</p>
             <p>x{item.quantity}</p>
             <p>{item.totalPrice} DH</p>
-            
           </div>
         </div>
       ) : (
@@ -199,6 +205,9 @@ function OrderItem({ item }) {
             <p>{item.title}</p>
             <p>{item.size}</p>
             <p>{item.fit}</p>
+            <p className="py-0 sm:w-[30%] sm:mx-[20px] sm:py-2">
+              Note : "{item.note}"
+            </p>
 
             <p>{item.color}</p>
             <p>x{item.quantity}</p>

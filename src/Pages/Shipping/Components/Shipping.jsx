@@ -61,6 +61,7 @@ const Shipping = () => {
       newErrors.address = t("shippingPage.errors.addressRequired");
     if (!formData.gender)
       newErrors.gender = t("shippingPage.errors.selectGender");
+   
 
     return newErrors;
   };
@@ -218,46 +219,9 @@ const Shipping = () => {
               </div>
             </div>
 
-            <div className="md:flex gap-x-5 items-center ">
-              <div className="w-full">
-                <label htmlFor="" className="block text-lg font-medium mt-3">
-                  {t("shippingPage.shipping.email")}:
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder={t("shippingPage.shipping.emailPlaceholder")}
-                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
-                />
-                {errors.address && formData.address.length === 0 && (
-                  <p className="text-red-500 text-sm mb-1.5 opacity-0">
-                    {errors.address}
-                  </p>
-                )}
-              </div>
-              <div className="w-full">
-                <label htmlFor="" className="block text-lg font-medium mt-3">
-                  {t("shippingPage.shipping.address")}:
-                  <span className="text-red-500 font-bold mt-0.5">*</span>
-                </label>
-                <textarea
-                  name="address"
-                  value={formData.address}
-                  onChange={handleChange}
-                  rows="2"
-                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
-                ></textarea>
-                {errors.address && formData.address.length === 0 && (
-                  <p className="text-red-500 text-sm mb-1.5">
-                    {errors.address}
-                  </p>
-                )}
-              </div>
-            </div>
+          
 
-            <div className="md:flex gap-x-5 items-center mb-8">
+            <div className="flex flex-col gap-4 mb-4 md:flex  gap-x-8 items-center md:mb-8 justify-between mt-2">
               <div className="w-full">
                 <label htmlFor="" className="w-full block text-lg font-medium ">
                   {t("shippingPage.shipping.city")} :
@@ -266,10 +230,24 @@ const Shipping = () => {
                 <div className="w-full md:flex justify-between items-center">
                   <Selector setSelectedCityInfo={setSelectedCityInfo} />
                 </div>
-                {errors.gender && (
-                  <p className="text-red-500 text-sm mt-1 opacity-0">{errors.gender}</p>
-                )}
+                
               </div>
+
+              <div className="w-full md:mr-4">
+                <label htmlFor="" className="block text-lg font-medium ">
+                  {t("shippingPage.shipping.email")}:
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder={t("shippingPage.shipping.emailPlaceholder")}
+                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
+                />
+               
+              </div>
+
               <div className="w-full">
                 <fieldset>
                   <legend className="block text-l font-medium mb-2">
@@ -321,20 +299,31 @@ const Shipping = () => {
                   <p className="text-red-500 text-sm mt-1">{errors.gender}</p>
                 )}
               </div>
-              {/* <div className="w-full">
-                <label htmlFor="" className="block text-l font-medium w-full">
-                  {t("shippingPage.shipping.postalCode")}:
+
+              
+             
+            </div>
+
+            <div className="md:flex gap-x-5 items-center ">
+              
+              <div className="w-full">
+                <label htmlFor="" className="block text-lg font-medium ">
+                  {t("shippingPage.shipping.address")}:
+                  <span className="text-red-500 font-bold mt-0.5">*</span>
                 </label>
-                <input
-                  type="number"
-                  name="postalCode"
-                  value={formData.postalCode}
+                <textarea
+                  name="address"
+                  value={formData.address}
                   onChange={handleChange}
-                  placeholder={t("shippingPage.shipping.postalCodePlaceholder")}
-                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
-                />
-                <div className="h-4"></div>
-              </div> */}
+                  rows="2"
+                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
+                ></textarea>
+                {errors.address && formData.address.length === 0 && (
+                  <p className="text-red-500 text-sm mb-1.5">
+                    {errors.address}
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Gender Selection */}

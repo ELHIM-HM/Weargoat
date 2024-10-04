@@ -277,7 +277,8 @@
     "white": "white",
     "price": "Price",
     "quantity": "Quantity",
-    "subtotal": "Subtotal"
+    "subtotal": "Subtotal",
+    "note" : "Note"
   },
   "wishPage": {
     "title": "Wishlist - Save Your Favorite Items | WearGoat",
@@ -320,7 +321,8 @@
       "phoneNumberNumeric": "Phone number must be numeric.",
       "phoneNumberValid": "Phone number must be at least 10 digits long.",
       "addressRequired": "Address is required.",
-      "selectGender": "Please select your gender."
+      "selectGender": "Please select your gender.",
+      "selectCity" : "Please select your city."
     },
     "shippingTitle": "Delivery Information - Cash on Delivery | WearGoat",
     "shippingDescription": "Complete your purchase at WearGoat with fast delivery and pay securely using cash on delivery. Reliable delivery options in Morocco.",

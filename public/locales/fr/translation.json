@@ -282,7 +282,8 @@
     "shipping": "Livraison",
     "emptyCart": "Vider le panier",
     "unit": "Dh",
-    "total": "Total"
+    "total": "Total",
+    "note" : "Note"
   },
   "wishPage": {
     "title": "Liste de souhaits - Enregistrez vos articles préférés | WearGoat",
@@ -325,7 +326,8 @@
       "phoneNumberNumeric": "Le numéro de téléphone doit être numérique.",
       "phoneNumberValid": "Le numéro de téléphone doit comporter au moins 10 chiffres.",
       "addressRequired": "L'adresse est requise.",
-      "selectGender": "Veuillez sélectionner votre genre."
+      "selectGender": "Veuillez sélectionner votre genre.",
+      "selectCity" : "Veuillez sélectionner votre city."
     },
     "shippingTitle": "Informations de livraison - Paiement à la livraison | WearGoat",
     "shippingDescription": "Complétez votre achat chez WearGoat avec une livraison rapide et payez en toute sécurité par paiement à la livraison. Options de livraison fiables au Maroc.",

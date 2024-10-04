@@ -93,7 +93,7 @@ const cartSlice = createSlice({
       state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },
     updateCart: (state, action) => {
-      const { index, quantity, color, size, fit } = action.payload;
+      const { index, quantity, color, size, fit , note } = action.payload;
       if (quantity !== undefined) {
         state.cartList[index].quantity = quantity;
       }
@@ -106,6 +106,8 @@ const cartSlice = createSlice({
       if (fit !== undefined) {
         state.cartList[index].fit = fit;
       }
+
+      state.cartList[index].note = note
 
       state.totalOrderPrice = calculateTotalPrice(state.cartList, state.custom);
     },

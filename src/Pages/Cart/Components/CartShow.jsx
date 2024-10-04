@@ -28,7 +28,7 @@ const CartShow = () => {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const {lng} = useParams()
+  const { lng } = useParams();
 
   const { cartList, cartLength, userId, custom, totalOrderPrice } = useSelector(
     (state) => state.cartList
@@ -75,6 +75,15 @@ const CartShow = () => {
         })
       );
     }
+  };
+
+  const handleNoteChange = (index, e) => {
+    dispatch(
+      updateCustomDesign({
+        index,
+        updates: { note: e.target.value },
+      })
+    );
   };
 
   const handleRemoveCustomDesign = (index) => {
@@ -135,13 +144,15 @@ const CartShow = () => {
             {t("cartPage.title")}
           </h1>
           <ul className="hidden md:flex md:justify-between items-center text-center font-semibold mb-4">
-            <li
-              className={`w-1/3 ${
-                i18n.language == "ar" ? "text-right mr-6" : "text-left"
-              } `}
-            >
-              {t("cartPage.product")}
-                         
+            <li className="flex flex-row gap-52">
+              <li
+                className={`w-1/3 ${
+                  i18n.language == "ar" ? "text-right mr-6" : "text-left"
+                } `}
+              >
+                {t("cartPage.product")}
+              </li>
+              <li>{t("cartPage.note")}</li>
             </li>
             <li className="w-1/12">{t("cartPage.size")}</li>
             <li className="w-1/12">{t("cartPage.color")}</li>
@@ -183,15 +194,29 @@ const CartShow = () => {
                         aria-label={`Remove ${product.title}`}
                       />
                     </div>
-                    <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0">
+                    <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0 ">
                       <p className="text-sm font-semibold">{product.title}</p>
-                      <p className="text-xs text-gray-500">
+
+                      <p className="text-xs text-gray-500 mx-2">
                         {product.color === "black"
                           ? t("cartPage.black")
                           : t("cartPage.white")}
                       </p>
                     </div>
+
+                    <div className="    hidden md:block  mx-8 ml-auto ">
+                      <textarea
+                        name="note"
+                        value={product.note}
+                        onChange={(e) =>
+                          dispatch(updateCart({ index, note: e.target.value }))
+                        }
+                        rows="1"
+                        className="py-1  px-2 border rounded-sm border-black md:w-16 lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500"
+                      ></textarea>
+                    </div>
                   </div>
+
                   <label
                     htmlFor={`size-select-${product.id}`}
                     className="sr-only"
@@ -298,6 +323,21 @@ const CartShow = () => {
                     )}
                     {t("cartPage.unit")}
                   </p>
+
+                  <div className="flex flex-row items-center gap-4 mt-4 sm:max-w-[60%]  mx-auto md:hidden">
+                    <label htmlFor="" className="block text-lg font-medium ">
+                      {t("cartPage.note")}:
+                    </label>
+                    <textarea
+                      name="address"
+                      value={product.note}
+                      onChange={(e) =>
+                        dispatch(updateCart({ index, note: e.target.value }))
+                      }
+                      rows="1"
+                      className="py-1  px-2 border rounded-sm border-black  w-full placeholder:text-md placeholder:text-slate-500"
+                    ></textarea>
+                  </div>
                 </div>
               ))}
 
@@ -364,8 +404,6 @@ const CartShow = () => {
                           ) : (
                             ""
                           )}
-
-                          
                         </div>
                       </div>
                       <label htmlFor={`size-select-`} className="sr-only">
