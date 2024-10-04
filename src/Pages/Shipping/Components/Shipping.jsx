@@ -221,7 +221,7 @@ const Shipping = () => {
 
           
 
-            <div className="flex flex-col gap-4 mb-4 md:flex  gap-x-8 items-center md:mb-8 justify-between mt-2">
+            <div className="flex flex-col gap-4 mb-4 md:flex md:flex-row  gap-x-8 items-center md:mb-8 justify-between mt-2">
               <div className="w-full">
                 <label htmlFor="" className="w-full block text-lg font-medium ">
                   {t("shippingPage.shipping.city")} :
