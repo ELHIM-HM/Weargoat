@@ -207,12 +207,13 @@ const CartShow = () => {
                     <div className="    hidden md:block  mx-8 ml-auto ">
                       <textarea
                         name="note"
+                        placeholder="Add your Note"
                         value={product.note}
                         onChange={(e) =>
                           dispatch(updateCart({ index, note: e.target.value }))
                         }
                         rows="1"
-                        className="py-1  px-2 border rounded-sm border-black md:w-16 lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500"
+                        className="py-1  px-2 border rounded-sm border-gray-400 md:w-16 lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500"
                       ></textarea>
                     </div>
                   </div>
@@ -325,17 +326,15 @@ const CartShow = () => {
                   </p>
 
                   <div className="flex flex-row items-center gap-4 mt-4 sm:max-w-[60%]  mx-auto md:hidden">
-                    <label htmlFor="" className="block text-lg font-medium ">
-                      {t("cartPage.note")}:
-                    </label>
                     <textarea
-                      name="address"
+                      name="note"
+                      placeholder="Add your Note"
                       value={product.note}
                       onChange={(e) =>
                         dispatch(updateCart({ index, note: e.target.value }))
                       }
                       rows="1"
-                      className="py-1  px-2 border rounded-sm border-black  w-full placeholder:text-md placeholder:text-slate-500"
+                      className="py-1 text-center border-gray-400  px-2 border rounded-sm   w-full placeholder:text-md placeholder:text-slate-500"
                     ></textarea>
                   </div>
                 </div>

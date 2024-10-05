@@ -58,7 +58,7 @@ const Product = () => {
   const currentLang = i18n.language; // Get the current language
   const baseUrl = "https://www.weargoat.store/en";
   const currentPath = location.pathname; // Get the current path
-  const fullUrl = `${baseUrl}/${currentLang}${currentPath}`;
+  const fullUrl = `${baseUrl}/${currentLang}/${currentPath}`;
 
 
   return (

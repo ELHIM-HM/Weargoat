@@ -205,8 +205,8 @@ function OrderItem({ item }) {
             <p>{item.title}</p>
             <p>{item.size}</p>
             <p>{item.fit}</p>
-            <p className="py-0 sm:w-[30%] sm:mx-[20px] sm:py-2">
-              Note : "{item.note}"
+            <p className={`py-0 sm:w-[30%] sm:mx-[20px]  sm:py-2 ${item.note ? '' : 'hidden'}`}>
+              "{item.note}"
             </p>
 
             <p>{item.color}</p>

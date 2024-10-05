@@ -23,7 +23,7 @@ const Home = () => {
   const baseUrl = "https://www.weargoat.store/en";
   const currentPath = location.pathname;
 
-  const fullUrl = `${baseUrl}${currentPath}`;
+  const fullUrl = `${baseUrl}/${currentPath}`;
 
   return (
     <>
@@ -130,8 +130,10 @@ const Home = () => {
       <LazyLoad height={200} offset={100} once>
         <CategoryShowcase />
       </LazyLoad>
-
+      
       <FeaturedProducts />
+
+      <div className="mt-16"></div>
 
       <Element name="custom">
         <Custom />
