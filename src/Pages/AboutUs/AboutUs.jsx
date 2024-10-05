@@ -52,6 +52,7 @@ const AboutUs = () => {
         <meta name="keywords" content={t("aboutPage.keywords")} />
 
         <link rel="canonical" href={fullUrl} />
+        
 
         {/* Open Graph / Meta */}
         <meta property="og:title" content={t("aboutPage.ogTitle")} />
