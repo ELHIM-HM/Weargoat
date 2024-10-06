@@ -283,7 +283,8 @@
     "emptyCart": "Vider le panier",
     "unit": "Dh",
     "total": "Total",
-    "note" : "Note"
+    "note" : "ajouter une note",
+    "noteTitle" : "note"
   },
   "wishPage": {
     "title": "Liste de souhaits - Enregistrez vos articles préférés | WearGoat",

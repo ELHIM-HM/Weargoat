@@ -61,7 +61,6 @@ const Shipping = () => {
       newErrors.address = t("shippingPage.errors.addressRequired");
     if (!formData.gender)
       newErrors.gender = t("shippingPage.errors.selectGender");
-   
 
     return newErrors;
   };
@@ -165,15 +164,15 @@ const Shipping = () => {
   };
 
   return (
-    <main className="mt-[100px]">
-      <h1 className="text-center font-bold text-3xl mb-10">
+    <main className="mt-[70px] md:mt-[100px]">
+      <h1 className="text-center font-bold text-2xl mb-4 md:text-3xl md:mb-10">
         {t("shippingPage.shipping.title")}
       </h1>
       <section className="md:flex container w-[80%] mx-auto">
-        <div className="mb-2 md:mb-0 md:w-3/5 ">
+        <div className=" md:mb-0 md:w-3/5 ">
           <div>
-            <div className="md:flex gap-x-5 items-center">
-              <div className="w-full">
+            <div className="md:flex gap-x-2 md:gap-x-5 items-center">
+              <div className="w-full ">
                 <label htmlFor="" className="block text-l font-medium ">
                   {t("shippingPage.shipping.userName")} :
                   <span className="text-red-500  font-bold mt-0.5">*</span>
@@ -184,14 +183,14 @@ const Shipping = () => {
                   value={formData.userName}
                   onChange={handleChange}
                   placeholder={t("shippingPage.shipping.userNamePlaceholder")}
-                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
+                  className="py-1 h-10 px-2 border border-gray-400 rounded-md hover:border-gray-700 focus:border-gray-700 bg-gray-100  mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
                 />
                 {errors.userName && formData.userName.length === 0 ? (
                   <p className="text-red-500 text-sm mb-1.5">
                     {errors.userName}
                   </p>
                 ) : (
-                  <div className="h-6"></div>
+                  <div className="h-2 md:h-6"></div>
                 )}
               </div>
               <div className="w-full">
@@ -207,34 +206,31 @@ const Shipping = () => {
                   placeholder={t(
                     "shippingPage.shipping.phoneNumberPlaceholder"
                   )}
-                  className={`py-1 h-10 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 `}
+                  className="py-1 h-10 px-2 border border-gray-400 rounded-md hover:border-gray-700 focus:border-gray-700 bg-gray-100  mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
                 />
                 {errors.phoneNumber && formData.phoneNumber.length < 10 ? (
                   <p className="text-red-500 text-sm mb-1.5">
                     {errors.phoneNumber}
                   </p>
                 ) : (
-                  <div className="h-6"></div>
+                  <div className="h-2 md:h-6"></div>
                 )}
               </div>
             </div>
 
-          
-
-            <div className="flex flex-col gap-4 mb-4 md:flex md:flex-row  gap-x-8 items-center md:mb-8 justify-between mt-2">
+            <div className="flex flex-col gap-2 md:gap-4 mb-4 md:flex md:flex-row  items-center md:mb-8 justify-between mt-2">
               <div className="w-full">
-                <label htmlFor="" className="w-full block text-lg font-medium ">
+                <label htmlFor="" className="block text-l font-medium ">
                   {t("shippingPage.shipping.city")} :
                   <span className="text-red-500  font-bold mt-0.5">*</span>
                 </label>
                 <div className="w-full md:flex justify-between items-center">
                   <Selector setSelectedCityInfo={setSelectedCityInfo} />
                 </div>
-                
               </div>
 
               <div className="w-full md:mr-4">
-                <label htmlFor="" className="block text-lg font-medium ">
+                <label htmlFor="" className="block text-l font-medium">
                   {t("shippingPage.shipping.email")}:
                 </label>
                 <input
@@ -243,71 +239,49 @@ const Shipping = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={t("shippingPage.shipping.emailPlaceholder")}
-                  className="py-1 h-10 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
+                  className="py-1 h-10 px-2 border border-gray-400 rounded-md hover:border-gray-700 focus:border-gray-700 bg-gray-100  mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
                 />
-               
               </div>
 
               <div className="w-full">
                 <fieldset>
-                  <legend className="block text-l font-medium mb-2">
+                  <legend className="block text-l font-medium ">
                     {t("shippingPage.shipping.gender")} :
-                    <span className="text-red-500  font-bold mt-0.5">*</span>
+                    <span className="text-red-500 font-bold mt-0.5">*</span>
                   </legend>
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center">
-                      <input
-                        type="radio"
-                        id="male"
-                        name="gender"
-                        value="male"
-                        checked={formData.gender === "male"}
-                        onChange={() =>
-                          setFormData({
-                            ...formData,
-                            gender: "male",
-                          })
-                        }
-                        className={`accent-black mx-1 `}
-                      />
-                      <label htmlFor="male">
-                        {t("shippingPage.shipping.male")}
-                      </label>
-                    </div>
-                    <div className="flex items-center">
-                      <input
-                        type="radio"
-                        id="female"
-                        name="gender"
-                        value="female"
-                        checked={formData.gender === "female"}
-                        onChange={() =>
-                          setFormData({
-                            ...formData,
-                            gender: "female",
-                          })
-                        }
-                        className="mx-1 accent-black"
-                      />
-                      <label htmlFor="female">
-                        {t("shippingPage.shipping.female")}
-                      </label>
-                    </div>
-                  </div>
-                </fieldset>
-                {errors.gender && (
-                  <p className="text-red-500 text-sm mt-1">{errors.gender}</p>
-                )}
-              </div>
 
-              
-             
+                  <select
+                    name="gender"
+                    className={`${formData.gender ? '' : 'text-slate-500'} py-1 h-10 px-2 border hover:cursor-pointer border-gray-400 rounded-md hover:border-gray-700 focus:border-gray-700  transition-all duration-300 ease-in-out md:hover:bg-gray-700 md:hover:text-white bg-gray-100  mt-2  w-full placeholder:text-md placeholder:text-slate-500 `}
+                    value={formData.gender} // Ensure this matches one of the option values
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        gender: e.target.value,
+                      })
+                    }
+                  >
+                    <option className="text-slate-500" value="" disabled>
+                    {t("shippingPage.shipping.gender")}
+                    </option>
+                    <option value="Male" className="font-semibold cursor-pointer">
+                      {t("shippingPage.shipping.male")}
+                    </option>
+                    <option value="Female" className="font-semibold cursor-pointer">
+                      {t("shippingPage.shipping.female")}
+                    </option>
+                  </select>
+
+                  {errors.gender && (
+                    <p className="text-red-500 text-sm mt-1">{errors.gender}</p>
+                  )}
+                </fieldset>
+              </div>
             </div>
 
-            <div className="md:flex gap-x-5 items-center ">
-              
+            <div className="md:flex gap-x-2 md:gap-x-5 items-center ">
               <div className="w-full">
-                <label htmlFor="" className="block text-lg font-medium ">
+                <label htmlFor="" className="block text-l font-medium">
                   {t("shippingPage.shipping.address")}:
                   <span className="text-red-500 font-bold mt-0.5">*</span>
                 </label>
@@ -315,8 +289,8 @@ const Shipping = () => {
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  rows="2"
-                  className="py-1 h-12 px-2 border rounded-sm border-black mt-2 w-full placeholder:text-md placeholder:text-slate-500"
+                  rows="1"
+                  className="py-1 h-10 px-2 border border-gray-400 rounded-md hover:border-gray-700 focus:border-gray-700 bg-gray-100  mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
                 ></textarea>
                 {errors.address && formData.address.length === 0 && (
                   <p className="text-red-500 text-sm mb-1.5">
@@ -326,40 +300,7 @@ const Shipping = () => {
               </div>
             </div>
 
-            {/* Gender Selection */}
-            {/* <div className="md:flex gap-x-5 items-center">
-            <div className="w-full">
-                <label htmlFor="" className="block text-xl font-medium mt-3 ">
-                  {t("shippingPage.shipping.email")}:
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder={t("shippingPage.shipping.emailPlaceholder")}
-                  className="py-1 h-9 px-2 border rounded-sm border-black mt-2  w-full placeholder:text-md placeholder:text-slate-500 "
-                />
-               
-              </div>
-              <div className="w-full">
-              <label htmlFor="" className="block text-xl font-medium mt-3">
-                {t("shippingPage.shipping.address")} :<span className="text-red-500  font-bold mt-0.5">*</span>
-              </label>
-              <textarea
-                name="address"
-                value={formData.address}
-                onChange={handleChange}
-                id=""
-                rows="2"
-                className="py-1 px-2 border rounded-sm border-black mt-2  placeholder:text-md placeholder:text-slate-500 w-full "
-              ></textarea>
-              {errors.address && formData.address.length === 0 && (
-                <p className="text-red-500 text-sm mb-1.5">{errors.address}</p>
-              )}
-            </div>
-            </div> */}
-            
+          
           </div>
           <div
             className={`md:flex justify-between items-center border-t-[1px] pt-4 border-black w-full ${
@@ -437,6 +378,10 @@ const Shipping = () => {
                         {cart.color === "black"
                           ? t("cartPage.black")
                           : t("cartPage.white")}
+                        /
+                        {cart.fit === "normal"
+                          ? t("productPage.normalFit")
+                          : t("productPage.oversizeFit")}
                       </p>
                       <p className="text-xs font-bold">
                         {cart.size} x {cart.quantity}
@@ -477,7 +422,7 @@ const Shipping = () => {
                         alt="view of custom design"
                         className="w-20 h-24 object-cover object-center rounded-sm"
                       />
-                      <div className="ml-2 ">
+                      <div className="ml-2 mx-2">
                         <p className="text-sm font-medium capitalize">
                           {item.color}
                         </p>

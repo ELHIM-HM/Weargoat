@@ -278,7 +278,8 @@
     "price": "Price",
     "quantity": "Quantity",
     "subtotal": "Subtotal",
-    "note" : "Note"
+    "note" : "Add a Note",
+    "noteTitle" : "note"
   },
   "wishPage": {
     "title": "Wishlist - Save Your Favorite Items | WearGoat",

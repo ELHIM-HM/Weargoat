@@ -158,11 +158,12 @@ const ProductSection = ({ product, displayProductDescription }) => {
                   : product.price}
               </span>
               <span className="text-[18px] pt-2">{t("cartPage.unit")}</span>
-              {product.sale || product.discount && (
-                <del className="text-gray-600 font-semibold text-xl mt-2 ml-2">
-                  {product.price || 1} {t("cartPage.unit")}
-                </del>
-              )}
+              {product.sale ||
+                (product.discount && (
+                  <del className="text-gray-600 font-semibold text-xl mt-2 ml-2">
+                    {product.price || 1} {t("cartPage.unit")}
+                  </del>
+                ))}
               {/* <span className="text-[21px] text-[#808080]">200$ old</span> */}
             </div>
 
@@ -187,7 +188,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
               >
                 {t("productPage.color")}:{" "}
                 <span className="font-normal text-[16px] capitalize">
-                  {selectedColor}
+                  {selectedColor === "black" ? t("cartPage.black") : t("cartPage.white")}
                 </span>
               </legend>
               <div className="flex space-x-2 items-center h-8">
@@ -210,13 +211,19 @@ const ProductSection = ({ product, displayProductDescription }) => {
 
             {/* ============= Fit ============ */}
             <div
-              className="flex flex-row gap-2 items-center"
+              className={`flex flex-row gap-2 items-center ${
+                product.category === "hoodie" ? "hidden" : ""
+              }`}
               aria-labelledby="fit-selection"
             >
               <span id="fit-selection" className="text-[18px] font-semibold">
                 {t("productPage.fit")}:
               </span>
-              <span className="text-[18px] capitalize">{fit}</span>
+              <span className="text-[18px] capitalize">
+                {fit === "normal"
+                  ? t("productPage.normalFit")
+                  : t("productPage.oversizeFit")}
+              </span>
             </div>
             <div
               className="flex flex-row"
@@ -307,7 +314,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 </button>
                 <button
                   onClick={() => handelSizeClick("2XL")}
-                  className={`text-gray-900 bg-white border-2 hover:border-black font-medium rounded-lg text-sm p-2 px-4 mb-2 cursor-pointer ${
+                  className={`text-gray-900 ${
+                    product.category === "hoodie" ? "hidden" : ""
+                  } bg-white border-2 hover:border-black font-medium rounded-lg text-sm p-2 px-4 mb-2 cursor-pointer ${
                     selectedSize === "2XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
                   aria-pressed={selectedSize === "2XL"}
@@ -317,7 +326,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 </button>
                 <button
                   onClick={() => handelSizeClick("3XL")}
-                  className={`text-gray-900 bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
+                  className={`text-gray-900 ${
+                    product.category === "hoodie" ? "hidden" : ""
+                  } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "3XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
                   aria-pressed={selectedSize === "3XL"}
@@ -327,7 +338,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 </button>
                 <button
                   onClick={() => handelSizeClick("4XL")}
-                  className={`text-gray-900 bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
+                  className={`text-gray-900 ${
+                    product.category === "hoodie" ? "hidden" : ""
+                  } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "4XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
                   aria-pressed={selectedSize === "4XL"}
@@ -337,7 +350,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 </button>
                 <button
                   onClick={() => handelSizeClick("5XL")}
-                  className={`text-gray-900 bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
+                  className={`text-gray-900 ${
+                    product.category === "hoodie" ? "hidden" : ""
+                  } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "5XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
                   aria-pressed={selectedSize === "5XL"}
@@ -375,7 +390,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                       i18n.language === "ar"
                         ? "border-l-0 rounded-r-lg"
                         : "border-r-0 rounded-l-lg"
-                    }  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
+                    }  bg-white border  border-gray-300 p-3 h-11 md:hover:bg-gray-100 md:focus:ring-2 md:focus:ring-gray-100 md:focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900 dark:text-black"
@@ -410,7 +425,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                       i18n.language === "ar"
                         ? "border-r-0 rounded-l-lg"
                         : "border-l-0 rounded-r-lg"
-                    }  bg-white border  border-gray-300 p-3 h-11 hover:bg-gray-100 focus:ring-2 focus:ring-gray-100 focus:outline-none `}
+                    }  bg-white border  border-gray-300 p-3 h-11 md:hover:bg-gray-100 md:focus:ring-2 md:focus:ring-gray-100 md:focus:outline-none `}
                   >
                     <svg
                       className="w-3 h-3 text-gray-900"
@@ -433,7 +448,11 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 <button
                   onClick={() => handleAddToCart(product)}
                   aria-label={t("productPage.addToCart")}
-                  className="flex-1 bg-white border border-gray-300 rounded-lg py-3 px-1 flex items-center justify-center  hover:bg-black hover:text-white hover:font-semibold transition-all duration-300 ease-in-out"
+                  className={`flex-1  border border-gray-300 rounded-lg py-3 px-1 flex items-center justify-center  hover:bg-black  hover:font-semibold hover:text-white transition-all duration-300 ease-in-out ${
+                    isInCart(product._id)
+                      ? "bg-black font-semibold text-white"
+                      : "bg-white"
+                  }`}
                 >
                   <FontAwesomeIcon
                     icon={faShoppingCart}

@@ -152,7 +152,7 @@ const CartShow = () => {
               >
                 {t("cartPage.product")}
               </li>
-              <li>{t("cartPage.note")}</li>
+              <li>{t("cartPage.noteTitle")}</li>
             </li>
             <li className="w-1/12">{t("cartPage.size")}</li>
             <li className="w-1/12">{t("cartPage.color")}</li>
@@ -197,26 +197,32 @@ const CartShow = () => {
                     <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0 ">
                       <p className="text-sm font-semibold">{product.title}</p>
 
-                      <p className="text-xs text-gray-500 mx-2">
+                      <p className="text-xs text-gray-500 md:text-start capitalize">
                         {product.color === "black"
                           ? t("cartPage.black")
-                          : t("cartPage.white")}
+                          : t("cartPage.white")}/
+                        {product.fit === "normal" ? t("productPage.normalFit") : t("productPage.oversizeFit")}
                       </p>
+                     
                     </div>
 
                     <div className="    hidden md:block  mx-8 ml-auto ">
                       <textarea
                         name="note"
-                        placeholder="Add your Note"
+                        placeholder={t("cartPage.note")}
                         value={product.note}
                         onChange={(e) =>
                           dispatch(updateCart({ index, note: e.target.value }))
                         }
                         rows="1"
-                        className="py-1  px-2 border rounded-sm border-gray-400 md:w-16 lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500"
+                        className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none  lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500 placeholder:text-center"
                       ></textarea>
                     </div>
+
+                    
                   </div>
+
+                  
 
                   <label
                     htmlFor={`size-select-${product.id}`}
@@ -328,13 +334,13 @@ const CartShow = () => {
                   <div className="flex flex-row items-center gap-4 mt-4 sm:max-w-[60%]  mx-auto md:hidden">
                     <textarea
                       name="note"
-                      placeholder="Add your Note"
+                      placeholder={t("cartPage.note")}
                       value={product.note}
                       onChange={(e) =>
                         dispatch(updateCart({ index, note: e.target.value }))
                       }
                       rows="1"
-                      className="py-1 text-center border-gray-400  px-2 border rounded-sm   w-full placeholder:text-md placeholder:text-slate-500"
+                      className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none placeholder:text-center   w-full placeholder:text-md placeholder:text-slate-500"
                     ></textarea>
                   </div>
                 </div>
@@ -404,6 +410,31 @@ const CartShow = () => {
                             ""
                           )}
                         </div>
+
+                        <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0 ">
+                      
+
+                      <p className="text-xs text-gray-500 md:text-start capitalize">
+                        {design.color === "black"
+                          ? t("cartPage.black")
+                          : t("cartPage.white")}
+                        {/* {design.fit === "normal" ? t("productPage.normalFit") : t("productPage.oversizeFit")} */}
+                      </p>
+                     
+                    </div>
+
+                    <div className="    hidden md:block  mx-8 ml-auto ">
+                      <textarea
+                        name="note"
+                        placeholder={t("cartPage.note")}
+                        value={design.note}
+                        onChange={(e) =>
+                          dispatch(updateCart({ index, note: e.target.value }))
+                        }
+                        rows="1"
+                        className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none  lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500 placeholder:text-center"
+                      ></textarea>
+                    </div>
                       </div>
                       <label htmlFor={`size-select-`} className="sr-only">
                         Select size for {design.title}

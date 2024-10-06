@@ -278,7 +278,8 @@
     "price": "الثمن",
     "quantity": "الكمية",
     "subtotal": "المجموع الفرعي",
-    "note" : "ملاحظة"
+    "note" : "أضف ملاحضة",
+    "noteTitle" : "ملاحضة"
   },
   "wishPage": {
     "title": "قائمة المفضلة - احفظ عناصر تفضيلاتك | WearGoat",
@@ -374,7 +375,7 @@
     "removeFromWishlist": "إزالة من المفضلة",
     "buyItNow": "اشترِ الآن",
     "normalFit": "عادي",
-    "oversizeFit": "أوفر سايز",
+    "oversizeFit": "واسع",
     "productDescription": "وصف المنتج",
     "shippingInformation": "معلومات التوصيل",
     "productReviews": "مراجعات المنتج",
