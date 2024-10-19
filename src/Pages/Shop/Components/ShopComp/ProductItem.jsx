@@ -148,7 +148,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
             width="auto"
             height="auto"
-            effect="blur"
+            // effect="blur"
           />
           <LazyLoadImage
             src={
@@ -160,7 +160,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
             className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
             width="auto"
             height="auto"
-            effect="blur"
+            // effect="blur"
           />
 
           {product.sale && countdown && (
