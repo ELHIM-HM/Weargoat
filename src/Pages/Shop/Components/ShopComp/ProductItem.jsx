@@ -141,8 +141,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? addCloudinaryTransformation(product.images.black.back)
-                : addCloudinaryTransformation(product.images.white.back)
+                ? product.images.black.back
+                : product.images.white.back
             }
             alt={`Front view of ${product.title}`}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
@@ -153,8 +153,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? addCloudinaryTransformation(product.images.black.front)
-                : addCloudinaryTransformation(product.images.white.front)
+                ? product.images.black.front
+                : product.images.white.front
             }
             alt={`Back view of ${product.title}`}
             className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
