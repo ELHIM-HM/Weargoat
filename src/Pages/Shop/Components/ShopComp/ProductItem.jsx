@@ -17,7 +17,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const dispatch = useDispatch();
   const { wishList } = useSelector((state) => state.wishList);
   const { cartList } = useSelector((state) => state.cartList);
-  const {lng} = useParams()
+  const { lng } = useParams();
 
   const handleAddToCart = (product) => {
     let productPrice = product.price;
@@ -135,30 +135,31 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
             window.scrollTo(0, 0);
           }}
           to={`/${lng}/product/${product.slug}`}
-
           state={{ product }}
         >
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? product.images.black.back
-                : product.images.white.back
+                ? `${product.images.black.back}?q_auto,f_auto`
+                : `${product.images.white.back}?q_auto,f_auto`
             }
             alt={`Front view of ${product.title}`}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
             width="auto"
             height="auto"
+            effect="blur"
           />
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? product.images.black.front
-                : product.images.white.front
+                ? `${product.images.black.front}?q_auto,f_auto`
+                : `${product.images.white.front}?q_auto,f_auto`
             }
             alt={`Back view of ${product.title}`}
             className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
             width="auto"
             height="auto"
+            effect="blur"
           />
 
           {product.sale && countdown && (
