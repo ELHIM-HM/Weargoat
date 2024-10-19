@@ -10,6 +10,7 @@ import {
   removeFromWish,
 } from "../../../../Admin/api/wishs/wishSlice";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import addCloudinaryTransformation from "../../../../utils/transformImageUrl";
 
 const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   const { t, i18n } = useTranslation();
@@ -140,8 +141,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? `${product.images.black.back}?q_auto,f_auto`
-                : `${product.images.white.back}?q_auto,f_auto`
+                ? addCloudinaryTransformation(product.images.black.back)
+                : addCloudinaryTransformation(product.images.white.back)
             }
             alt={`Front view of ${product.title}`}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
@@ -152,8 +153,8 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? `${product.images.black.front}?q_auto,f_auto`
-                : `${product.images.white.front}?q_auto,f_auto`
+                ? addCloudinaryTransformation(product.images.black.front)
+                : addCloudinaryTransformation(product.images.white.front)
             }
             alt={`Back view of ${product.title}`}
             className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
