@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import addCloudinaryTransformation from "../../../utils/transformImageUrl";
 
 const ImageGallery = ({ images }) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -18,16 +19,33 @@ const ImageGallery = ({ images }) => {
     <div className="xs:grid xs:w-full w-2/3 flex gap-4 items-start md:grid-cols-4 lg:col-span-4">
       <div className="flex flex-col gap-2 xs:flex-row xs:gap-1 md:flex-col lg:gap-4 xl:items-center">
         {images?.map((image, index) => (
-          <div key={index} className="w-1/3 md:h-[80%] md:w-[80%]  lg:w-[74%] lg:h-[74%] xl:w-[78%] xl:h-[78%]">
+          <div
+            key={index}
+            className="w-1/3 md:h-[80%] md:w-[80%]  lg:w-[74%] lg:h-[74%] xl:w-[78%] xl:h-[78%]"
+          >
             <LazyLoadImage
               className="w-28 h-36 cursor-pointer xs:w-full  object-cover xs:h-full rounded-xl"
-              src={image}
+              src={addCloudinaryTransformation(image, "q_auto,f_auto")}
               alt={`Gallery image ${index + 1}`}
               width="auto"
               height="auto"
               onClick={() => setSelectedImageIndex(index)}
               role="button"
               aria-label={`Select image ${index + 1}`}
+              style={{
+                filter: "blur(50px)",
+                backgroundColor: "#B3B3B3", // Add a light background color or a close match to avoid white
+                transition: "filter 0.5s ease-out, opacity 0.5s ease-in",
+              }}
+              onLoad={(e) => {
+                e.target.style.filter = "none"; // Remove blur when image is fully loaded
+                e.target.style.opacity = 1; // Ensure smooth opacity transition
+              }}
+              placeholderSrc={addCloudinaryTransformation(
+                image,
+                "q_1,w_20,e_blur:200"
+              )}
+              effect="opacity"
             />
           </div>
         ))}
@@ -38,11 +56,28 @@ const ImageGallery = ({ images }) => {
           <div>
             <LazyLoadImage
               className=" object-cover xs:h-70%  rounded-xl"
-              src={images[selectedImageIndex]}
+              src={addCloudinaryTransformation(
+                images[selectedImageIndex],
+                "q_auto,f_auto"
+              )}
               alt={`Selected image ${selectedImageIndex + 1}`}
               role="img"
               width="auto"
               height="auto"
+              style={{
+                filter: "blur(50px)",
+                backgroundColor: "#B3B3B3", // Add a light background color or a close match to avoid white
+                transition: "filter 0.5s ease-out, opacity 0.5s ease-in",
+              }}
+              onLoad={(e) => {
+                e.target.style.filter = "none"; // Remove blur when image is fully loaded
+                e.target.style.opacity = 1; // Ensure smooth opacity transition
+              }}
+              placeholderSrc={addCloudinaryTransformation(
+                images[selectedImageIndex],
+                "q_1,w_20,e_blur:200"
+              )}
+              effect="opacity"
             />
           </div>
 

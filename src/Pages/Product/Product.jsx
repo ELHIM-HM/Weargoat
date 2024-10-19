@@ -193,7 +193,7 @@ const Product = () => {
           displayProductDescription={displayProductDescription}
         />
       ) : (
-        <ProductSectionSkeleton />
+        ''
       )}
       <LazyLoad height={300} offset={200} once>
         <ProductDetail

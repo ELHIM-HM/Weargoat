@@ -141,26 +141,57 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? product.images.black.back
-                : product.images.white.back
+                ? addCloudinaryTransformation(
+                    product.images.black.back,
+                    "q_auto,f_auto"
+                  )
+                : addCloudinaryTransformation(
+                    product.images.white.back,
+                    "q_auto,f_auto"
+                  )
             }
             alt={`Front view of ${product.title}`}
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s]"
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s] "
+            style={{
+              filter: "blur(50px)",
+              backgroundColor: "#B3B3B3", // Add a light background color or a close match to avoid white
+              transition: "filter 0.5s ease-out, opacity 0.5s ease-in",
+            }}
+            onLoad={(e) => {
+              e.target.style.filter = "none"; // Remove blur when image is fully loaded
+              e.target.style.opacity = 1; // Ensure smooth opacity transition
+            }}
             width="auto"
             height="auto"
-            // effect="blur"
+            placeholderSrc={
+              selectedColor[product._id] === "black"
+                ? addCloudinaryTransformation(
+                    product.images.black.back,
+                    "q_1,w_20,e_blur:200"
+                  )
+                : addCloudinaryTransformation(
+                    product.images.white.back,
+                    "q_1,w_20,e_blur:200"
+                  )
+            }
+            effect="opacity"
           />
           <LazyLoadImage
             src={
               selectedColor[product._id] === "black"
-                ? product.images.black.front
-                : product.images.white.front
+                ? addCloudinaryTransformation(
+                    product.images.black.front,
+                    "q_auto,f_auto"
+                  )
+                : addCloudinaryTransformation(
+                    product.images.white.front,
+                    "q_auto,f_auto"
+                  )
             }
             alt={`Back view of ${product.title}`}
             className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
             width="auto"
             height="auto"
-            // effect="blur"
           />
 
           {product.sale && countdown && (
