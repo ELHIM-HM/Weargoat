@@ -100,7 +100,7 @@ const Feedbacks = ({ scrollSpeed = 5 }) => {
   );
 
   return (
-    <section className="py-16 lg:py-8 bg-gray-100 mb-4">
+    <section className="py-16 lg:py-8 bg-gray-100 ">
       <h2 className="text-center text-2xl font-semibold mb-8">
         {t("feedback.title")}
       </h2>
