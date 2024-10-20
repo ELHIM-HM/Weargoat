@@ -66,6 +66,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
       title: product.title,
       price: productPrice,
       color: selectedColor.toLowerCase(),
+      category: product.category,
       size: selectedSize,
       fit: fit.toLowerCase(),
       quantity: quantity,
@@ -73,6 +74,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
     dispatch(addToCart(obj));
     dispatch(removeFromWish(product._id));
   };
+
 
   const addToWishList = (product) => {
     dispatch(addToWish(product));
@@ -188,7 +190,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
               >
                 {t("productPage.color")}:{" "}
                 <span className="font-normal text-[16px] capitalize">
-                  {selectedColor === "black" ? t("cartPage.black") : t("cartPage.white")}
+                  {selectedColor === "black"
+                    ? t("cartPage.black")
+                    : t("cartPage.white")}
                 </span>
               </legend>
               <div className="flex space-x-2 items-center h-8">
@@ -212,7 +216,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
             {/* ============= Fit ============ */}
             <div
               className={`flex flex-row gap-2 items-center ${
-                product.category === "hoodie" ? "hidden" : ""
+                product.category === "Hoodie" ? "hidden" : ""
               }`}
               aria-labelledby="fit-selection"
             >
@@ -226,7 +230,9 @@ const ProductSection = ({ product, displayProductDescription }) => {
               </span>
             </div>
             <div
-              className="flex flex-row"
+              className={`flex flex-row ${
+                product.category === "Hoodie" ? "hidden" : ""
+              }`}
               role="group"
               aria-labelledby="fit-options"
             >
@@ -314,9 +320,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 </button>
                 <button
                   onClick={() => handelSizeClick("2XL")}
-                  className={`text-gray-900 ${
-                    product.category === "hoodie" ? "hidden" : ""
-                  } bg-white border-2 hover:border-black font-medium rounded-lg text-sm p-2 px-4 mb-2 cursor-pointer ${
+                  className={`text-gray-900 bg-white border-2 hover:border-black font-medium rounded-lg text-sm p-2 px-4 mb-2 cursor-pointer ${
                     selectedSize === "2XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
                   aria-pressed={selectedSize === "2XL"}
@@ -327,7 +331,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 <button
                   onClick={() => handelSizeClick("3XL")}
                   className={`text-gray-900 ${
-                    product.category === "hoodie" ? "hidden" : ""
+                    product.category === "Hoodie" ? "hidden" : ""
                   } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "3XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
@@ -339,7 +343,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 <button
                   onClick={() => handelSizeClick("4XL")}
                   className={`text-gray-900 ${
-                    product.category === "hoodie" ? "hidden" : ""
+                    product.category === "Hoodie" ? "hidden" : ""
                   } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "4XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}
@@ -351,7 +355,7 @@ const ProductSection = ({ product, displayProductDescription }) => {
                 <button
                   onClick={() => handelSizeClick("5XL")}
                   className={`text-gray-900 ${
-                    product.category === "hoodie" ? "hidden" : ""
+                    product.category === "Hoodie" ? "hidden" : ""
                   } bg-white border-2 hover:border-black font-medium rounded-lg text-sm py-2 px-3 mb-2 cursor-pointer ${
                     selectedSize === "5XL" ? "border-black" : "border-gray-300"
                   } transition-all duration-300 ease-in-out`}

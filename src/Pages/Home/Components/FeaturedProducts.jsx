@@ -21,10 +21,10 @@ const FeaturedProducts = () => {
   const { homeProducts } = useSelector((state) => state.product);
 
   const selection = JSON.stringify([
-    { type: "trend", count: 3 },
+    { type: "trend", count: 4 },
     { type: "sale", count: 4 },
     { type: "discount", count: 4 },
-    { type: "new", count: 3 },
+    { type: "new", count: 4 },
   ]);
 
   const { data, isLoading } = useGetAllProductsQuery(

@@ -37,6 +37,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
       white: product.images.white.front,
       title: product.title,
       price: productPrice,
+      category: product.category,
       color: "black",
       size: "L",
       fit: "normal",
@@ -104,7 +105,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
   return (
     <div
       key={product._id}
-      className="relative group overflow-hidden shadow-2xl md:shadow-sm md:hover:shadow-2xl pb-6 md:pb-0 md:hover:pb-4 md:hover:px-2 transition-all duration-[0.9s]"
+      className="relative group overflow-hidden rounded-xl shadow-lg md:hover:shadow-lg  pb-6 md:pb-2 md:hover:pb-4 md:hover:px-2 transition-all duration-[0.9s]"
     >
       <div
         className="relative"
@@ -151,7 +152,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
                   )
             }
             alt={`Front view of ${product.title}`}
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[0.9s] "
+            className="absolute inset-0 w-full rounded-xl h-full object-cover transition-opacity duration-[0.9s] "
             style={{
               filter: "blur(50px)",
               backgroundColor: "#B3B3B3", // Add a light background color or a close match to avoid white
@@ -189,7 +190,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
                   )
             }
             alt={`Back view of ${product.title}`}
-            className="md:absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
+            className="md:absolute inset-0 w-full rounded-xl h-full object-cover opacity-0 transition-opacity duration-[0.9s] md:hover:opacity-100"
             width="auto"
             height="auto"
           />
@@ -237,7 +238,7 @@ const ProductItem = ({ product, selectedColor, handleColorChange }) => {
         </div>
         <div className="absolute bottom-[-1px]   md:bottom-0 w-full bg-opacity-75 md:opacity-0 group-hover:opacity-100 transition-opacity">
           <button
-            className="button bg-black text-white  border-t-0 border font-semibold  md:bg-black w-full py-2 md:text-white text-center hover:bg-white hover:text-black transition-all duration-300 relative overflow-hidden"
+            className="button bg-black text-white rounded-b-xl  border-t-0 border font-semibold  md:bg-black w-full py-2 md:text-white text-center hover:bg-white hover:text-black transition-all duration-300 relative overflow-hidden"
             aria-label={t("addToCart")}
             onClick={() => {
               handleAddToCart(product);

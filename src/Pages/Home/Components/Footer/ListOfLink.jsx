@@ -69,7 +69,7 @@ const ListOfLink = ({ title, links, left = false, id }) => {
       {links?.map((link, index) => (
         <div
           key={index}
-          className={`text-[#808080] capitalize hover:text-gray-800 cursor-pointer text-nowrap ${
+          className={`opacity-70 md:hover:opacity-100 capitalize  cursor-pointer text-nowrap ${
             isSmallScreen && left ? "self-end w-20" : ""
           } lg:self-end lg:w-20`}
           onClick={() => handleLinkClick(link.page, link.element, link.value)}

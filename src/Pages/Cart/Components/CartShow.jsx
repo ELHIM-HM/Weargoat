@@ -200,10 +200,12 @@ const CartShow = () => {
                       <p className="text-xs text-gray-500 md:text-start capitalize">
                         {product.color === "black"
                           ? t("cartPage.black")
-                          : t("cartPage.white")}/
-                        {product.fit === "normal" ? t("productPage.normalFit") : t("productPage.oversizeFit")}
+                          : t("cartPage.white")}
+                        /
+                        {product.fit === "normal"
+                          ? t("productPage.normalFit")
+                          : t("productPage.oversizeFit")}
                       </p>
-                     
                     </div>
 
                     <div className="    hidden md:block  mx-8 ml-auto ">
@@ -218,11 +220,7 @@ const CartShow = () => {
                         className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none  lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500 placeholder:text-center"
                       ></textarea>
                     </div>
-
-                    
                   </div>
-
-                  
 
                   <label
                     htmlFor={`size-select-${product.id}`}
@@ -244,9 +242,30 @@ const CartShow = () => {
                     <option value="L">L</option>
                     <option value="XL">XL</option>
                     <option value="2XL">2XL</option>
-                    <option value="3XL">3XL</option>
-                    <option value="4XL">4XL</option>
-                    <option value="5XL">5XL</option>
+                    <option
+                      value="3XL"
+                      className={`${
+                        product.category === "Hoodie" ? "hidden" : ""
+                      }`}
+                    >
+                      3XL
+                    </option>
+                    <option
+                      value="4XL"
+                      className={`${
+                        product.category === "Hoodie" ? "hidden" : ""
+                      }`}
+                    >
+                      4XL
+                    </option>
+                    <option
+                      value="5XL"
+                      className={`${
+                        product.category === "Hoodie" ? "hidden" : ""
+                      }`}
+                    >
+                      5XL
+                    </option>
                   </select>
                   <div className="my-4 md:w-1/12 flex justify-center">
                     <div
@@ -412,29 +431,28 @@ const CartShow = () => {
                         </div>
 
                         <div className="my-4 max-w-[200px] mx-auto md:max-w-full md:m-0 ">
-                      
+                          <p className="text-xs text-gray-500 md:text-start capitalize">
+                            {design.color === "black"
+                              ? t("cartPage.black")
+                              : t("cartPage.white")}
+                            {/* {design.fit === "normal" ? t("productPage.normalFit") : t("productPage.oversizeFit")} */}
+                          </p>
+                        </div>
 
-                      <p className="text-xs text-gray-500 md:text-start capitalize">
-                        {design.color === "black"
-                          ? t("cartPage.black")
-                          : t("cartPage.white")}
-                        {/* {design.fit === "normal" ? t("productPage.normalFit") : t("productPage.oversizeFit")} */}
-                      </p>
-                     
-                    </div>
-
-                    <div className="    hidden md:block  mx-8 ml-auto ">
-                      <textarea
-                        name="note"
-                        placeholder={t("cartPage.note")}
-                        value={design.note}
-                        onChange={(e) =>
-                          dispatch(updateCart({ index, note: e.target.value }))
-                        }
-                        rows="1"
-                        className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none  lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500 placeholder:text-center"
-                      ></textarea>
-                    </div>
+                        <div className="    hidden md:block  mx-8 ml-auto ">
+                          <textarea
+                            name="note"
+                            placeholder={t("cartPage.note")}
+                            value={design.note}
+                            onChange={(e) =>
+                              dispatch(
+                                updateCart({ index, note: e.target.value })
+                              )
+                            }
+                            rows="1"
+                            className="mt-2 md:w-1/12 bg-gray-100 text-gray-800 rounded-md px-2 py-1 border-none outline-none  lg:w-24 xl:w-32   placeholder:text-md placeholder:text-slate-500 placeholder:text-center"
+                          ></textarea>
+                        </div>
                       </div>
                       <label htmlFor={`size-select-`} className="sr-only">
                         Select size for {design.title}

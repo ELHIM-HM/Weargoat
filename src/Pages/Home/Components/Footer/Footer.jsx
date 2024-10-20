@@ -70,52 +70,52 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="bg-gray-50 xs:pt-6 sm:pt-8 md:pt-8 xs:sm:flex xs:sm:flex-col lg:grid lg:grid-cols-6 lg:pt-16 lg:px-4"
+      className="bg-black text-white xs:pt-6 sm:pt-8 md:pt-8 xs:sm:flex xs:sm:flex-col lg:grid lg:grid-cols-6 lg:pt-16 lg:px-4"
       aria-labelledby="footer-title"
     >
       <div className="xs:flex xs:flex-col xs:px-10 xs:py-4 xs:gap-4 xs:w-[80%] xs:mx-auto lg:p-0 lg:col-span-2">
         <div className="w-fit mx-auto flex flex-row">
           <LazyLoadImage
             className="w-[50px] h-[50px] xl:w-[70px] xl:h-[70px] object-cover object-center"
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/ut350lnz1q3szlqind0p.png"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
             alt="WearGoat Logo"
             width="auto"
             height="auto"
           />
           <LazyLoadImage
             className="w-[100px] object-contain"
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/tvwat6j9ybopfdbvecyr.png"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
             alt="WearGoat Brand Name"
             width="auto"
             height="auto"
           />
         </div>
-        <h2 id="footer-title" className="text-xl w-fit mx-auto text-gray-600">
+        <h2 id="footer-title" className="text-xl w-fit mx-auto ">
           {t("footer.contactUs")}
         </h2>
-        <address className="flex flex-col items-center gap-2 w-fit mx-auto">
+        <div className="flex flex-col items-center gap-2 w-fit mx-auto">
           <div className="text-lg">
             <strong>{t("footer.phone")}</strong>{" "}
             <div>
-              <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_1}`}>
+              <a className="border-b"  href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_1}`}>
                 {import.meta.env.VITE_SUPPORT_NUMBER_1}
               </a>
               /
-              <a href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_2}`}>
+              <a className="border-b" href={`tel:+${import.meta.env.VITE_SUPPORT_NUMBER_2}`}>
                 {import.meta.env.VITE_SUPPORT_NUMBER_2}
               </a>
             </div>
           </div>
           <p className="text-lg">
             <strong>{t("footer.email")}</strong>{" "}
-            <a href="mailto:support@weargoat.store">support@weargoat.store</a>
+            <a className="border-b" href="mailto:support@weargoat.store">support@weargoat.store</a>
           </p>
-        </address>
+        </div>
         <div className="flex flex-row gap-6 w-fit mx-auto">
           <a
             href={import.meta.env.VITE_FACEBOOK_LINK}
             aria-label={t("footer.facebook")}
-            className="text-black hover:text-blue-600 transition-colors duration-300"
+            className="text-white hover:text-blue-600 transition-colors duration-300"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -124,7 +124,7 @@ const Footer = () => {
           <a
             href={import.meta.env.VITE_INSTAGRAM_LINK}
             aria-label={t("footer.instagram")}
-            className="text-black hover:text-pink-500 transition-colors duration-300"
+            className="text-white hover:text-pink-500 transition-colors duration-300"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -133,7 +133,7 @@ const Footer = () => {
           <a
             href={import.meta.env.VITE_TIKTOK_LINK}
             aria-label={t("footer.tiktok")}
-            className="text-black hover:text-black transition-colors duration-300"
+            className="text-white transition-colors duration-300"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -158,26 +158,26 @@ const Footer = () => {
       </div>
 
       <hr className="border-gray-400 mt-6 lg:col-span-6" />
-      <div className="flex flex-row justify-center py-4 lg:col-span-6 lg:justify-normal lg:px-8">
+      <div className="flex flex-row justify-center opacity-70 py-4 lg:col-span-6 lg:justify-normal lg:px-8">
         <div className="flex flex-row items-center gap-1">
-          <p className="text-gray-600">&copy; {currentYear} </p>
+          <p className="">&copy; {currentYear} </p>
           <div className="w-fit mx-auto flex flex-row gap-0.5">
             <LazyLoadImage
               className="w-[16px] h-[16px] object-cover object-center"
-              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/ut350lnz1q3szlqind0p.png"
+              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
               alt="WearGoat Logo"
               width="auto"
               height="auto"
             />
             <LazyLoadImage
               className="w-[70px] object-contain mt-1"
-              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/tvwat6j9ybopfdbvecyr.png"
+              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
               alt="WearGoat Brand Name"
               width="auto"
               height="auto"
             />
           </div>
-          <p className="text-gray-600"> {t("footer.allRightsReserved")}</p>
+          <p className=""> {t("footer.allRightsReserved")}</p>
         </div>
       </div>
     </footer>

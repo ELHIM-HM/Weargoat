@@ -6,34 +6,37 @@
   "contactUs": "Contact Us",
   "wishlist": "Wishlist",
   "cart": "Cart",
+  "feedback": {
+    "title": "What Our Clients Say"
+  },
   "topNotification": {
     "support": "Support",
     "language": "En",
     "premiumQuality": "Premium Quality Printing",
-    "saleText": "Amazing Discounts - All for 99 DH!",
+    "saleText": "First 100 Hoodies: 229dh!",
     "selectLanguage": "Select Language"
   },
   "headerHero": {
-    "slide1": {
-      "title": "Mercedes G63 Black",
+    "slide3": {
+      "title": "Need Speed with Porsche",
       "promoText": "Luxury and power combined",
-      "buttonText": "Explore the G63"
+      "buttonText": "Explore the Porsche"
+    },
+    "slide4": {
+      "title": "Mercedes Benz Legacy",
+      "promoText": "Black design",
+      "buttonText": "Discover 190E"
     },
     "slide2": {
-      "title": "Fushiguro  Anime Character",
-      "promoText": "Step into the shadow world",
-      "buttonText": "Discover Fushiguro"
+      "title": "Porsche 911 GT3 RS Performance",
+      "promoText": "Black design",
+      "buttonText": "Order Now"
     },
-    "slide3": {
-      "title": "Snoop Dogg  Music Legend",
-      "promoText": "The sound of hip-hop awaits",
-      "buttonText": "Listen to Snoop Dogg"
-    },
-    "prevSlide": "View Previous Slide",
-    "nextSlide": "View Next Slide",
-    "shopNowButton": "Shop Now",
-    "altText": "Slide image of {{title}} showcasing a promotional offer",
-    "shopNow": "Shop now: {{title}}"
+    "slide1": {
+      "title": "Iconic Pink Porsche",
+      "promoText": "White design",
+      "buttonText": "Order Now"
+    }
   },
   "benefits": {
     "premiumQuality": "Premium Quality",
@@ -52,15 +55,10 @@
       "subtitle": "Customize Your Design",
       "buttonText": "Shop Now"
     },
-    "caps": {
-      "title": "Animes",
-      "subtitle": "",
-      "buttonText": "Shop Now"
-    },
-    "animeTshirts": {
-      "title": "Cars T-shirts",
-      "subtitle": "Stylish and comfortable",
-      "buttonText": "Shop Now"
+    "hoodie": {
+      "title": "Hoodies",
+      "subtitle": "Classic to contemporary",
+      "buttonText": "Shop Now"
     }
   },
   "featuredProducts": "Featured Products",
@@ -278,8 +276,8 @@
     "price": "Price",
     "quantity": "Quantity",
     "subtotal": "Subtotal",
-    "note" : "Add a Note",
-    "noteTitle" : "note"
+    "note": "Add a Note",
+    "noteTitle": "note"
   },
   "wishPage": {
     "title": "Wishlist - Save Your Favorite Items | WearGoat",
@@ -323,7 +321,7 @@
       "phoneNumberValid": "Phone number must be at least 10 digits long.",
       "addressRequired": "Address is required.",
       "selectGender": "Please select your gender.",
-      "selectCity" : "Please select your city."
+      "selectCity": "Please select your city."
     },
     "shippingTitle": "Delivery Information - Cash on Delivery | WearGoat",
     "shippingDescription": "Complete your purchase at WearGoat with fast delivery and pay securely using cash on delivery. Reliable delivery options in Morocco.",

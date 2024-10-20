@@ -10,30 +10,33 @@
     "support": "دعم",
     "language": "اللغة",
     "premiumQuality": "طباعة بجودة عالية",
-    "saleText": "عرض خاص: كل المنتجات بـ 99 درهم!",
+    "saleText": "أول 100 هودي: 229 درهم !",
     "selectLanguage": "ختر اللغة"
   },
+  "feedback": {
+    "title": "ماذا يقول عملاؤنا"
+  },
   "headerHero": {
-    "slide1": {
-      "title": "مرسيدس G63 سوداء",
-      "promoText": "استمتع بالفخامة والقوة",
-      "buttonText": "استكشاف G63"
+    "slide3": {
+      "title": "تحتاج إلى السرعة مع بورش",
+      "promoText": "الفخامة والقوة مجتمعان",
+      "buttonText": "استكشف بورش"
+    },
+    "slide4": {
+      "title": "تراث مرسيدس بنز",
+      "promoText": "خطو داخل عالم الظلال",
+      "buttonText": "اكتشف 190E"
     },
     "slide2": {
-      "title": "فوشيغورو  شخصية الأنمي",
-      "promoText": "أدخل عالم الظلال",
-      "buttonText": "اكتشف فوشيغورو"
+      "title": "أداء بورش 911 جي تي 3 آر إس",
+      "promoText": "تصميم أسود",
+      "buttonText": "اطلب الآن"
     },
-    "slide3": {
-      "title": "سنوب دوغ  أسطورة الموسيقى",
-      "promoText": "نغمة الهيب هوب في انتظارك",
-      "buttonText": "استمع إلى سنوب دوغ"
-    },
-    "prevSlide": "عرض الشريحة السابقة",
-    "nextSlide": "عرض الشريحة التالية",
-    "shopNowButton": "تسوق الآن",
-    "altText": "صورة الشريحة لـ {{title}} تعرض عرضًا ترويجيًا",
-    "shopNow": "تسوق الآن: {{title}}"
+    "slide1": {
+      "title": "بورش الوردي الأيقوني",
+      "promoText": "تصميم أبيض",
+      "buttonText": "اطلب الآن"
+    }
   },
   "benefits": {
     "premiumQuality": "جودة ممتازة",
@@ -52,14 +55,9 @@
       "subtitle": "صوب تصميمك",
       "buttonText": "تسوق الآن"
     },
-    "caps": {
-      "title": "أنيمي",
-      "subtitle": "",
-      "buttonText": "تسوق الآن"
-    },
-    "animeTshirts": {
-      "title": "تيشيرتات السيارات",
-      "subtitle": "أنيقة ومريحة",
+    "hoodie": {
+      "title": "هوديز",
+      "subtitle": "من الكلاسيكي إلى العصري",
       "buttonText": "تسوق الآن"
     }
   },
@@ -278,8 +276,8 @@
     "price": "الثمن",
     "quantity": "الكمية",
     "subtotal": "المجموع الفرعي",
-    "note" : "أضف ملاحضة",
-    "noteTitle" : "ملاحضة"
+    "note": "أضف ملاحضة",
+    "noteTitle": "ملاحضة"
   },
   "wishPage": {
     "title": "قائمة المفضلة - احفظ عناصر تفضيلاتك | WearGoat",

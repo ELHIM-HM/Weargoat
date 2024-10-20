@@ -4,13 +4,17 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { useDispatch } from "react-redux";
-import { setCategory, setCollections, setType } from "../../../Admin/api/productSlice";
+import {
+  setCategory,
+  setCollections,
+  setType,
+} from "../../../Admin/api/productSlice";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
 
 const HeaderHero = () => {
   const { t, i18n } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 2;
+  const totalSlides = 4;
   const dispatch = useDispatch();
   const { handleScroll, handleNavigation } = usePageNavigation();
   const slideInterval = useRef(null); // Use ref to store interval
@@ -54,20 +58,38 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide1.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733165/WhatsApp_Image_2024-09-05_at_18.56.21_1e10e6a9_gq5erl.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg5_h91acj.avif",
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
       buttonUrl: "Cars T-shirt", // Static URL
-      slug: "mercedes-g63-cars",
+      slug: "porche-911-gt3-rs-cars-vrbcuDklE",
     },
     {
       title: t("headerHero.slide2.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725733165/WhatsApp_Image_2024-09-02_at_17.30.43_7b1c52e0_i83uvy.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg6_nkhmuz.avif",
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
-      slug: "fushiguro-jujustsu-kaisen-anime",
+      slug: "porsche-gt3-rs-cars",
+    },
+    {
+      title: t("headerHero.slide3.title"),
+      image:
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg7_xgrujw.avif",
+      promoText: t("headerHero.slide3.promoText"),
+      buttonText: t("headerHero.slide3.buttonText"),
+      buttonUrl: "/shop/black-white",
+      slug: "porsche-911-gt3-rs-cars",
+    },
+    {
+      title: t("headerHero.slide4.title"),
+      image:
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg8_ve50io.avif",
+      promoText: t("headerHero.slide4.promoText"),
+      buttonText: t("headerHero.slide4.buttonText"),
+      buttonUrl: "/shop/black-white",
+      slug: "mercedes-190e-cars",
     },
   ];
 
@@ -88,18 +110,18 @@ const HeaderHero = () => {
       aria-labelledby="hero-title"
     >
       <button
-        onClick={handlePrevSlide} // Use the handler to reset timer
+        onClick={prevSlide}
         aria-label={t("headerHero.prevSlide")}
-        className="buttonSlide  xs:opacity-30 absolute top-1/2 left-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-2 sm:p-4 transition-all duration-[0.9s] md:hidden z-30"
+        className="buttonSlide absolute top-1/2 left-5 mt-10  px-5 text-sm md:text-xl border border-white md:border-black text-white md:text-black hover:text-[#a5a4a4] md:hover:border-transparent md:hover:bg-white rounded-full p-4 transition-all duration-[0.9s] md:hidden z-30"
       >
-        <FontAwesomeIcon icon={faArrowLeft} size="xl" />
+        <FontAwesomeIcon icon={faArrowLeft} />
       </button>
       <button
-        onClick={handleNextSlide} // Use the handler to reset timer
+        onClick={nextSlide}
         aria-label={t("headerHero.nextSlide")}
-        className="buttonSlide xs:opacity-30 absolute top-1/2 right-5 mt-10 border border-[#a5a4a4] text-[#a5a4a4] hover:text-black hover:bg-white rounded-full p-2 sm:p-4 transition-all duration-300 md:hidden z-30"
+        className="buttonSlide absolute top-1/2 right-5 mt-10 px-5 text-sm md:text-xl border  border-white md:border-black text-white md:text-black hover:text-[#a5a4a4] md:hover:border-transparent md:hover:bg-white rounded-full p-4 transition-all duration-300 md:hidden z-30"
       >
-        <FontAwesomeIcon icon={faArrowRight} size="xl" />
+        <FontAwesomeIcon icon={faArrowRight} />
       </button>
       <div className="h-full">
         {slides.map((slide, index) => (
@@ -120,8 +142,7 @@ const HeaderHero = () => {
               />
               <div className="absolute inset-0 bg-black opacity-55 sm:opacity-0"></div>
             </div>
-
-            <div className="absolute top-[40%] sm:top-[30%] left-1/2 -translate-x-1/2 text-center w-full">
+            <div className="absolute top-[40%] md:top-1/3 left-1/2 -translate-x-1/2 text-center w-full ">
               <div
                 className={`overflow-hidden transition-all duration-500 ease-in-out ${
                   index === currentSlide
@@ -129,23 +150,23 @@ const HeaderHero = () => {
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <p className="text-sm block md:text-xl font-medium text-[#a5a4a4]">
+                <p className="text-base sm:text-lg md:text-xl font-medium text-[#a5a4a4]">
                   {slide.promoText}
                 </p>
               </div>
               <div
-                className={`overflow-hidden mt-6 sm:my-12 transition-all duration-500 ease-in-out delay-100 pb-4 ${
+                className={`overflow-hidden md:my-12 transition-all duration-500 ease-in-out delay-100 md:pb-4 ${
                   index === currentSlide
                     ? "translate-y-0 opacity-100 z-10"
                     : "translate-y-full opacity-0 z-0"
                 }`}
               >
-                <h2 className="text-3xl block sm:text-5xl md:text-6xl text-wrap font-bold">
+                <h2 className="text-3xl sm:text-5xl md:text-6xl text-wrap font-bold">
                   {formatTitle(slide.title)}
                 </h2>
               </div>
               <div
-                className={`overflow-hidden mx-auto transition-all duration-500 ease-in-out delay-200 ${
+                className={`overflow-hidden transition-all duration-500 ease-in-out delay-200 ${
                   index === currentSlide
                     ? "translate-y-0 opacity-100 z-10"
                     : "translate-y-full opacity-100 z-0"
@@ -157,12 +178,12 @@ const HeaderHero = () => {
                       import("../../Product/Product")
                     )
                   }
-                  className={`px-6 cursor-pointer font-semibold sm:font-bold py-2 text-black bg-white md:hover:text-white md:hover:bg-black w-fit rounded transition-all duration-[0.9s] ${
+                  className={`mt-6 px-6 py-2 border cursor-pointer border-[#a5a4a4] text-gray-300 text-base rounded hover:border-black hover:text-black transition-all duration-[0.9s] ${
                     index === currentSlide ? "z-10" : "z-0"
                   }`}
-                  aria-label={t("headerHero.shopNow", { title: slide.title })}
+                  aria-label={t("categories.trendingTshirts.buttonText", { title: slide.title })}
                 >
-                  {t("headerHero.shopNowButton")}
+                  {t("categories.trendingTshirts.buttonText")}
                   <FontAwesomeIcon
                     icon={faArrowRight}
                     className={`${

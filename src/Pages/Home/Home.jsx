@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import TopNotification from "./Components/Header/TopNotification";
 import HeaderNav from "./Components/Header/HeaderNav";
 import HeaderHero from "./Components/HeaderHero";
-import BenefitsSection from "./Components/BenefitsSection";
+
+import Feedbacks from "./Components/Feedbacks";
+
 
 import Custom from "./Components/CustomDesign/Custom";
-import OurService from "./Components/OurService/OurService";
 import CategoryShowcase from "./Components/CategoryShowcase";
 import FeaturedProducts from "./Components/FeaturedProducts";
 import Footer from "./Components/Footer/Footer";
@@ -105,27 +106,32 @@ const Home = () => {
         <script>
           {`
                       !function(f,b,e,v,n,t,s)
-          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-          n.queue=[];t=b.createElement(e);t.async=!0;
-          t.src=v;s=b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t,s)}(window, document,'script',
-          'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '502582229291198');
-          fbq('track', 'PageView');
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '899416251521351');
+fbq('track', 'PageView');
+
           `}
         </script>
         <noscript>
-          {`<img height="1" width="1" style="display:none"
-          src="https://www.facebook.com/tr?id=502582229291198&ev=PageView&noscript=1"/>`}
+          <img
+            height="1"
+            width="1"
+            style="display:none"
+            src="https://www.facebook.com/tr?id=899416251521351&ev=PageView&noscript=1"
+          />
         </noscript>
       </Helmet>
       <TopNotification />
       <HeaderNav />
       <HeaderHero />
 
-      <BenefitsSection />
+      
 
       <LazyLoad height={200} offset={100} once>
         <CategoryShowcase />
@@ -139,7 +145,10 @@ const Home = () => {
         <Custom />
       </Element>
 
-      <OurService />
+      <LazyLoad height={200} offset={100} once>
+        <Feedbacks />
+      </LazyLoad>
+      
 
       <Element name="footer">
         <Footer />

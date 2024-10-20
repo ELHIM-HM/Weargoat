@@ -6,34 +6,37 @@
   "contactUs": "Contactez-nous",
   "wishlist": "Liste de souhaits",
   "cart": "Panier",
+  "feedback": {
+    "title": "Ce que disent nos clients"
+  },
   "topNotification": {
     "support": "Soutien",
     "language": "Fr",
     "premiumQuality": "Impression de haute qualité",
-    "saleText": "Réductions incroyables-Tout à 99 DH!",
+    "saleText": "100 premiers hoodies : 229dh !",
     "selectLanguage": "Choisir la langue"
   },
   "headerHero": {
-    "slide1": {
-      "title": "Mercedes G63 Noire",
-      "promoText": "Luxe et puissance réunis",
-      "buttonText": "Explorer la G63"
+    "slide3": {
+      "title": "Besoin de vitesse avec Porsche",
+      "promoText": "Luxe et puissance combinés",
+      "buttonText": "Explorez la Porsche"
+    },
+    "slide4": {
+      "title": "L'héritage de Mercedes Benz",
+      "promoText": "Entrez dans le monde des ombres",
+      "buttonText": "Découvrez 190E"
     },
     "slide2": {
-      "title": "Fushiguro Personnage d'Anime",
-      "promoText": "Plongez dans le monde des ombres",
-      "buttonText": "Découvrir Fushiguro"
+      "title": "Performance de la Porsche 911 GT3 RS",
+      "promoText": "Design noir",
+      "buttonText": "Commandez maintenant"
     },
-    "slide3": {
-      "title": "Snoop Dogg Légende de la Musique",
-      "promoText": "Le son du hip-hop vous attend",
-      "buttonText": "Écoutez Snoop Dogg"
-    },
-    "prevSlide": "Voir la diapositive précédente",
-    "nextSlide": "Voir la diapositive suivante",
-    "shopNowButton": "Acheter maintenant",
-    "altText": "Image de la diapositive de {{title}} montrant une offre promotionnelle",
-    "shopNow": "Acheter maintenant : {{title}}"
+    "slide1": {
+      "title": "Porsche rose iconique",
+      "promoText": "Design blanc",
+      "buttonText": "Commandez maintenant"
+    }
   },
   "benefits": {
     "premiumQuality": "Qualité Premium",
@@ -43,24 +46,19 @@
   },
   "categories": {
     "trendingTshirts": {
-      "title": "T-shirts tendance",
+      "title": "T-shirts Tendance",
       "subtitle": "Découvrez les derniers styles",
-      "buttonText": "Achetez maintenant"
+      "buttonText": "Acheter Maintenant"
     },
     "customDesign": {
       "title": "Conception Personnalisée",
-      "subtitle": "Personnalisez Votre Design",
-      "buttonText": "Achetez maintenant"
+      "subtitle": "Personnalisez votre design",
+      "buttonText": "Acheter Maintenant"
     },
-    "caps": {
-      "title": "Animes",
-      "subtitle": "",
-      "buttonText": "Achetez maintenant"
-    },
-    "animeTshirts": {
-      "title": "T-shirts de Voitures",
-      "subtitle": "Stylé et confortable",
-      "buttonText": "Achetez maintenant"
+    "hoodie": {
+      "title": "Capuches",
+      "subtitle": "Classique à contemporain",
+      "buttonText": "Acheter Maintenant"
     }
   },
   "featuredProducts": "Produits en Vedette",
@@ -283,8 +281,8 @@
     "emptyCart": "Vider le panier",
     "unit": "Dh",
     "total": "Total",
-    "note" : "ajouter une note",
-    "noteTitle" : "note"
+    "note": "ajouter une note",
+    "noteTitle": "note"
   },
   "wishPage": {
     "title": "Liste de souhaits - Enregistrez vos articles préférés | WearGoat",
@@ -328,7 +326,7 @@
       "phoneNumberValid": "Le numéro de téléphone doit comporter au moins 10 chiffres.",
       "addressRequired": "L'adresse est requise.",
       "selectGender": "Veuillez sélectionner votre genre.",
-      "selectCity" : "Veuillez sélectionner votre city."
+      "selectCity": "Veuillez sélectionner votre city."
     },
     "shippingTitle": "Informations de livraison - Paiement à la livraison | WearGoat",
     "shippingDescription": "Complétez votre achat chez WearGoat avec une livraison rapide et payez en toute sécurité par paiement à la livraison. Options de livraison fiables au Maroc.",

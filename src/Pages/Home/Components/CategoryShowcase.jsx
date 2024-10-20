@@ -30,8 +30,8 @@ const CategoryShowcase = () => {
       subtitle: t("categories.customDesign.subtitle"),
       buttonText: t("categories.customDesign.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/customimg_eeejaq.avif",
-      className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/t-shirtImg_bkbfys.avif",
+      className: "col-span-2 row-span-2 md:col-span-3 md:row-span-4 rounded-xl",
     },
     {
       page: "shop",
@@ -43,35 +43,21 @@ const CategoryShowcase = () => {
       subtitle: t("categories.trendingTshirts.subtitle"),
       buttonText: t("categories.trendingTshirts.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/t-shirtImg_bkbfys.avif",
-      className: "col-span-2 row-span-2 md:col-span-3 md:row-span-4",
-    },
-
-    {
-      page: "shop",
-      element: "shop-display",
-      category: { en: "", ar: "", fr: "" },
-      type: "",
-      collections: { en: "anime", ar: "أنيمي", fr: "animé" },
-      title: t("categories.caps.title"),
-      subtitle: t("categories.caps.subtitle"),
-      buttonText: t("categories.caps.buttonText"),
-      image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726418648/WhatsApp_Image_2024-09-15_at_17.34.55_814477b0_lwun5b.avif",
-      className: "col-span-1 row-span-1 md:col-span-1 md:row-span-2",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426178/t-shirt_ohy4jy.avif",
+      className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2 rounded-xl",
     },
     {
       page: "shop",
       element: "shop-display",
-      category: { en: "", ar: "", fr: "" },
+      category: { en: "Hoodie", ar: "قبية", fr: "Capuche" },
       type: "",
-      collections: { en: "cars", ar: "سيارات", fr: "voitures" },
-      title: t("categories.animeTshirts.title"),
-      subtitle: t("categories.animeTshirts.subtitle"),
-      buttonText: t("categories.animeTshirts.buttonText"),
+      collections: { en: "", ar: "", fr: "" },
+      title: t("categories.hoodie.title"),
+      subtitle: t("categories.hoodie.subtitle"),
+      buttonText: t("categories.hoodie.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726327691/bella-canvas-tee-mockup-featuring-a-customizable-background-m30854_zucltw.avif",
-      className: "col-span-1 row-span-1 md:col-span-2 md:row-span-2",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/hoodie_tihvvm.avif",
+      className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2 rounded-xl",
     },
   ];
 
@@ -120,13 +106,13 @@ const CategoryShowcase = () => {
       );
     }
 
-    scrollToSection(page, element,800,0);
+    scrollToSection(page, element, 800, 0);
   };
 
   return (
-    <section className="h-screen pb-8">
+    <section className="h-full pb-8 mt-8">
       <div className="px-4 h-full lg:px-20">
-        <div className="grid grid-cols-2 md:grid-cols-6 grid-rows-4 gap-4 h-full">
+        <div className="grid grid-cols-2 md:grid-cols-6 grid-rows-4 gap-4 h-[500px]">
           {categories.map((category, index) => (
             <div
               onClick={() =>
@@ -139,25 +125,23 @@ const CategoryShowcase = () => {
                 )
               }
               key={index}
-              className={`group relative overflow-hidden ${category.className} transition-transform duration-[0.5s] hover:scale-[1.02]`}
+              className={`group relative overflow-hidden ${category.className} transition-transform duration-[0.5s] m-0 p-0 hover:scale-[1.02]`}
               aria-label={`Category: ${category.title}`}
             >
               <LazyLoadImage
-                className="w-full h-full object-cover rounded transition-transform duration-[0.5s] group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-[0.5s] group-hover:scale-110"
                 src={category.image}
                 alt={category.title}
               />
               <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center p-4 transition-opacity duration-300 opacity-100 group-hover:opacity-90">
-                <h2 className="mb-2 text-white text-lg md:text-2xl lg:text-3xl font-bold text-center">
+                <h2 className="xs:mb-1 text-white xs:text-sm text-xl md:text-2xl lg:text-3xl font-bold text-center">
                   {category.title}
                 </h2>
-
-                <p className="text-gray-300 text-sm md:text-sm lg:text-base mb-4 text-center">
+                <p className="text-gray-300 xs:text-[10px] text-xs md:text-sm lg:text-base my-2 text-center">
                   {category.subtitle}
-                              
                 </p>
                 <button
-                  className="md:border md:border-[#a5a4a4] xs:text-[10px] bg-black sm:bg-transparent text-white sm:text-gray-300 py-1 px-3 md:py-2 md:px-4 rounded md:rounded-full text-sm md:text-base font-semibold transition-all duration-[0.9s] md:hover:bg-black md:hover:text-white"
+                  className=" bg-black text-white md:bg-transparent md:border border-[#a5a4a4]  xs:p-1 xs:px-1.5 xs:text-[10px] md:text-white py-1 px-3 md:py-2 md:px-4 rounded text-sm md:text-base font-semibold transition-all duration-[0.9s] md:hover:bg-black md:hover:text-white"
                   aria-label={`${category.buttonText} - ${category.title}`}
                 >
                   {category.buttonText}

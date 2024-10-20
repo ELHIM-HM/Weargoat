@@ -103,15 +103,21 @@ const HeaderNav = () => {
   return (
     <header
       id="header"
-      className={`px-6 py-2 md:py-0 md:px-8 lg:px-12 xl:px-14 flex items-center justify-between bg-white absolute w-full z-40 transition-all duration-900 
-        ${isActive ? "fixedHeader top-0" : ""}`}
+      className={`px-6 py-2 md:py-0 flex items-center  text-white justify-between  absolute w-full z-40 transition-all duration-900 
+        ${
+          isActive
+            ? "fixedHeader top-0 bg-black"
+            : activePath === `/${lng}/home`
+            ? "bg-transparent"
+            : "bg-black"
+        }`}
       aria-label={t("mainNavigation")}
     >
       <span
         className={`${
           isMobileView
             ? isMobileMenuOpen
-              ? "bg-black block absolute top-[100px] left-0 h-screen w-screen opacity-80"
+              ? "bg-black block absolute top-[0px] left-0 h-screen w-screen opacity-80"
               : "opacity-0 hidden"
             : "hidden"
         }`}
@@ -122,12 +128,12 @@ const HeaderNav = () => {
           window.scrollTo(0, 0);
         }}
         to={`/${lng}/home`}
-        className="flex items-center"
+        className="flex items-center z-10"
         aria-label={t("home")}
       >
         <LazyLoadImage
           className="w-10 h-10"
-          src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/ut350lnz1q3szlqind0p.png"
+          src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
           alt="Weargoat Logo"
           width="auto"
           height="auto"
@@ -135,7 +141,7 @@ const HeaderNav = () => {
         {i18n.language !== "ar" && (
           <LazyLoadImage
             className="hidden md:block w-20 "
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725374665/tvwat6j9ybopfdbvecyr.png"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
             alt="Weargoat Brand Name"
             width="auto"
             height="auto"
@@ -148,7 +154,7 @@ const HeaderNav = () => {
         className={`nav absolute top-full 
         px-4
           ${i18n.language !== "ar" ? "left-0" : " right-0"}
-        py-5 w-full z-10 bg-white md:relative md:w-fit md:flex md:order-2  ${
+        py-5 w-full z-10 bg-transparent md:relative md:w-fit md:flex md:order-2  ${
           isMobileView ? (isMobileMenuOpen ? "block" : "hidden") : ""
         }`}
       >
@@ -246,17 +252,17 @@ const HeaderNav = () => {
         aria-controls="mobile-menu"
       >
         <span
-          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
+          className={`block h-[3px] bg-white w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
             isMobileMenuOpen ? "rotate-45 translate-y-[11px]" : ""
           }`}
         ></span>
         <span
-          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded my-[8px] transition-all duration-300 ${
+          className={`block h-[3px] bg-white w-[32px] sm:w-[35px] rounded my-[8px] transition-all duration-300 ${
             isMobileMenuOpen ? "opacity-0" : ""
           }`}
         ></span>
         <span
-          className={`block h-[3px] bg-black w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
+          className={`block h-[3px] bg-white w-[32px] sm:w-[35px] rounded transition-all duration-300 ${
             isMobileMenuOpen ? "-rotate-45 -translate-y-[11px]" : ""
           }`}
         ></span>
