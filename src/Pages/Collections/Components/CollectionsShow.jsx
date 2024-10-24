@@ -11,6 +11,7 @@ import usePageNavigation from "../../../Hooks/usePageNavigation";
 import { useGetAllCategorysQuery } from "../../../Admin/api/categorysApiSlice";
 import { useGetAllCollectionsQuery } from "../../../Admin/api/collectionsApiSlice";
 import { useParams } from "react-router-dom";
+import addCloudinaryTransformation from "../../../utils/transformImageUrl";
 
 const CollectionCard = ({ collection, type, dispatch }) => {
   const { t, i18n } = useTranslation();
@@ -28,17 +29,34 @@ const CollectionCard = ({ collection, type, dispatch }) => {
     }
     return ""; // Default empty return if no match
   };
-  const {lng} = useParams()
+  const { lng } = useParams();
 
   return (
     collection.status && (
       <li>
         <article className="block relative rounded group overflow-hidden transition-all duration-[0.9s] hover:shadow-lg">
           <LazyLoadImage
-            src={collection.image}
+            src={addCloudinaryTransformation(collection.image, "q_auto,f_auto")}
             alt={`Collection cover for ${collection.name}`}
             className="w-full h-[400px] sm:h-[600px] object-cover object-center rounded transition-all duration-[0.9s] capitalize  md:blur-none md:group-hover:blur-md"
+            style={{
+              filter: "blur(50px)",
+              backgroundColor: "#B3B3B3", // Add a light background color or a close match to avoid white
+              transition: "filter 0.5s ease-out, opacity 0.5s ease-in",
+            }}
+            onLoad={(e) => {
+              e.target.style.filter = "none"; // Remove blur when image is fully loaded
+              e.target.style.opacity = 1; // Ensure smooth opacity transition
+            }}
+            width="auto"
+            height="auto"
+            placeholderSrc={addCloudinaryTransformation(
+              collection.image,
+              "q_1,w_20,e_blur:200"
+            )}
+            effect="opacity"
           />
+
           <div className="absolute  top-3/4 md:top-full left-1/2 translate-x-[-50%] md:group-hover:top-3/4 transition-all duration-[0.9s]">
             <h2 className="text-3xl font-extrabold w-full capitalize">
               {type === "category"

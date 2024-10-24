@@ -77,14 +77,14 @@ const Footer = () => {
         <div className="w-fit mx-auto flex flex-row">
           <LazyLoadImage
             className="w-[50px] h-[50px] xl:w-[70px] xl:h-[70px] object-cover object-center"
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/logoWhite_ermnaq.avif"
             alt="WearGoat Logo"
             width="auto"
             height="auto"
           />
           <LazyLoadImage
             className="w-[100px] object-contain"
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/textWhite_owpekm.avif"
             alt="WearGoat Brand Name"
             width="auto"
             height="auto"
@@ -164,14 +164,14 @@ const Footer = () => {
           <div className="w-fit mx-auto flex flex-row gap-0.5">
             <LazyLoadImage
               className="w-[16px] h-[16px] object-cover object-center"
-              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
+              src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/logoWhite_ermnaq.avif"
               alt="WearGoat Logo"
               width="auto"
               height="auto"
             />
             <LazyLoadImage
               className="w-[70px] object-contain mt-1"
-              src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
+              src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/textWhite_owpekm.avif"
               alt="WearGoat Brand Name"
               width="auto"
               height="auto"

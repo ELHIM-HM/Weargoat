@@ -133,7 +133,7 @@ const HeaderNav = () => {
       >
         <LazyLoadImage
           className="w-10 h-10"
-          src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/logoWhite_ermnaq.avif"
+          src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/logoWhite_ermnaq.avif"
           alt="Weargoat Logo"
           width="auto"
           height="auto"
@@ -141,7 +141,7 @@ const HeaderNav = () => {
         {i18n.language !== "ar" && (
           <LazyLoadImage
             className="hidden md:block w-20 "
-            src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1729427168/textWhite_owpekm.avif"
+            src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729427168/textWhite_owpekm.avif"
             alt="Weargoat Brand Name"
             width="auto"
             height="auto"

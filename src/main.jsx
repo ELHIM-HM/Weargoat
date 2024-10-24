@@ -14,6 +14,8 @@ import useSocketUserInfo from "./Admin/api/sockets/useSocketUserInfo";
 import Cookies from "js-cookie";
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router-dom";
+import 'intersection-observer';
+
 
 import "./index.css";
 import { store } from "./Admin/api/store";

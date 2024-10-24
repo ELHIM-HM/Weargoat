@@ -8,11 +8,17 @@ import useScrollToSection from "../../../../Hooks/useScrollToSection";
 const TopNotification = () => {
   const { t, i18n } = useTranslation();
   const [showPromo, setShowPromo] = useState(false);
+  const [isIphone, setIsIphone] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { scrollToSection } = useScrollToSection();
 
   useEffect(() => {
+    // Check if the device is an iPhone
+    const isIphoneDevice =
+      /iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    setIsIphone(isIphoneDevice);
+
     const promoInterval = setInterval(() => {
       setShowPromo(true); // Show promo text
     }, 3000); // Show normal text for 2 seconds
@@ -63,7 +69,7 @@ const TopNotification = () => {
 
         {/* Animating Text Section */}
         <div
-          className={`w-fit transition-all text-white duration-300  `}
+          className={`w-fit transition-all text-white duration-300`}
           aria-label={
             showPromo
               ? t("topNotification.saleText")
@@ -79,9 +85,11 @@ const TopNotification = () => {
           <label htmlFor="language-selector" className="sr-only">
             {t("topNotification.selectLanguage")}
           </label>
-          <span id="lang" className="sm:hidden">
-            {t("topNotification.language")}
-          </span>
+          {!isIphone && (
+            <span id="lang" className="sm:hidden">
+              {t("topNotification.language")}
+            </span>
+          )}
           <select
             name="languages"
             id="language-selector"

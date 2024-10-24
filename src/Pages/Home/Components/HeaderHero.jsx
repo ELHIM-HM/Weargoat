@@ -58,7 +58,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide1.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg5_h91acj.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426177/headerImg5_h91acj.avif",
       promoText: t("headerHero.slide1.promoText"),
       buttonText: t("headerHero.slide1.buttonText"),
       buttonUrl: "Cars T-shirt", // Static URL
@@ -67,7 +67,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide2.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg6_nkhmuz.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426177/headerImg6_nkhmuz.avif",
       promoText: t("headerHero.slide2.promoText"),
       buttonText: t("headerHero.slide2.buttonText"),
       buttonUrl: "/shop/black-white",
@@ -76,7 +76,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide3.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg7_xgrujw.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426177/headerImg7_xgrujw.avif",
       promoText: t("headerHero.slide3.promoText"),
       buttonText: t("headerHero.slide3.buttonText"),
       buttonUrl: "/shop/black-white",
@@ -85,7 +85,7 @@ const HeaderHero = () => {
     {
       title: t("headerHero.slide4.title"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/headerImg8_ve50io.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426177/headerImg8_ve50io.avif",
       promoText: t("headerHero.slide4.promoText"),
       buttonText: t("headerHero.slide4.buttonText"),
       buttonUrl: "/shop/black-white",

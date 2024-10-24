@@ -15,7 +15,7 @@ const Thumbnails = () => {
       <LazyLoadImage
         alt={t("shop")} // Translate alt text if needed
         className="w-full h-56 object-cover object-top"
-        src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725380689/TrendT-shirt_dfcahf.avif"
+        src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725380689/TrendT-shirt_dfcahf.avif"
         width="auto"
         height="auto"
       />

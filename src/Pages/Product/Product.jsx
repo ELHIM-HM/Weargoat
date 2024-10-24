@@ -157,7 +157,7 @@ const Product = () => {
             "@type": "Organization",
             name: "WearGoat",
             url: baseUrl,
-            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             sameAs: [
               import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
               import.meta.env.VITE_INSTAGRAM_LINK || "",
@@ -208,7 +208,7 @@ const Product = () => {
           title={product?.title}
           description={displayProductDescription}
           category={product?.category}
-          image="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726403661/WhatsApp_Image_2024-09-12_at_13.15.52_b64479e8-transformed_1_lukkpp.avif"
+          image="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1726403661/WhatsApp_Image_2024-09-12_at_13.15.52_b64479e8-transformed_1_lukkpp.avif"
         />
       </LazyLoad>
       <LazyLoad height={300} offset={200} once>

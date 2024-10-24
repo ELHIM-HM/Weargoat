@@ -30,7 +30,7 @@ const CategoryShowcase = () => {
       subtitle: t("categories.customDesign.subtitle"),
       buttonText: t("categories.customDesign.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1726152530/t-shirtImg_bkbfys.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1726152530/t-shirtImg_bkbfys.avif",
       className: "col-span-2 row-span-2 md:col-span-3 md:row-span-4 rounded-xl",
     },
     {
@@ -43,7 +43,7 @@ const CategoryShowcase = () => {
       subtitle: t("categories.trendingTshirts.subtitle"),
       buttonText: t("categories.trendingTshirts.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426178/t-shirt_ohy4jy.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426178/t-shirt_ohy4jy.avif",
       className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2 rounded-xl",
     },
     {
@@ -56,7 +56,7 @@ const CategoryShowcase = () => {
       subtitle: t("categories.hoodie.subtitle"),
       buttonText: t("categories.hoodie.buttonText"),
       image:
-        "https://res.cloudinary.com/dtiidnqcq/image/upload/v1729426177/hoodie_tihvvm.avif",
+        "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1729426177/hoodie_tihvvm.avif",
       className: "col-span-2 row-span-1 md:col-span-3 md:row-span-2 rounded-xl",
     },
   ];

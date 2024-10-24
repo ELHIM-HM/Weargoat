@@ -63,7 +63,7 @@ const AboutUs = () => {
         <meta property="og:type" content="website" />
         <meta
           property="og:image"
-          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
 
         <meta property="fb:app_id" content={import.meta.env.VITE_FACEBOOK_ID} />
@@ -76,7 +76,7 @@ const AboutUs = () => {
             "@type": "ClothingStore",
             name: "WearGoat",
             url: baseUrl,
-            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
+            logo: "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif",
             sameAs: [
               import.meta.env.VITE_FACEBOOK_LINK || "", // Fallback to an empty string if undefined
               import.meta.env.VITE_INSTAGRAM_LINK || "",

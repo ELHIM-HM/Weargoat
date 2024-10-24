@@ -12,7 +12,7 @@ const Thumbnails = () => {
     <section className="relative mt-[70px]">
       <div className="absolute inset-0 bg-black opacity-20 z-10"></div>
       <img
-        src="https://res.cloudinary.com/dtiidnqcq/image/upload/v1726415719/WhatsApp_Image_2024-09-15_at_16.51.56_ae8e32ee_mexbfi.avif"
+        src="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1726415719/WhatsApp_Image_2024-09-15_at_16.51.56_ae8e32ee_mexbfi.avif"
         alt={t("aboutPage.thumbnails.altText")}
         className="w-full h-56 object-cover object-bottom brightness-50 blur-sm"
         loading="lazy"

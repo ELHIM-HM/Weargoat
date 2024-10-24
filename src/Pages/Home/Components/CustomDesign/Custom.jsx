@@ -75,21 +75,21 @@ const Custom = () => {
     "T-shirt": {
       black: {
         front:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/blackT-shirtFront_eajyw2.avif",
-        back: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402461/blackT-shirtBack_qfbdvw.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/blackT-shirtFront_eajyw2.avif",
+        back: "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402461/blackT-shirtBack_qfbdvw.avif",
         rightSleeve:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/blackT-shirtRight_cqmqfj.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/blackT-shirtRight_cqmqfj.avif",
         leftSleeve:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402461/blackT-shirtLeft_ifftkd.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402461/blackT-shirtLeft_ifftkd.avif",
       },
       white: {
         front:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/whiteT-shirtFront_ojsclj.avif",
-        back: "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/whiteT-shirtBack_zwzz8n.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/whiteT-shirtFront_ojsclj.avif",
+        back: "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/whiteT-shirtBack_zwzz8n.avif",
         rightSleeve:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/whiteT-shirtRight_usevox.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/whiteT-shirtRight_usevox.avif",
         leftSleeve:
-          "https://res.cloudinary.com/dtiidnqcq/image/upload/v1725402460/whiteT-shirtLeft_ytcsqc.avif",
+          "https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725402460/whiteT-shirtLeft_ytcsqc.avif",
       },
     },
   };

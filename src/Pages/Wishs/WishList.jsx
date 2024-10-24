@@ -23,7 +23,7 @@ const WishList = () => {
         <title>{t("wishPage.title")}</title>
         <link
           rel="icon"
-          href="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
           type="image/avif"
         />
         <meta name="description" content={t("wishPage.metaDescription")} />
@@ -33,7 +33,7 @@ const WishList = () => {
         <meta property="og:description" content={t("wishPage.ogDescription")} />
         <meta
           property="og:image"
-          content="https://res.cloudinary.com/dtiidnqcq/image/upload/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
         />
         <meta property="og:url" content={fullUrl} />
         <meta property="og:type" content="website" />
