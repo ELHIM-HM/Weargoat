@@ -22,6 +22,7 @@ import { useGetCartListQuery } from "../../../Admin/api/usersApiSlice";
 import NProgress from "nprogress";
 import { addLoadedPage } from "../../../Admin/api/loadingSlice";
 import usePageNavigation from "../../../Hooks/usePageNavigation";
+import addCloudinaryTransformation from "../../../utils/transformImageUrl";
 NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.3 });
 
 const CartShow = () => {
@@ -181,7 +182,7 @@ const CartShow = () => {
                   <div className="w-max mx-auto md:m-0 md:flex md:w-1/3 items-center ">
                     <div className="relative w-max mx-auto md:m-0 md:mb-4 md:mx-4">
                       <img
-                        src={product[product.color]}
+                        src={addCloudinaryTransformation(product[product.color],'f_auto,q_auto')}
                         alt={`Cart view of ${product.title}`}
                         className="w-[200px] md:w-[80px] md:h-[100px] max-w-screen-xl object-cover object-center rounded-md"
                       />

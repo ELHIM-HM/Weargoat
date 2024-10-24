@@ -12,6 +12,7 @@ import Spinner from "../../GeneralComponents/Spinner";
 import uploadImageToCloudinary from "../../GeneralComponents/UploadImage";
 import NProgress from "nprogress";
 import { addLoadedPage } from "../../../Admin/api/loadingSlice";
+import addCloudinaryTransformation from "../../../utils/transformImageUrl";
 
 const Shipping = () => {
   const { t, i18n } = useTranslation();
@@ -368,7 +369,7 @@ const Shipping = () => {
                 >
                   <div className="flex items-center ">
                     <img
-                      src={cart[cart.color]}
+                      src={addCloudinaryTransformation(cart[cart.color],'f_auto,q_auto')}
                       alt={`view of ${cart.title}`}
                       className="w-20 h-24 object-cover object-center rounded-sm"
                     />
