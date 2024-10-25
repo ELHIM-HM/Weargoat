@@ -6,7 +6,7 @@
 		<loc>https://www.weargoat.store/</loc>
 		<lastmod>2024-09-15</lastmod>
 		<changefreq>daily</changefreq>
-		<priority>1.0</priority>
+		<priority>1.2</priority>
 		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/home" />
 		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/home" />
 		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/home" />
@@ -30,15 +30,6 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/collections" />
 		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/collections" />
 		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/collections" />
-	</url>
-	<url>
-		<loc>https://www.weargoat.store/en/product</loc>
-		<lastmod>2024-09-15</lastmod>
-		<changefreq>daily</changefreq>
-		<priority>1</priority>
-		<xhtml:link rel="alternate" hreflang="en" href="https://www.weargoat.store/en/product" />
-		<xhtml:link rel="alternate" hreflang="fr" href="https://www.weargoat.store/fr/product" />
-		<xhtml:link rel="alternate" hreflang="ar" href="https://www.weargoat.store/ar/product" />
 	</url>
 	<url>
 		<loc>https://www.weargoat.store/en/product/mercedes-190e-cars</loc>
