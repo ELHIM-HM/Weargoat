@@ -53,6 +53,7 @@ import {
 
 import { setWishLength } from "./Admin/api/wishs/wishSlice";
 import Spinner from "./Pages/GeneralComponents/Spinner";
+import Developers from "./Pages/Developers/Developers";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -149,6 +150,10 @@ const App = () => {
         />
 
         <Route path="/:lng/home" element={<Home />} />
+        <Route
+          path="/:lng/team/developers"
+          element={<Developers/>}
+         />
 
         <Route
           path="/:lng/shop"
@@ -260,6 +265,7 @@ const App = () => {
             }
           />
         </Route>
+        
         <Route path="/:lng/*" element={<NotFoundPage />} />
       </Routes>
     </>

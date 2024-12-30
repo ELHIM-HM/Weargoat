@@ -242,6 +242,28 @@ const HeaderNav = () => {
               {t("aboutUs")}
             </button>
           </li>
+          <li
+            className={` border-b-[1px] w-fit ml-1 border-solid border-[#d4d3d3bb] md:border-none md:p-0 md:font-bold text-lg md:mx-3 liHoverColor liHoverBorder
+          ${
+            activePath === `/${lng}/team/developers`
+              ? "md:after:w-full text-green-800"
+              : "after:w-0"
+          }
+          `}
+            role="listitem"
+          >
+            <button
+              className="px-2 md:py-2"
+              aria-label={t("developers")}
+              onClick={() =>
+                handleNavigation(`team/developers`, () =>
+                  import("../../../Developers/Developers")
+                )
+              }
+            >
+              {t("developers")}
+            </button>
+          </li>
         </ul>
       </nav>
       <button
