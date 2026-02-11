@@ -1,0 +1,79 @@
+import React from "react";
+import { Helmet } from "react-helmet";
+import HeaderNav from "../Home/Components/Header/HeaderNav";
+import Footer from "../Home/Components/Footer/Footer";
+import TopNotification from "../Home/Components/Header/TopNotification";
+import WhishInfo from "./Components/WhishInfo";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { Element } from "react-scroll";
+
+const WishList = () => {
+  const { t, i18n } = useTranslation();
+  const location = useLocation();
+
+  const currentLang = i18n.language; // Get the current language
+  const baseUrl = "https://www.weargoat.store/en";
+  const currentPath = location.pathname; // Get the current path
+  const fullUrl = `${baseUrl}/${currentLang}/${currentPath}`;
+
+  return (
+    <>
+      <Helmet>
+        <title>{t("wishPage.title")}</title>
+        <link
+          rel="icon"
+          href="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725539125/WhatsApp_Image_2024-09-05_at_13.24.49_547a686b_hofrgj.avif"
+          type="image/avif"
+        />
+        <meta name="description" content={t("wishPage.metaDescription")} />
+        <link rel="canonical" href={fullUrl} />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta property="og:title" content={t("wishPage.ogTitle")} />
+        <meta property="og:description" content={t("wishPage.ogDescription")} />
+        <meta
+          property="og:image"
+          content="https://res.cloudinary.com/dtiidnqcq/image/upload/f_auto,q_auto/v1725538783/WhatsApp_Image_2024-09-05_at_13.18.40_98680534_tc9aod.avif"
+        />
+        <meta property="og:url" content={fullUrl} />
+        <meta property="og:type" content="website" />
+
+        <script>
+              {`
+
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '1260791855071906');
+          fbq('track', 'PageView');
+
+              `}
+        </script>
+        <noscript>
+            {`
+            
+                <img height="1" width="1" style="display:none"
+              src="https://www.facebook.com/tr?id=1260791855071906&ev=PageView&noscript=1"
+              />
+            
+            
+            `}
+        </noscript>
+      </Helmet>
+
+      <TopNotification />
+      <HeaderNav />
+      <WhishInfo />
+      <Element name="footer">
+        <Footer />
+      </Element>
+    </>
+  );
+};
+
+export default WishList;

@@ -1,0 +1,23 @@
+# Allow all robots full access
+User-agent: *
+Allow: /
+Allow: /en/
+Allow: /fr/
+Allow: /ar/
+
+# Allow Bingbot full access
+User-agent: bingbot
+Allow: /
+Allow: /en/
+Allow: /fr/
+Allow: /ar/
+
+# Disallow access to specific directories for all bots
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /shipping/
+Disallow: /bill/
+Disallow: /bill/
+
+# Sitemap location
+Sitemap: https://www.weargoat.store/sitemap.xml

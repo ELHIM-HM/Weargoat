@@ -1,0 +1,404 @@
+{
+  "home": "Home",
+  "shop": "Shop",
+  "collections": "Collections",
+  "aboutUs": "About Us",
+  "developers" : "Team of Developers",
+  "contactUs": "Contact Us",
+  "wishlist": "Wishlist",
+  "cart": "Cart",
+  "feedback": {
+    "title": "What Our Clients Say"
+  },
+  "topNotification": {
+    "support": "Support",
+    "language": "En",
+    "premiumQuality": "Premium Quality Printing",
+    "saleText": "First 100 Hoodies: 229dh!",
+    "selectLanguage": "Select Language"
+  },
+  "headerHero": {
+    "slide3": {
+      "title": "Need Speed with Porsche",
+      "promoText": "Luxury and power combined",
+      "buttonText": "Explore the Porsche"
+    },
+    "slide4": {
+      "title": "Mercedes Benz Legacy",
+      "promoText": "Black design",
+      "buttonText": "Discover 190E"
+    },
+    "slide2": {
+      "title": "Porsche 911 GT3 RS Performance",
+      "promoText": "Black design",
+      "buttonText": "Order Now"
+    },
+    "slide1": {
+      "title": "Iconic Pink Porsche",
+      "promoText": "White design",
+      "buttonText": "Order Now"
+    }
+  },
+  "benefits": {
+    "premiumQuality": "Premium Quality",
+    "customDesigns": "Custom Designs",
+    "fastShipping": "Fast Delivery",
+    "satisfactionGuarantee": "Satisfaction Guarantee"
+  },
+  "categories": {
+    "trendingTshirts": {
+      "title": "Trending T-Shirts",
+      "subtitle": "Discover the latest styles",
+      "buttonText": "Shop Now"
+    },
+    "customDesign": {
+      "title": "Custom Design",
+      "subtitle": "Customize Your Design",
+      "buttonText": "Shop Now"
+    },
+    "hoodie": {
+      "title": "Hoodies",
+      "subtitle": "Classic to contemporary",
+      "buttonText": "Shop Now"
+    }
+  },
+  "featuredProducts": "Featured Products",
+  "latestProducts": "latest Products",
+  "checkOutProducts": "Check out our latest products",
+  "discount": "Discount",
+  "sale": "Sale",
+  "new": "New",
+  "trend": "Trend",
+  "addToCart": "Add to Cart",
+  "inCart": "In cart",
+  "addToWishlist": "Add to Wishlist",
+  "days": "Days",
+  "hours": "Hours",
+  "minutes": "Minutes",
+  "seconds": "Seconds",
+  "customDesign": {
+    "customDesignTitle": "Custom Design",
+    "customizeYourDesign": "Customize Your Design",
+    "atLeastOneView": "You must choose at least one view, others are optional",
+    "category": "Category",
+    "color": "Color",
+    "size": "Size",
+    "uploadDesignFor": "Upload Design for {{view}}",
+    "removeDesign": "Remove Design",
+    "moveUp": "Move Up",
+    "moveLeft": "Move Left",
+    "moveDown": "Move Down",
+    "moveRight": "Move Right",
+    "scale": "Scale (%)",
+    "rotation": "Rotation (degrees)",
+    "openSidebar": "Open Sidebar",
+    "viewFront": "Front",
+    "T-shirt": "T-shirt",
+    "viewBack": "Back",
+    "viewLeftSleeve": "Left Sleeve",
+    "viewRightSleeve": "Right Sleeve",
+    "totalPrice": "Total Price",
+    "submitDesign": "Submit Design",
+    "noDesignUploaded": "No design uploaded.",
+    "chooseFile": "Choose File",
+    "errorNoFile": "No file selected.",
+    "errorInvalidFileType": "Invalid file type. Please upload a .png, .jpeg, or .jpg file.",
+    "errorFileTooLarge": "File is too large. Please upload a file smaller than 5MB.",
+    "views": {
+      "front": "Front",
+      "back": "Back",
+      "leftSleeve": "Left Sleeve",
+      "rightSleeve": "Right Sleeve"
+    }
+  },
+  "ourServices": {
+    "heading": "Our Services",
+    "premiumQualityFabrics": {
+      "title": "Premium Quality Fabrics",
+      "description": "We use only the best materials for our clothes, ensuring they are comfortable, durable, and stylish. Enjoy a great fit and lasting quality with every wear."
+    },
+    "bestPriceInMarket": {
+      "title": "Best Price in the Market",
+      "description": "Great quality at affordable prices. We offer top-notch products that give you the best value for your money. Look great without breaking the bank."
+    },
+    "innovativePrintingTechnology": {
+      "title": "Innovative Printing Technology",
+      "description": "Our advanced printing technology brings your designs to life with vibrant colors and sharp details. Expect nothing less than the best for your unique style."
+    }
+  },
+  "footer": {
+    "contactUs": "Feel Free to Contact Us",
+    "phone": "Phone:",
+    "email": "Email:",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "categories": "Categories",
+    "pages": "Pages",
+    "collections": "Collections",
+    "resources": "Resources",
+    "allRightsReserved": "All rights reserved.",
+    "navigation": {
+      "tshirt": "T-shirts",
+      "hoodie": "Hoodies",
+      "cap": "Caps",
+      "home": "Home",
+      "shop": "Shop",
+      "aboutUs": "About Us",
+      "wishlist": "Wishlist",
+      "cart": "Cart",
+      "anime": "Anime",
+      "music": "Music",
+      "quotes": "Quotes",
+      "cars": "Cars",
+      "women": "Women",
+      "shipping": "Delivery",
+      "qa": "Q&A",
+      "privacy": "Privacy"
+    }
+  },
+  "meta": {
+    "title": "Custom Print-on-Demand T-Shirts & More | WearGoat Morocco",
+    "description": "Discover WearGoat's custom print-on-demand t-shirts, and more. Tailor your style with our easy-to-use platform in Morocco. Satisfaction guaranteed!",
+    "keywords": "weargoat, weargoat store, weargoat home, market print, promo print, mega print, printcenter, multiprint, mix print, clothing stores near me, high quality custom t shirt, personalized, print on demand maroc, print on demand morocco, print shop near me, printing near me, printing services, t print, t shirt a personnaliser, t shirt anime, t shirt with logo, t shirt basic, t shirt white, t shirt california, t shirt high neck, t shirt design, t shirt design arabic, t shirt bulk morocco, t shirt supplier, t shirt men, t shirt men sale, t shirt printed, t shirt black, t shirt black oversize, t shirt oversize white, t shirt oversize women, t shirt oversize men, t shirt cheap, t shirt personalized, t shirt custom, t shirt advertising, tee shirt, tee shirt 3xl, tee shirt white, tee shirt casablanca, tee shirt cotton, tee shirt women, tee shirt simple, tee shirts, tee shirts custom",
+    "ogTitle": "Custom Print-on-Demand T-Shirts & More | WearGoat Morocco",
+    "ogDescription": "Discover WearGoat's custom print-on-demand t-shirts, and more. Tailor your style with our easy-to-use platform in Morocco. Satisfaction guaranteed!",
+    "shopPageTitle": "Shop Your Favorite Fashion at WearGoat | Best Categories",
+    "shopPageDescription": "Explore a wide range of clothing categories, from streetwear to formal fashion at WearGoat. Find the best deals and latest trends in our shop.",
+    "shopPageKeywords": "weargoat, weargoat shop,compression shirt, custom print t shirt, custom printing shirt, custom t shirts, t shirt 100 cotton, t shirt white printed men, t shirt white oversize, t shirt cotton men, t shirt design, t shirt bulk morocco, t shirt women, t shirt men long, t shirt men long sleeve, t shirt printed back, t shirt large, t shirt long, t shirt long men, t shirt half long sleeve men, t shirt black, t shirt oversize women, t shirt oversize men, t shirt sport men, t shirt custom fit, t shirt sale, t shirt clothing, t shirt xxxl",
+    "shopOgTitle": "WearGoat Shop | Fashion Categories and Deals",
+    "shopOgDescription": "Discover the latest fashion trends at WearGoat. Explore categories like streetwear, formal clothing, and more."
+  },
+  "shopPage": {
+    "shopDisplay": "Shop display",
+    "showingProducts": "Showing {{count}} products",
+    "filter": "Filter",
+    "sortBy": "Sort By :",
+    "selectOption": "Select Option",
+    "new": "New",
+    "trends": "Trends",
+    "sales": "Sales",
+    "discount": "Discount",
+    "noProductsAvailable": "No products available...",
+    "clearAll": "Clear all",
+    "Single column": "Single colum",
+    "Two columns": "Two columns",
+    "Three columns": "Three columns",
+    "Layout options": "Layout options",
+    "layout": "layout",
+    "closeSidebar": "Close sidebar",
+    "filterSidebar": "Filter Sidebar",
+    "collections": "Collections",
+    "categories": "Categories",
+    "availability": "Availability",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock"
+  },
+  "collectionsPage": {
+    "title": "All Collections | WearGoat",
+    "head": "All Collections",
+    "description": "Explore all our collections at WearGoat. Discover the latest designs and shop your favorite items from our curated collections.",
+    "keywords": "weargoat, weargoat collections, market print, promo print, mega print, printcenter, multiprint, mix print, custom print t shirt, custom printing shirt, high quality custom t shirt, print on demand maroc, print on demand morocco, printing services, t shirt design, t shirt design arabic, t shirt bulk morocco, t shirt supplier, t shirt men, t shirt men sale, t shirt printed, t shirt black, t shirt oversize white, t shirt oversize women, t shirt oversize men, t shirt custom, tee shirts custom",
+    "ogTitle": "Collections | WearGoat",
+    "ogDescription": "Explore all our collections at WearGoat. Discover the latest designs and shop your favorite items from our curated collections.",
+    "productCount": "{{count}} Products"
+  },
+
+  "aboutPage": {
+    "title": "About Us | WearGoat - Custom Clothing and Print-on-Demand Services",
+    "description": "Discover WearGoat, your go-to destination for custom clothing and print-on-demand services. Create unique designs and bring your vision to life.",
+    "keywords": "weargoat, weargoat store, weargoat about us, weargoat story,clothing stores near me, personalized, high quality custom t shirt, print on demand maroc, print on demand morocco, printing services, tee shirt casablanca, tee shirt cotton, tee shirts, tee shirts custom",
+    "ogTitle": "About Us | WearGoat - Custom Clothing and Print-on-Demand Services",
+    "ogDescription": "At WearGoat, we offer custom clothing and print-on-demand services to help you express your unique style. Learn more about our mission.",
+    "welcomeMessage": "Welcome to WearGoat",
+    "tagline": "Your perfect, personalized style.",
+    "aboutWearGoat": {
+      "title": "About WearGoat",
+      "paragraph1": "WearGoat is your go-to destination for high-quality custom clothing.",
+      "paragraph2": "We offer a wide range of products designed to suit your unique style."
+    },
+    "servicesTitle": "Our Services",
+    "services": {
+      "preDesignedCollections": "Pre-Designed Collections",
+      "preDesignedCollectionsDescription": "Browse our most popular pre-designed collections.",
+      "customDesignUpload": "Custom Design Upload",
+      "customDesignUploadDescription": "Upload your own designs and make your clothing truly unique.",
+      "cashOnDelivery": "Cash on Delivery",
+      "cashOnDeliveryDescription": "Pay for your order using our secure cash-on-delivery option.",
+      "personalTouch": "Personal Touch",
+      "personalTouchDescription": "A personalized customer service experience that makes your shopping unforgettable."
+    },
+    "howItWorksTitle": "How It Works",
+    "howItWorks": [
+      {
+        "title": "Choose Your Product",
+        "description": "Select from a wide range of apparel and designs."
+      },
+      {
+        "title": "Customize Your Design",
+        "description": "Upload your design or choose from our pre-designed collections."
+      },
+      {
+        "title": "Place Your Order",
+        "description": "Complete your order with contact information to receive your custom design."
+      },
+      {
+        "title": "Receive Your Product",
+        "description": "Enjoy fast delivery and high-quality products straight to your doorstep."
+      }
+    ],
+    "cta": {
+      "readyMessage": "Ready to create your custom design?",
+      "startDesigning": "Start Designing",
+      "shopDesigns": "Shop Our Designs",
+      "createCustomDesign": "Create Your Custom Design"
+    },
+    "thumbnails": {
+      "altText": "WearGoat Custom Clothing",
+      "home": "Home",
+      "aboutUs": "About Us"
+    }
+  },
+
+  "cartPage": {
+    "title": "Shopping Cart",
+    "meta_description": "View and manage items in your shopping cart at WearGoat. Update quantities, remove items, and proceed to checkout.",
+    "empty": "Your cart is empty.",
+    "back_to_shop": "Back to Shop",
+    "shipping": "Delivery",
+    "emptyCart": "Empty the cart",
+    "unit": "Dh",
+    "total": "Total",
+    "product": "Product",
+    "size": "Size",
+    "color": "Color",
+    "black": "black",
+    "white": "white",
+    "price": "Price",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "note": "Add a Note",
+    "noteTitle": "note"
+  },
+  "wishPage": {
+    "title": "Wishlist - Save Your Favorite Items | WearGoat",
+    "metaDescription": "View and manage your saved items on WearGoat. Keep track of your favorite products and easily access them for future purchases.",
+    "ogTitle": "Wishlist - Save Your Favorite Items | WearGoat",
+    "ogDescription": "Manage your wishlist on WearGoat. Save your favorite products and come back to purchase them later. Easy access to your saved items.",
+    "whishInfo": {
+      "title": "Wishlist",
+      "emptyStateMessage": "You have no items in your wishlist.",
+      "backToShopButton": "Back To Shop",
+      "productRemovedMessage": "Product removed from wishlist."
+    }
+  },
+  "shippingPage": {
+    "shipping": {
+      "title": "Delivery Information",
+      "userName": "Full Name",
+      "userNamePlaceholder": "Enter your full name",
+      "phoneNumber": "Phone Number",
+      "phoneNumberPlaceholder": "Enter your phone number",
+      "address": "Address",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email address",
+      "postalCode": "Postal Code",
+      "postalCodePlaceholder": "Enter your postal code",
+      "city": "The City",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "summary": "Order Summary",
+      "totalItems": "Total Items",
+      "totalPrice": "Total Price",
+      "deliveryCost": "Delivery Cost",
+      "backToCart": "Back to Cart",
+      "submitOrder": "Submit Order"
+    },
+    "errors": {
+      "enterUserName": "Please enter your full name.",
+      "enterPhoneNumber": "Please enter your phone number.",
+      "phoneNumberNumeric": "Phone number must be numeric.",
+      "phoneNumberValid": "Phone number must be at least 10 digits long.",
+      "addressRequired": "Address is required.",
+      "selectGender": "Please select your gender.",
+      "selectCity": "Please select your city."
+    },
+    "shippingTitle": "Delivery Information - Cash on Delivery | WearGoat",
+    "shippingDescription": "Complete your purchase at WearGoat with fast delivery and pay securely using cash on delivery. Reliable delivery options in Morocco.",
+    "ogTitle": "Delivery Information - Cash on Delivery | WearGoat",
+    "ogDescription": "Order your favorite products from WearGoat and pay using cash on delivery. Fast and secure delivery available in Morocco."
+  },
+  "billPage": {
+    "title": "Order Bill | WearGoat - Custom Apparel & Print-on-Demand Services",
+    "description": "View your order bill on WearGoat. Find details about your order, including items, total amount, and billing information. Cash on delivery option available.",
+    "keywords": "order bill, invoice, custom apparel, print-on-demand, cash on delivery, WearGoat",
+    "ogTitle": "Order Bill | WearGoat - Custom Apparel & Print-on-Demand Services",
+    "ogDescription": "View your order bill on WearGoat. Find details about your order, including items, total amount, and billing information.",
+    "marhba": "Marhba ",
+    "orderNumber": "Order number:",
+    "date": "Date:",
+    "total": "Total:",
+    "paymentMethod": "Payment method:",
+    "cashOnDelivery": "Cash on delivery",
+    "orderDetails": "Order details",
+    "product": "Product",
+    "totalPrice": "Total",
+    "billingAddress": "Billing address",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "contactSoon": "We'll contact you soon"
+  },
+  "productPage": {
+    "productNotFound": "Product not found",
+    "premium": "Premium",
+    "productNotFoundDesc": "The product you are looking for does not exist or has been removed.",
+    "productTitleTemplate": "{{title}} {{category}} | WearGoat",
+    "productSummary": "{{summary}}",
+    "keywords": "{{title}}, {{category}}, custom clothing, print-on-demand",
+    "productTitle": "Product Title",
+    "inStock": "IN STOCK",
+    "outStock": "OUT STOCK",
+    "price": "Price",
+    "currency": "Dh",
+    "description": "Description",
+    "color": "Color",
+    "fit": "Fit",
+    "size": "Size",
+    "inCart": "In cart",
+    "quantity": "Quantity",
+    "addToCart": "Add to cart",
+    "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "buyItNow": "Buy it now",
+    "normalFit": "Normal",
+    "oversizeFit": "Oversize",
+    "productDescription": "Product Description",
+    "shippingInformation": "Delivery Information",
+    "productReviews": "Product Reviews",
+    "elegantTrendy": "Elegant & Trendy",
+    "shippingPolicy": "Delivery Policy",
+    "shippingQuality": "Delivery Quality",
+    "soon": "Coming Soon...",
+
+    "madeFrom": "Crafted from high-quality fabric for durability and comfort.",
+    "stormFlap": "Designs are printed on premium-quality fabric to ensure a stylish and durable finish.",
+    "harnessCoverage": "Designed for compatibility with harnesses and hipbelts.",
+    "shoulderMotion": "Front and back yoke seams allow for a full range of shoulder motion.",
+    "shippingPolicyDetail1": "Our delivery service ensures that you receive your order within 24 hours of purchase. We prioritize quick and reliable delivery to ensure your satisfaction.",
+    "shippingPolicyDetail2": "We offer a cash on delivery option for your convenience. You can pay for your order when it arrives at your doorstep, ensuring a secure and hassle-free transaction.",
+    "shippingQualityDetail": "We take care in handling and packaging your order to ensure it arrives in perfect condition. If you have any concerns, our customer support team is available to assist you.",
+
+    "relatedCategory": "Related Category",
+    "someDesignInDifferentCategories": "Some designs in different categories",
+    "youMayAlsoLike": "You may also like",
+    "relatedProduct": "Related Product"
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "message": "Sorry, we couldn't find the page you're looking for.",
+    "goHome": "Go back home"
+  }
+}
